@@ -13,7 +13,7 @@ class CartModel extends ChangeNotifier {
   String newPhone = '';
   String discount = '';
 
-  /// cash, card or credit
+  /// cash or credit (debt: the rest goes on the customer's account)
   String method = 'cash';
   String usd = '';
   String lbp = '';

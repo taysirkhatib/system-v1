@@ -116,6 +116,8 @@ String trKey(S t, String key) {
       return t.changeIn;
     case 'checkout':
       return t.checkout;
+    case 'checkoutPrint':
+      return t.checkoutPrint;
     case 'chicken':
       return t.chicken;
     case 'chooseCust':
@@ -182,6 +184,8 @@ String trKey(S t, String key) {
       return t.date;
     case 'debit':
       return t.debit;
+    case 'debt':
+      return t.debt;
     case 'deleteItem':
       return t.deleteItem;
     case 'deleteItemQ':

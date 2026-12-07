@@ -184,6 +184,9 @@ class SAr extends S {
   String get checkout => 'إتمام البيع';
 
   @override
+  String get checkoutPrint => 'إتمام وطباعة';
+
+  @override
   String get chicken => 'دجاج';
 
   @override
@@ -287,6 +290,9 @@ class SAr extends S {
 
   @override
   String get debit => 'مدين';
+
+  @override
+  String get debt => 'دين';
 
   @override
   String debtorsN(String n) {
@@ -1094,6 +1100,11 @@ class SAr extends S {
   String get saleDone => 'تمت عملية البيع';
 
   @override
+  String saleSaved(String n) {
+    return 'تم حفظ البيع · $n';
+  }
+
+  @override
   String get salesBy => 'المبيعات حسب الساعة';
 
   @override
@@ -1300,7 +1311,7 @@ class SAr extends S {
 
   @override
   String get tooLittle =>
-      'المبلغ غير كافٍ — اختر زبوناً لتسجيل الباقي على حسابه';
+      'المبلغ غير كافٍ — اختر «دين» لتسجيل الباقي على حساب الزبون';
 
   @override
   String get topItems => 'الأكثر مبيعاً';

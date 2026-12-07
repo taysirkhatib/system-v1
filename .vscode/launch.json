@@ -1,0 +1,21 @@
+{
+  // Mizan runs on Windows (and later Android). It does not run in Chrome: the offline
+  // SQLite database needs native code that browsers do not have.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Mizan (Windows)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "deviceId": "windows"
+    },
+    {
+      "name": "Key generator (Windows, seller only)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main_keygen.dart",
+      "deviceId": "windows"
+    }
+  ]
+}

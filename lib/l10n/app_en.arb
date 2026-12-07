@@ -64,6 +64,7 @@
   "changeGiven": "Change given",
   "changeIn": "Give change in",
   "checkout": "Complete sale",
+  "checkoutPrint": "Complete & print",
   "chicken": "Chicken",
   "chooseCust": "Choose a customer",
   "chooseSup": "Choose a supplier",
@@ -105,6 +106,7 @@
   "data": "Data",
   "date": "Date",
   "debit": "Charge",
+  "debt": "Debt",
   "debtorsN": "{n} customers with balance",
   "@debtorsN": {
     "placeholders": {
@@ -476,6 +478,14 @@
   "s_ok": "OK",
   "s_out": "Out",
   "saleDone": "Sale completed",
+  "saleSaved": "Sale saved · {n}",
+  "@saleSaved": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "salesBy": "Sales by hour",
   "salesByDay": "Sales by day",
   "salesStats": "Sales statistics",
@@ -563,7 +573,7 @@
   "today": "Today",
   "todaySales": "Sales today",
   "tomorrow": "Tomorrow",
-  "tooLittle": "Not enough paid — choose a customer to leave the rest on account",
+  "tooLittle": "Not enough paid — choose Debt to put the rest on a customer’s account",
   "topItems": "Best sellers",
   "total": "Total",
   "tplHint": "Placeholders:",

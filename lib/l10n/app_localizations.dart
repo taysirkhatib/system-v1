@@ -439,6 +439,12 @@ abstract class S {
   /// **'Complete sale'**
   String get checkout;
 
+  /// No description provided for @checkoutPrint.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete & print'**
+  String get checkoutPrint;
+
   /// No description provided for @chicken.
   ///
   /// In en, this message translates to:
@@ -642,6 +648,12 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Charge'**
   String get debit;
+
+  /// No description provided for @debt.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt'**
+  String get debt;
 
   /// No description provided for @debtorsN.
   ///
@@ -2179,6 +2191,12 @@ abstract class S {
   /// **'Sale completed'**
   String get saleDone;
 
+  /// No description provided for @saleSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale saved · {n}'**
+  String saleSaved(String n);
+
   /// No description provided for @salesBy.
   ///
   /// In en, this message translates to:
@@ -2578,7 +2596,7 @@ abstract class S {
   /// No description provided for @tooLittle.
   ///
   /// In en, this message translates to:
-  /// **'Not enough paid — choose a customer to leave the rest on account'**
+  /// **'Not enough paid — choose Debt to put the rest on a customer’s account'**
   String get tooLittle;
 
   /// No description provided for @topItems.

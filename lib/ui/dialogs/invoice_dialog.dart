@@ -75,6 +75,21 @@ Future<InvoiceDoc> invoiceDoc(WidgetRef ref, S t, InvoiceView v) async {
   );
 }
 
+/// Prints an invoice's receipt straight away (no preview): to the receipt printer chosen in
+/// Settings, or through the Windows print dialog when none is chosen. Returns an error, if any.
+Future<String?> printReceipt(WidgetRef ref, S t, String id) async {
+  try {
+    final v = await ref.read(salesRepoProvider).invoice(id);
+    if (v == null) return t.errorT;
+    final s = ref.read(settingsProvider);
+    final bytes = await receiptPdf(await invoiceDoc(ref, t, v), paper: s.paper);
+    await SystemPrinter(printerName: s.s('printer')).printPdf(bytes, jobName: v.inv.number, format: rollFormat(s.paper));
+    return null;
+  } catch (e) {
+    return '$e';
+  }
+}
+
 class _InvoiceDialog extends ConsumerStatefulWidget {
   const _InvoiceDialog({required this.id, required this.fresh});
   final String id;

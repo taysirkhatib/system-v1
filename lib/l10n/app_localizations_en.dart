@@ -185,6 +185,9 @@ class SEn extends S {
   String get checkout => 'Complete sale';
 
   @override
+  String get checkoutPrint => 'Complete & print';
+
+  @override
   String get chicken => 'Chicken';
 
   @override
@@ -288,6 +291,9 @@ class SEn extends S {
 
   @override
   String get debit => 'Charge';
+
+  @override
+  String get debt => 'Debt';
 
   @override
   String debtorsN(String n) {
@@ -1096,6 +1102,11 @@ class SEn extends S {
   String get saleDone => 'Sale completed';
 
   @override
+  String saleSaved(String n) {
+    return 'Sale saved · $n';
+  }
+
+  @override
   String get salesBy => 'Sales by hour';
 
   @override
@@ -1303,7 +1314,7 @@ class SEn extends S {
 
   @override
   String get tooLittle =>
-      'Not enough paid — choose a customer to leave the rest on account';
+      'Not enough paid — choose Debt to put the rest on a customer’s account';
 
   @override
   String get topItems => 'Best sellers';

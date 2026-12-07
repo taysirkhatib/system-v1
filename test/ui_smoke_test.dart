@@ -11,6 +11,7 @@ import 'package:mizan/core/license/license.dart';
 import 'package:mizan/data/providers.dart';
 import 'package:mizan/data/seed.dart';
 import 'package:mizan/ui/app.dart';
+import 'package:mizan/ui/cart_model.dart';
 import 'package:mizan/ui/common.dart' show pagePaths, PageScaffold;
 import 'package:mizan/ui/dialogs/invoice_dialog.dart';
 import 'package:mizan/ui/dialogs/pay_dialog.dart';
@@ -178,6 +179,61 @@ void main() {
       expect(errors.toSet().toList(), isEmpty);
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 1));
+    });
+  }
+  // A full cart must fit beside the items with no page scroll: the buttons stay on screen in cash and
+  // debt mode, and "Complete sale" saves the sale and empties the cart.
+  for (final size in [const Size(1366, 768), const Size(1920, 1080)]) {
+    testWidgets('sell page with a full cart · ${size.width.toInt()}', (tester) async {
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(await boot(tester));
+      await settle(tester);
+      final box = ProviderScope.containerOf(tester.element(find.byType(MaterialApp)));
+      final errors = <String>[];
+      final old = FlutterError.onError;
+      FlutterError.onError = (d) => errors.add(d.exceptionAsString().split('\n').first);
+      box.read(routerProvider).go('/sell');
+      await settle(tester);
+      final items = (await tester.runAsync(() => db.select(db.items).get()))!;
+      final cart = box.read(cartProvider);
+      for (final i in items.take(9)) {
+        cart.put(i.id, 1250, i.priceCents);
+      }
+      await settle(tester);
+      void onScreen(String label) {
+        final f = find.text(label);
+        if (f.evaluate().length != 1) return errors.add('$label found ${f.evaluate().length} times');
+        final r = tester.getRect(f);
+        if (r.bottom > size.height || r.top < 0) errors.add('$label off screen at $r');
+      }
+
+      onScreen('Complete sale');
+      onScreen('Complete & print');
+      cart.update((m) {
+        m.method = 'credit';
+        m.customer = 'new';
+      });
+      await settle(tester);
+      onScreen('Complete sale');
+      cart.update((m) {
+        m.method = 'cash';
+        m.customer = '';
+      });
+      await settle(tester);
+      final before = (await tester.runAsync(() => db.select(db.invoices).get()))!.length;
+      await tester.tap(find.text('Complete sale'));
+      for (var i = 0; i < 4; i++) {
+        await settle(tester);
+      }
+      final after = (await tester.runAsync(() => db.select(db.invoices).get()))!.length;
+      FlutterError.onError = old;
+      expect(errors, isEmpty);
+      expect(after, before + 1);
+      expect(cart.isEmpty, isTrue);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 4));
     });
   }
 }

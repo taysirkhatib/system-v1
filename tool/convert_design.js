@@ -140,7 +140,10 @@ const X = {
   inLbp: ['In LBP', 'بالليرة'],
   remainingLbp: ['Remaining in LBP', 'المتبقي بالليرة'],
   change2: ['Change', 'الباقي'],
-  tooLittle: ['Not enough paid — choose a customer to leave the rest on account', 'المبلغ غير كافٍ — اختر زبوناً لتسجيل الباقي على حسابه'],
+  tooLittle: ['Not enough paid — choose Debt to put the rest on a customer’s account', 'المبلغ غير كافٍ — اختر «دين» لتسجيل الباقي على حساب الزبون'],
+  debt: ['Debt', 'دين'],
+  checkoutPrint: ['Complete & print', 'إتمام وطباعة'],
+  saleSaved: ['Sale saved · {n}', 'تم حفظ البيع · {n}'],
 };
 Object.assign(L, X);
 

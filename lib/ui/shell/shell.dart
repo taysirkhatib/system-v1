@@ -6,6 +6,12 @@ import '../common.dart';
 import '../widgets/alerts_list.dart';
 import 'command_palette.dart';
 
+/// Sidebar folded or open. Set right away when the button is pressed (then saved), so the
+/// animation starts without waiting for the database.
+final sideCollapsedProvider = StateProvider<bool?>((ref) => null);
+
+const _sideOpen = 264.0, _sideFolded = 84.0;
+
 /// App frame: sidebar on the start side, then the canvas panel with the top bar and the page.
 class AppShell extends ConsumerStatefulWidget {
   const AppShell({super.key, required this.view, required this.child});
@@ -16,7 +22,11 @@ class AppShell extends ConsumerStatefulWidget {
   ConsumerState<AppShell> createState() => _AppShellState();
 }
 
-class _AppShellState extends ConsumerState<AppShell> {
+class _AppShellState extends ConsumerState<AppShell> with SingleTickerProviderStateMixin {
+  late final AnimationController _side = AnimationController(vsync: this, duration: const Duration(milliseconds: 260));
+  late final Animation<double> _sideCurve = CurvedAnimation(parent: _side, curve: Curves.easeOutCubic, reverseCurve: Curves.easeInCubic);
+  bool? _target;
+
   @override
   void initState() {
     super.initState();
@@ -26,7 +36,22 @@ class _AppShellState extends ConsumerState<AppShell> {
   @override
   void dispose() {
     HardwareKeyboard.instance.removeHandler(_onKey);
+    _side.dispose();
     super.dispose();
+  }
+
+  /// 1 = open, 0 = folded. Jumps on the first build, animates afterwards.
+  void _syncSide(bool collapsed) {
+    if (_target == collapsed) return;
+    final first = _target == null;
+    _target = collapsed;
+    if (first) {
+      _side.value = collapsed ? 0 : 1;
+    } else if (collapsed) {
+      _side.reverse();
+    } else {
+      _side.forward();
+    }
   }
 
   bool _onKey(KeyEvent e) {
@@ -69,7 +94,8 @@ class _AppShellState extends ConsumerState<AppShell> {
     final c = context.c;
     final s = ref.watch(settingsProvider);
     final width = MediaQuery.sizeOf(context).width;
-    final collapsed = s.sideCollapsed || width < 1100;
+    final collapsed = (ref.watch(sideCollapsedProvider) ?? s.sideCollapsed) || width < 1100;
+    _syncSide(collapsed);
     return Scaffold(
       backgroundColor: c.bg,
       body: Stack(children: [
@@ -89,11 +115,26 @@ class _AppShellState extends ConsumerState<AppShell> {
           ),
         ),
         Row(children: [
-          AnimatedContainer(
-            duration: const Duration(milliseconds: 300),
-            curve: const Cubic(.2, .8, .2, 1),
-            width: collapsed ? 84 : 264,
-            child: Sidebar(view: widget.view, collapsed: collapsed),
+          // The sidebar's content is laid out at its final width and clipped while the panel
+          // slides, so nothing is squeezed (no overflow) during the animation.
+          AnimatedBuilder(
+            animation: _sideCurve,
+            builder: (context, _) {
+              final v = _sideCurve.value;
+              final open = _side.value > 0;
+              final w = _sideFolded + (_sideOpen - _sideFolded) * v;
+              return SizedBox(
+                width: w,
+                child: ClipRect(
+                  child: OverflowBox(
+                    alignment: AlignmentDirectional.topStart,
+                    minWidth: open ? _sideOpen : _sideFolded,
+                    maxWidth: open ? _sideOpen : _sideFolded,
+                    child: Sidebar(view: widget.view, collapsed: !open),
+                  ),
+                ),
+              );
+            },
           ),
           Expanded(
             child: Padding(
@@ -111,7 +152,7 @@ class _AppShellState extends ConsumerState<AppShell> {
                 ),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                   TopBar(view: widget.view),
-                  Expanded(child: widget.child),
+                  Expanded(child: RepaintBoundary(child: widget.child)),
                 ]),
               ),
             ),
@@ -190,7 +231,10 @@ class Sidebar extends ConsumerWidget {
                   const SizedBox(height: 10),
                 Hover(
                   tooltip: collapsed ? t.expand : t.collapse,
-                  onTap: () => ref.read(settingsRepoProvider).set('side', collapsed ? '0' : '1'),
+                  onTap: () {
+                    ref.read(sideCollapsedProvider.notifier).state = !collapsed;
+                    ref.read(settingsRepoProvider).set('side', collapsed ? '0' : '1');
+                  },
                   builder: (context, h) => Container(
                     width: 34,
                     height: 34,

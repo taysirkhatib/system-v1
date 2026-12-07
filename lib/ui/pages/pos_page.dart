@@ -104,19 +104,21 @@ class _PosPageState extends ConsumerState<PosPage> {
             return AutoGrid(minWidth: 168, gap: 12, children: [for (final i in ls) _ItemTile(i)]);
           }),
         ]);
-        if (wide) {
+        // The cart fills the height beside the items and never scrolls as a whole. Only very short
+        // windows (where it cannot fit) fall back to one scrolling column.
+        if (wide && k.maxHeight >= 530) {
           return Padding(
-            padding: const EdgeInsets.fromLTRB(28, 18, 28, 0),
-            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Expanded(child: SingleChildScrollView(padding: const EdgeInsets.only(bottom: 28), child: left)),
+            padding: const EdgeInsets.fromLTRB(28, 18, 28, 20),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Expanded(child: SingleChildScrollView(padding: const EdgeInsets.only(bottom: 8), child: left)),
               const SizedBox(width: 18),
-              SizedBox(width: 392, child: Padding(padding: const EdgeInsets.only(bottom: 20), child: const CartPanel())),
+              const SizedBox(width: 392, child: CartPanel()),
             ]),
           );
         }
         return SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(28, 18, 28, 28),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [left, const SizedBox(height: 18), const CartPanel(scroll: false)]),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [left, const SizedBox(height: 18), const CartPanel(fill: false)]),
         );
       }),
     );
@@ -169,18 +171,14 @@ class _ItemTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.t, c = context.c, f = ref.watch(fmtProvider), ar = ref.watch(settingsProvider).ar;
-    final cart = ref.watch(cartProvider);
-    final lv = i.level;
-    final avail = i.avail - cart.inCart(i.id);
-    final frac = (i.avail / ((i.item.lowMilli < 1 ? 1 : i.item.lowMilli) * 3)).clamp(.03, 1.0);
     return Opacity(
-      opacity: lv == 'out' ? .55 : 1,
+      opacity: i.level == 'out' ? .55 : 1,
       child: Hover(
         onTap: () => openWeigh(context, i.id),
         builder: (context, h) => AnimatedContainer(
           duration: const Duration(milliseconds: 150),
           transform: Matrix4.translationValues(0, h ? -2 : 0, 0),
-          constraints: const BoxConstraints(minHeight: 150),
+          constraints: const BoxConstraints(minHeight: 128),
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             color: c.card,
@@ -190,9 +188,9 @@ class _ItemTile extends ConsumerWidget {
           ),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Swatch(i.letter(ar), tone: i.tone),
-            const SizedBox(height: 7),
+            const SizedBox(height: 8),
             Text(i.name(ar), maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14.5, height: 1.3)),
-            const SizedBox(height: 7),
+            const SizedBox(height: 8),
             Text.rich(
               TextSpan(children: [
                 TextSpan(text: f.money(i.item.priceCents)),
@@ -200,21 +198,6 @@ class _ItemTile extends ConsumerWidget {
               ]),
               style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800, letterSpacing: -.2, fontFeatures: tabular),
             ),
-            const SizedBox(height: 7),
-            Row(children: [
-              LevelDot(lv),
-              const SizedBox(width: 6),
-              Expanded(
-                child: Text(
-                  (lv == 'out' ? t.s_out : '${f.qty(avail < 0 ? 0 : avail, i.item.unit)} ${t.left}') + (i.reserved > 0 ? ' · ${f.qty(i.reserved, i.item.unit)} ${t.resShort}' : ''),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 12, color: c.mut),
-                ),
-              ),
-            ]),
-            const SizedBox(height: 7),
-            Meter(frac.toDouble(), lv),
           ]),
         ),
       ),
@@ -222,10 +205,12 @@ class _ItemTile extends ConsumerWidget {
   }
 }
 
-/// The cart: customer, lines, discount, VAT, totals in USD and LBP, how they pay, and checkout.
+/// The cart: lines, discount, VAT, totals in USD and LBP, cash or debt, and the two finish buttons.
+/// With [fill] it takes the full height beside the items: the totals and buttons stay fixed at the
+/// bottom and only a long list of lines scrolls.
 class CartPanel extends ConsumerStatefulWidget {
-  const CartPanel({super.key, this.scroll = true});
-  final bool scroll;
+  const CartPanel({super.key, this.fill = true});
+  final bool fill;
   @override
   ConsumerState<CartPanel> createState() => _CartPanelState();
 }
@@ -238,6 +223,7 @@ class _CartPanelState extends ConsumerState<CartPanel> {
   void initState() {
     super.initState();
     final c = ref.read(cartProvider);
+    if (c.method != 'cash' && c.method != 'credit') c.method = 'cash';
     _name.text = c.newName;
     _phone.text = c.newPhone;
     _disc.text = c.discount;
@@ -253,41 +239,50 @@ class _CartPanelState extends ConsumerState<CartPanel> {
     super.dispose();
   }
 
+  bool get _debt => ref.read(cartProvider).method == 'credit';
+
   CheckoutInput _input(CartModel c, {String? customerId}) {
     final s = ref.read(settingsProvider);
-    final usd = parseCents(c.usd) ?? 0, lbp = parseInt(c.lbp) ?? 0;
+    final debt = c.method == 'credit';
     return CheckoutInput(
       lines: c.lines,
-      customerId: customerId ?? (c.customer.isEmpty || c.customer == 'new' ? null : c.customer),
+      // Cash sales are walk-in; a customer is only needed to put a balance on their account.
+      customerId: debt ? (customerId ?? (c.customer.isEmpty || c.customer == 'new' ? null : c.customer)) : null,
       discountCents: parseCents(c.discount) ?? 0,
       vat: s.vat,
-      method: c.method,
-      tender: PayIn(usdCents: usd, lbp: lbp, method: c.method == 'card' ? 'card' : 'cash'),
-      exact: c.method == 'cash' && c.usd.trim().isEmpty && c.lbp.trim().isEmpty,
+      method: debt ? 'credit' : 'cash',
+      tender: PayIn(usdCents: parseCents(c.usd) ?? 0, lbp: parseInt(c.lbp) ?? 0),
+      exact: !debt && c.usd.trim().isEmpty && c.lbp.trim().isEmpty,
       changeCurrency: c.changeCurrency,
       rate: s.rate,
       userId: currentUserId(ref),
     );
   }
 
-  Future<void> _checkout() async {
+  Future<void> _checkout({required bool print}) async {
     final t = context.t;
     final cart = ref.read(cartProvider);
-    if (cart.isEmpty) return;
+    if (cart.isEmpty || busy) return;
     final pv = SalesRepo.preview(_input(cart));
-    final hasCust = cart.customer.isNotEmpty;
-    if (pv.settlement.remaining > 0 && !hasCust) return Toast.show(context, t.tooLittle, bad: true);
-    if (cart.customer == 'new' && cart.newName.trim().isEmpty) return Toast.show(context, t.needName, bad: true);
+    if (pv.settlement.remaining > 0 && !_debt) return Toast.show(context, t.tooLittle, bad: true);
+    if (_debt && cart.customer.isEmpty) return Toast.show(context, t.needCust, bad: true);
+    if (_debt && cart.customer == 'new' && cart.newName.trim().isEmpty) return Toast.show(context, t.needName, bad: true);
     setState(() => busy = true);
     try {
       String? cid;
-      if (cart.customer == 'new') cid = await ref.read(peopleRepoProvider).addCustomer(cart.newName, cart.newPhone);
+      if (_debt && cart.customer == 'new') cid = await ref.read(peopleRepoProvider).addCustomer(cart.newName, cart.newPhone);
       final id = await ref.read(salesRepoProvider).checkout(_input(cart, customerId: cid));
+      final number = (await ref.read(salesRepoProvider).invoice(id))?.inv.number ?? '';
       cart.reset();
       for (final x in [_name, _phone, _disc, _usd, _lbp]) {
         x.clear();
       }
-      if (mounted) showInvoice(context, id, fresh: true);
+      if (!mounted) return;
+      Toast.show(context, t.saleSaved(number));
+      if (print) {
+        final err = await printReceipt(ref, t, id);
+        if (mounted) Toast.show(context, err == null ? '${t.saleSaved(number)} · ${t.printNote}' : t.printFail(err), bad: err != null);
+      }
     } catch (e) {
       if (mounted) Toast.show(context, '${t.errorT}: $e', bad: true);
     } finally {
@@ -300,195 +295,207 @@ class _CartPanelState extends ConsumerState<CartPanel> {
     final t = context.t, c = context.c, f = ref.watch(fmtProvider), s = ref.watch(settingsProvider), ar = s.ar;
     final cart = ref.watch(cartProvider);
     final session = ref.watch(sessionProvider);
+    final canDebt = session?.can(Perm.credit) ?? false;
     final items = {for (final i in ref.watch(itemsProvider).valueOrNull ?? const <ItemView>[]) i.id: i};
-    final custs = ref.watch(customersProvider).valueOrNull ?? const <Customer>[];
-    final bal = ref.watch(custBalancesProvider).valueOrNull ?? const <String, int>{};
     final deco = BoxDecoration(color: c.card, borderRadius: BorderRadius.circular(20), border: Border.all(color: c.line), boxShadow: c.shadow);
+    void upd(void Function(CartModel m) fn) => cart.update(fn);
+
+    final head = Row(children: [
+      Expanded(child: SectionTitle(cart.isEmpty ? t.cart : '${t.cart} (${cart.lines.length})', icon: 'cart')),
+      if (!cart.isEmpty) MzButton(label: t.clear, icon: 'trash', size: BtnSize.sm, kind: BtnKind.ghost, onTap: () => cart.reset()),
+    ]);
 
     if (cart.isEmpty) {
       return Container(
         decoration: deco,
         padding: const EdgeInsets.all(18),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
-          SectionTitle(t.cart, icon: 'cart'),
-          EmptyState('scale', t.emptyCart),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: widget.fill ? MainAxisSize.max : MainAxisSize.min, children: [
+          head,
+          if (widget.fill) Expanded(child: Center(child: EmptyState('scale', t.emptyCart))) else EmptyState('scale', t.emptyCart),
         ]),
       );
     }
 
     final pv = SalesRepo.preview(_input(cart));
     final tot = pv.totals, st = pv.settlement;
-    void upd(void Function(CartModel m) fn) => cart.update(fn);
+    final debt = cart.method == 'credit';
 
-    final body = Gap(gap: 14, children: [
-      Row(children: [
-        Expanded(child: SectionTitle('${t.cart} (${cart.lines.length})', icon: 'cart')),
-        MzButton(label: t.clear, icon: 'trash', size: BtnSize.sm, kind: BtnKind.ghost, onTap: () => cart.reset()),
-      ]),
-      Field(
-        t.customer,
-        child: MzSelect<String>(
-          value: cart.customer,
-          items: [
-            ('', t.walkin),
-            for (final x in custs) (x.id, '${x.name}${(bal[x.id] ?? 0) > 0 ? ' — ${t.owes} ${f.money(bal[x.id]!)}' : ''}'),
-            ('new', t.newCust),
-          ],
-          onChanged: (v) => upd((m) => m.customer = v ?? ''),
-        ),
-      ),
-      if (cart.customer == 'new')
-        Row(children: [
-          Expanded(child: Field(t.name, child: MzInput(controller: _name, onChanged: (v) => cart.newName = v))),
-          const SizedBox(width: 10),
-          Expanded(child: Field(t.phone, child: MzInput(controller: _phone, dir: TextDirection.ltr, onChanged: (v) => cart.newPhone = v))),
-        ]),
-      Column(children: [
-        for (var ix = 0; ix < cart.lines.length; ix++)
-          () {
-            final l = cart.lines[ix];
-            final i = items[l.itemId];
-            return Container(
-              margin: const EdgeInsets.only(bottom: 8),
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              decoration: BoxDecoration(color: c.card2, borderRadius: BorderRadius.circular(14), border: Border.all(color: c.line)),
-              child: Row(children: [
-                Expanded(
-                  child: Hover(
-                    onTap: () => openWeigh(context, l.itemId, index: ix),
-                    pressScale: 1,
-                    builder: (context, h) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text(i?.name(ar) ?? '?', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14.5, decoration: h ? TextDecoration.underline : null)),
-                      Text('${f.qty(l.qtyMilli, i?.item.unit ?? 'kg')} × ${f.money(l.priceCents)}', style: TextStyle(color: c.mut, fontSize: 12.5, fontFeatures: tabular)),
-                    ]),
-                  ),
+    final lines = [
+      for (var ix = 0; ix < cart.lines.length; ix++)
+        () {
+          final l = cart.lines[ix];
+          final i = items[l.itemId];
+          return Container(
+            margin: const EdgeInsets.only(bottom: 6),
+            padding: const EdgeInsets.fromLTRB(12, 6, 4, 6),
+            decoration: BoxDecoration(color: c.card2, borderRadius: BorderRadius.circular(12), border: Border.all(color: c.line)),
+            child: Row(children: [
+              Expanded(
+                child: Hover(
+                  onTap: () => openWeigh(context, l.itemId, index: ix),
+                  pressScale: 1,
+                  builder: (context, h) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(i?.name(ar) ?? '?', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14, decoration: h ? TextDecoration.underline : null)),
+                    Text('${f.qty(l.qtyMilli, i?.item.unit ?? 'kg')} × ${f.money(l.priceCents)}', style: TextStyle(color: c.mut, fontSize: 12, fontFeatures: tabular)),
+                  ]),
                 ),
-                Num(f.money(l.total)),
-                const SizedBox(width: 4),
-                MzButton(icon: 'x', size: BtnSize.sm, kind: BtnKind.ghost, tooltip: t.remove, onTap: () => cart.removeAt(ix)),
-              ]),
-            );
-          }(),
+              ),
+              Num(f.money(l.total), size: 14),
+              MzButton(icon: 'x', size: BtnSize.sm, kind: BtnKind.ghost, tooltip: t.remove, onTap: () => cart.removeAt(ix)),
+            ]),
+          );
+        }(),
+    ];
+
+    // Totals, payment and the two finish buttons: always visible.
+    final bottom = Gap(gap: 10, children: [
+      Container(height: 1, color: c.line),
+      Row(children: [
+        Expanded(child: Text(t.subtotal, style: TextStyle(color: c.mut, fontSize: 14))),
+        Num(f.money(tot.subtotal), size: 14, weight: FontWeight.w500),
       ]),
-      TotRow(t.subtotal, f.money(tot.subtotal)),
       if (session?.can(Perm.discount) ?? false)
-        TotRow(
-          t.discount,
-          '',
-          labelWidget: Row(children: [
-            Expanded(child: Text(t.discount, style: TextStyle(color: c.mut, fontSize: 15))),
-            SizedBox(width: 120, child: MzInput(controller: _disc, number: true, hint: '0.00', height: 38, textAlign: TextAlign.end, onChanged: (v) => upd((m) => m.discount = v))),
-          ]),
-        ),
-      if (tot.vat > 0) TotRow('${t.vatLine(Fmt.trimNum(s.vat.rateBp * 10))}${s.vat.included ? ' (${t.vatIncl})' : ''}', f.money(tot.vat)),
-      TotRow(t.total, f.money(tot.total), big: true),
-      if (s.showLbp) Align(alignment: AlignmentDirectional.centerEnd, child: Text(f.lbp(tot.total), style: TextStyle(color: c.mut, fontFeatures: tabular))),
-      Seg<String>(
-        items: [
-          SegItem('cash', t.cash, icon: 'cash'),
-          SegItem('card', t.card, icon: 'card'),
-          if (session?.can(Perm.credit) ?? false) SegItem('credit', t.credit, icon: 'book'),
-        ],
-        value: cart.method,
-        onChanged: (v) => upd((m) {
-          m.method = v;
-          m.usd = '';
-          m.lbp = '';
-          _usd.clear();
-          _lbp.clear();
-        }),
-      ),
-      if (cart.method != 'card')
         Row(children: [
-          Expanded(
-            child: Field(
-              '${t.paidUsd} (${s.cur})',
-              child: MzInput(
-                controller: _usd,
-                number: true,
-                hint: cart.method == 'credit' ? '0.00' : Fmt.dec(tot.total),
-                onChanged: (v) => upd((m) => m.usd = v),
+          Expanded(child: Text(t.discount, style: TextStyle(color: c.mut, fontSize: 14))),
+          SizedBox(width: 110, child: MzInput(controller: _disc, number: true, hint: '0.00', height: 34, fontSize: 14, textAlign: TextAlign.end, onChanged: (v) => upd((m) => m.discount = v))),
+        ]),
+      if (tot.vat > 0)
+        Row(children: [
+          Expanded(child: Text('${t.vatLine(Fmt.trimNum(s.vat.rateBp * 10))}${s.vat.included ? ' · ${t.vatIncl}' : ''}', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.mut, fontSize: 14))),
+          Num(f.money(tot.vat), size: 14, weight: FontWeight.w500),
+        ]),
+      Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+        Expanded(child: Text(t.total, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800, letterSpacing: -.4))),
+        Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+          Num(f.money(tot.total), size: 24, weight: FontWeight.w800),
+          if (s.showLbp) Text(f.lbp(tot.total), style: TextStyle(color: c.mut, fontSize: 12.5, fontFeatures: tabular)),
+        ]),
+      ]),
+      // Cash or debt. On debt, the customer who owes sits on the same row.
+      if (canDebt)
+        Row(children: [
+          Flexible(
+            flex: debt ? 0 : 1,
+            child: SizedBox(
+              width: debt ? 176 : double.infinity,
+              child: Seg<String>(
+              small: true,
+              items: [SegItem('cash', t.cash, icon: 'cash'), SegItem('credit', t.debt, icon: 'book')],
+              value: debt ? 'credit' : 'cash',
+              onChanged: (v) => upd((m) {
+                m.method = v;
+                m.usd = '';
+                m.lbp = '';
+                _usd.clear();
+                _lbp.clear();
+              }),
               ),
             ),
           ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Field(
-              t.paidLbp,
-              child: MzInput(controller: _lbp, number: true, decimal: false, hint: '0', suffix: f.lbpUnit, onChanged: (v) => upd((m) => m.lbp = v)),
+          if (debt) ...[
+            const SizedBox(width: 8),
+            Expanded(
+              child: MzSelect<String>(
+                value: cart.customer.isEmpty ? null : cart.customer,
+                hint: t.chooseCust,
+                items: [
+                  for (final x in ref.watch(customersProvider).valueOrNull ?? const <Customer>[]) (x.id, x.name),
+                  ('new', t.newCust),
+                ],
+                onChanged: (v) => upd((m) => m.customer = v ?? ''),
+              ),
             ),
+          ],
+        ]),
+      if (debt && cart.customer == 'new')
+        Row(children: [
+          Expanded(child: MzInput(controller: _name, hint: t.name, height: 38, fontSize: 14, onChanged: (v) => cart.newName = v)),
+          const SizedBox(width: 8),
+          Expanded(child: MzInput(controller: _phone, hint: t.phone, height: 38, fontSize: 14, dir: TextDirection.ltr, onChanged: (v) => cart.newPhone = v)),
+        ]),
+      Row(children: [
+        Expanded(
+          child: MzInput(
+            controller: _usd,
+            number: true,
+            height: 40,
+            fontSize: 15,
+            hint: debt ? '${t.paidNow} 0.00' : Fmt.dec(tot.total),
+            suffix: s.cur,
+            onChanged: (v) => upd((m) => m.usd = v),
           ),
-        ]),
-      if (cart.method != 'card')
-        Wrap(spacing: 8, runSpacing: 8, children: [
-          MzChip(t.exact, onTap: () => upd((m) {
-            m.usd = Fmt.dec(tot.total);
-            m.lbp = '';
-            _usd.text = m.usd;
-            _lbp.clear();
-          })),
-          MzChip('${t.inLbp} · ${f.lbp(tot.total)}', onTap: () => upd((m) {
-            m.usd = '';
-            m.lbp = '${centsToLbp(tot.total, s.rate)}';
-            _usd.clear();
-            _lbp.text = m.lbp;
-          })),
-        ]),
-      _ChangeBox(st: st, cart: cart, onCurrency: (v) => upd((m) => m.changeCurrency = v)),
-      MzButton(label: t.checkout, icon: 'check', kind: BtnKind.pri, size: BtnSize.xl, block: true, onTap: busy ? null : _checkout),
+        ),
+        const SizedBox(width: 8),
+        Expanded(child: MzInput(controller: _lbp, number: true, decimal: false, height: 40, fontSize: 15, hint: '0', suffix: f.lbpUnit, onChanged: (v) => upd((m) => m.lbp = v))),
+      ]),
+      _ChangeBox(st: st, cart: cart, debt: debt, onCurrency: (v) => upd((m) => m.changeCurrency = v)),
+      Row(children: [
+        Expanded(child: MzButton(label: t.checkout, icon: 'check', kind: BtnKind.ok, size: BtnSize.xl, block: true, onTap: busy ? null : () => _checkout(print: false))),
+        const SizedBox(width: 8),
+        Expanded(child: MzButton(label: t.checkoutPrint, icon: 'print', kind: BtnKind.pri, size: BtnSize.xl, block: true, onTap: busy ? null : () => _checkout(print: true))),
+      ]),
     ]);
 
     return Container(
       decoration: deco,
-      child: widget.scroll
-          ? ConstrainedBox(
-              constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height - 210),
-              child: SingleChildScrollView(padding: const EdgeInsets.all(18), child: body),
-            )
-          : Padding(padding: const EdgeInsets.all(18), child: body),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+      child: LayoutBuilder(
+        builder: (context, k) {
+          final all = Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [head, const SizedBox(height: 8), ...lines, bottom]);
+          if (!widget.fill) return all;
+          // A window too short for the totals and buttons scrolls rather than cutting them off.
+          if (k.maxHeight < 480) return SingleChildScrollView(child: all);
+          return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            head,
+            const SizedBox(height: 8),
+            Expanded(child: ListView(padding: EdgeInsets.zero, children: lines)),
+            bottom,
+          ]);
+        },
+      ),
     );
   }
 }
 
+/// What is left to pay, or the change to give back (in USD or LBP).
 class _ChangeBox extends ConsumerWidget {
-  const _ChangeBox({required this.st, required this.cart, required this.onCurrency});
+  const _ChangeBox({required this.st, required this.cart, required this.debt, required this.onCurrency});
   final Settlement st;
   final CartModel cart;
+  final bool debt;
   final ValueChanged<String> onCurrency;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.t, c = context.c, f = ref.watch(fmtProvider);
     if (st.remaining > 0) {
-      return Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-        Row(children: [Text(t.remaining, style: TextStyle(color: c.mut)), const Spacer(), Num(f.money(st.remaining), size: 20, color: c.warn)]),
-        Align(alignment: AlignmentDirectional.centerEnd, child: Text(f.lbp(st.remaining), style: TextStyle(color: c.mut, fontSize: 12.5, fontFeatures: tabular))),
-        if (cart.customer.isEmpty) Text(t.needCust, textAlign: TextAlign.end, style: TextStyle(color: c.red, fontSize: 12)),
-      ]);
+      return Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(color: debt ? c.warnBg : c.redBg, borderRadius: BorderRadius.circular(12)),
+        child: Row(children: [
+          Expanded(
+            child: Text(
+              debt ? t.leaveDebt(f.money(st.remaining)) : t.tooLittle,
+              maxLines: 2,
+              style: TextStyle(fontSize: 12.5, color: debt ? c.warn : c.red, fontWeight: FontWeight.w600),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Num(f.money(st.remaining), size: 17, color: debt ? c.warn : c.red),
+        ]),
+      );
     }
     if (st.changeCents <= 0) return const SizedBox.shrink();
     return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(color: c.okBg, borderRadius: BorderRadius.circular(14), border: Border.all(color: c.ok.withValues(alpha: .2))),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Row(children: [
-          Text(t.change, style: TextStyle(color: c.ink2, fontWeight: FontWeight.w600)),
-          const Spacer(),
-          Num(cart.changeCurrency == 'USD' ? f.money(st.changeCents) : f.lbpRaw(st.changeLbp), size: 20, color: c.ok),
-        ]),
-        const SizedBox(height: 8),
-        Row(children: [
-          Text(t.changeIn, style: TextStyle(color: c.mut, fontSize: 13)),
-          const Spacer(),
-          SizedBox(
-            width: 170,
-            child: Seg<String>(
-              small: true,
-              items: const [SegItem('USD', 'USD'), SegItem('LBP', 'LBP')],
-              value: cart.changeCurrency,
-              onChanged: onCurrency,
-            ),
-          ),
-        ]),
+      padding: const EdgeInsets.fromLTRB(12, 6, 6, 6),
+      decoration: BoxDecoration(color: c.okBg, borderRadius: BorderRadius.circular(12), border: Border.all(color: c.ok.withValues(alpha: .2))),
+      child: Row(children: [
+        Text(t.change, style: TextStyle(color: c.ink2, fontWeight: FontWeight.w600, fontSize: 13.5)),
+        const SizedBox(width: 8),
+        Expanded(child: Num(cart.changeCurrency == 'USD' ? f.money(st.changeCents) : f.lbpRaw(st.changeLbp), size: 18, color: c.ok)),
+        SizedBox(
+          width: 130,
+          child: Seg<String>(small: true, items: const [SegItem('USD', 'USD'), SegItem('LBP', 'LBP')], value: cart.changeCurrency, onChanged: onCurrency),
+        ),
       ]),
     );
   }
