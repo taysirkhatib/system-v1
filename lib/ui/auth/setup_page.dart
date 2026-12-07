@@ -1,0 +1,83 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../data/seed.dart';
+import '../common.dart';
+import 'auth_frame.dart';
+
+/// First run after activation: shop name and the owner account.
+class SetupPage extends ConsumerStatefulWidget {
+  const SetupPage({super.key});
+  @override
+  ConsumerState<SetupPage> createState() => _SetupPageState();
+}
+
+class _SetupPageState extends ConsumerState<SetupPage> {
+  late final shop = TextEditingController(text: ref.read(gateProvider).license?.shop ?? '');
+  final name = TextEditingController(), username = TextEditingController(text: 'owner'), pw = TextEditingController(), pw2 = TextEditingController(), pin = TextEditingController();
+  bool sample = true, busy = false;
+  String? error;
+
+  Future<void> _create() async {
+    final t = context.t;
+    String? err;
+    if (shop.text.trim().isEmpty || name.text.trim().isEmpty) {
+      err = t.needName;
+    } else if (username.text.trim().isEmpty) {
+      err = t.needUsername;
+    } else if (pw.text.length < 6) {
+      err = t.pwShort;
+    } else if (pw.text != pw2.text) {
+      err = t.pwMismatch;
+    } else if (pin.text.isNotEmpty && !RegExp(r'^\d{4,6}$').hasMatch(pin.text)) {
+      err = t.pinBad;
+    }
+    setState(() => error = err);
+    if (err != null) return;
+    setState(() => busy = true);
+    final db = ref.read(dbProvider);
+    try {
+      final session = await ref.read(authRepoProvider).createOwner(name: name.text, username: username.text, password: pw.text, pin: pin.text);
+      if (sample) {
+        await seedSampleData(db);
+      } else {
+        await seedCategories(db);
+      }
+      await ref.read(settingsRepoProvider).set('shop', shop.text.trim());
+      ref.read(backupProvider).startSchedule(null);
+      ref.read(gateProvider).signIn(session);
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          busy = false;
+          error = '$e';
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t, c = context.c;
+    Widget two(Widget a, Widget b) => Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: a), const SizedBox(width: 12), Expanded(child: b)]);
+    return AuthFrame(
+      icon: 'home',
+      title: t.setupTitle,
+      sub: t.setupSub,
+      width: 560,
+      children: [
+        Field(t.shopName, child: MzInput(controller: shop, autofocus: true)),
+        two(Field(t.ownerName, child: MzInput(controller: name)), Field(t.username, child: MzInput(controller: username, dir: TextDirection.ltr))),
+        two(
+          Field(t.password, child: MzInput(controller: pw, obscure: true, dir: TextDirection.ltr)),
+          Field(t.confirmPassword, child: MzInput(controller: pw2, obscure: true, dir: TextDirection.ltr)),
+        ),
+        Field(t.pinOptional, child: MzInput(controller: pin, obscure: true, number: true, decimal: false, dir: TextDirection.ltr)),
+        MzToggle(label: t.loadSample, value: sample, onChanged: (v) => setState(() => sample = v)),
+        Text(t.loadSampleHint, style: TextStyle(fontSize: 12.5, color: c.mut)),
+        if (error != null) Text(error!, style: TextStyle(color: c.red, fontWeight: FontWeight.w600)),
+        MzButton(label: t.createAccount, icon: 'check', kind: BtnKind.pri, size: BtnSize.xl, block: true, onTap: busy ? null : _create),
+      ],
+    );
+  }
+}
