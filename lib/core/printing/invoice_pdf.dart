@@ -42,6 +42,14 @@ class _Fonts {
 
 _Fonts? _fonts;
 
+/// Loads the receipt fonts once, at app start, so printing never has to read the app's files
+/// later (and the first print is faster). A failure here is retried at the first print.
+Future<void> preloadPdfFonts() async {
+  try {
+    await _loadFonts();
+  } catch (_) {}
+}
+
 Future<_Fonts> _loadFonts() async {
   if (_fonts != null) return _fonts!;
   Future<pw.Font> f(String n) async => pw.Font.ttf(await rootBundle.load('assets/fonts/$n.ttf'));
