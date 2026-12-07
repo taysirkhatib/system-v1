@@ -297,6 +297,14 @@
   "noMatch": "No matches",
   "noPermission": "You don’t have permission for this",
   "noPhone": "No phone number saved",
+  "noPrinter": "Sale saved · {n} — no printer found. Add a printer in Windows or choose one in Settings.",
+  "@noPrinter": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "noRes": "No reservations here",
   "noWaste": "No waste recorded",
   "notes": "Notes",

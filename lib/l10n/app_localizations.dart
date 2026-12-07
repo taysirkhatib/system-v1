@@ -1357,6 +1357,12 @@ abstract class S {
   /// **'No phone number saved'**
   String get noPhone;
 
+  /// No description provided for @noPrinter.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale saved · {n} — no printer found. Add a printer in Windows or choose one in Settings.'**
+  String noPrinter(String n);
+
   /// No description provided for @noRes.
   ///
   /// In en, this message translates to:

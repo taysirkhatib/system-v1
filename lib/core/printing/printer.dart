@@ -38,6 +38,22 @@ class SystemPrinter implements ReceiptPrinter {
     }
     await Printing.layoutPdf(onLayout: (_) async => pdf, name: jobName, format: format);
   }
+
+  /// Prints straight away, never opening a dialog: to the chosen printer, or, when none is chosen
+  /// or it is no longer installed, to the Windows default printer. Throws [NoPrinter] when
+  /// Windows has no printer at all.
+  Future<void> printDirect(Uint8List pdf, {required String jobName, required PdfPageFormat format}) async {
+    final ps = await Printing.listPrinters();
+    final p = ps.where((x) => printerName.isNotEmpty && x.name == printerName).firstOrNull ?? ps.where((x) => x.isDefault).firstOrNull ?? ps.firstOrNull;
+    if (p == null) throw const NoPrinter();
+    final ok = await Printing.directPrintPdf(printer: p, onLayout: (_) async => pdf, name: jobName, format: format);
+    if (!ok) throw Exception(p.name);
+  }
+}
+
+/// Windows has no printer installed.
+class NoPrinter implements Exception {
+  const NoPrinter();
 }
 
 /// Future ESC/POS printers (58/80 mm) plug in here: build the receipt as ESC/POS bytes

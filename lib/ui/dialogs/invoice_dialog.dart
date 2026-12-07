@@ -75,18 +75,23 @@ Future<InvoiceDoc> invoiceDoc(WidgetRef ref, S t, InvoiceView v) async {
   );
 }
 
-/// Prints an invoice's receipt straight away (no preview): to the receipt printer chosen in
-/// Settings, or through the Windows print dialog when none is chosen. Returns an error, if any.
-Future<String?> printReceipt(WidgetRef ref, S t, String id) async {
+/// Prints an invoice's receipt straight away, with no preview or dialog: to the receipt printer
+/// chosen in Settings, or the Windows default printer. Returns what to tell the cashier: a
+/// success note, or why nothing was printed (the sale itself is already saved).
+Future<({bool ok, String message})> printReceipt(WidgetRef ref, S t, String id) async {
+  var number = '';
   try {
     final v = await ref.read(salesRepoProvider).invoice(id);
-    if (v == null) return t.errorT;
+    if (v == null) return (ok: false, message: t.errorT);
+    number = v.inv.number;
     final s = ref.read(settingsProvider);
     final bytes = await receiptPdf(await invoiceDoc(ref, t, v), paper: s.paper);
-    await SystemPrinter(printerName: s.s('printer')).printPdf(bytes, jobName: v.inv.number, format: rollFormat(s.paper));
-    return null;
+    await SystemPrinter(printerName: s.s('printer')).printDirect(bytes, jobName: number, format: rollFormat(s.paper));
+    return (ok: true, message: '${t.saleSaved(number)} · ${t.printNote}');
+  } on NoPrinter {
+    return (ok: false, message: t.noPrinter(number));
   } catch (e) {
-    return '$e';
+    return (ok: false, message: '${t.saleSaved(number)} · ${t.printFail('$e')}');
   }
 }
 

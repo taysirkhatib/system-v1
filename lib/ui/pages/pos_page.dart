@@ -280,11 +280,9 @@ class _CartPanelState extends ConsumerState<CartPanel> {
         x.clear();
       }
       if (!mounted) return;
-      Toast.show(context, t.saleSaved(number));
-      if (print) {
-        final err = await printReceipt(ref, t, id);
-        if (mounted) Toast.show(context, err == null ? '${t.saleSaved(number)} · ${t.printNote}' : t.printFail(err), bad: err != null);
-      }
+      if (!print) return Toast.show(context, t.saleSaved(number));
+      final r = await printReceipt(ref, t, id);
+      if (mounted) Toast.show(context, r.message, bad: !r.ok);
     } catch (e) {
       if (mounted) Toast.show(context, '${t.errorT}: $e', bad: true);
     } finally {

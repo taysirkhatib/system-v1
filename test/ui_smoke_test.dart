@@ -250,6 +250,48 @@ void main() {
       await tester.pump(const Duration(seconds: 4));
     });
   }
+  // "Complete & print" never opens a print dialog: it prints straight to the chosen or default
+  // printer, and with no printer at all it still saves the sale and says so.
+  for (final printers in [<Map<String, Object>>[], [{'url': 'POS-80', 'name': 'POS-80', 'default': true, 'available': true}]]) {
+    testWidgets('complete & print · ${printers.isEmpty ? 'no printer' : 'default printer'}', (tester) async {
+      final calls = <MethodCall>[];
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(const MethodChannel('net.nfet.printing'), (call) async {
+        calls.add(call);
+        return call.method == 'listPrinters' ? printers : 1;
+      });
+      tester.view.physicalSize = const Size(1366, 680);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(await boot(tester));
+      await settle(tester);
+      final box = ProviderScope.containerOf(tester.element(find.byType(MaterialApp)));
+      box.read(routerProvider).go('/sell');
+      await settle(tester);
+      final items = (await tester.runAsync(() => db.select(db.items).get()))!;
+      final cart = box.read(cartProvider);
+      cart.put(items.first.id, 1000, items.first.priceCents);
+      await settle(tester);
+      final before = (await tester.runAsync(() => db.select(db.invoices).get()))!.length;
+      await tester.tap(find.text('Complete & print'));
+      for (var i = 0; i < 6; i++) {
+        await settle(tester);
+      }
+      final after = (await tester.runAsync(() => db.select(db.invoices).get()))!.length;
+      expect(after, before + 1);
+      expect(cart.isEmpty, isTrue);
+      final prints = calls.where((c) => c.method == 'printPdf').toList();
+      if (printers.isEmpty) {
+        expect(prints, isEmpty);
+        expect(find.textContaining('no printer found'), findsOneWidget);
+      } else {
+        // Sent to the default printer by name: no dialog (a dialog is a printPdf call without one).
+        expect(prints.length, 1);
+        expect((prints.single.arguments as Map)['printer'], 'POS-80');
+      }
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 4));
+    });
+  }
 }
 
 /// Ids of sample records to open dialogs on.
