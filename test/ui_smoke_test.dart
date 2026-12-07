@@ -22,6 +22,7 @@ import 'package:mizan/ui/pages/accounts_page.dart';
 import 'package:mizan/ui/pages/inventory_page.dart';
 import 'package:mizan/ui/pages/settings_page.dart';
 import 'package:mizan/ui/shell/command_palette.dart';
+import 'package:mizan/ui/shell/shell.dart' show sideCollapsedProvider;
 import 'package:mizan/ui/widgets/alerts_list.dart';
 
 /// Opens every page (English and Arabic, wide and narrow) with the sample shop and fails on any
@@ -181,10 +182,10 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
     });
   }
-  // A full cart must fit beside the items with no page scroll: the buttons stay on screen in cash and
-  // debt mode, and "Complete sale" saves the sale and empties the cart.
-  for (final size in [const Size(1366, 768), const Size(1920, 1080)]) {
-    testWidgets('sell page with a full cart · ${size.width.toInt()}', (tester) async {
+  // A full cart sits beside the items and fits with no page scroll: the buttons stay on screen in cash
+  // and debt mode, and "Complete sale" saves the sale and empties the cart. Also slides the sidebar.
+  for (final size in [const Size(1366, 680), const Size(1366, 768), const Size(1920, 1080)]) {
+    testWidgets('sell page with a full cart · ${size.width.toInt()}x${size.height.toInt()}', (tester) async {
       tester.view.physicalSize = size;
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -211,6 +212,19 @@ void main() {
 
       onScreen('Complete sale');
       onScreen('Complete & print');
+      // Beside the items, not under them.
+      final cartTop = tester.getRect(find.text('Complete sale')).left;
+      final firstItem = tester.getRect(find.text(items.first.nameEn).first);
+      if (cartTop <= firstItem.right) errors.add('cart is not beside the items');
+      // Fold and open the sidebar through every frame of the slide.
+      for (final fold in [true, false]) {
+        box.read(sideCollapsedProvider.notifier).state = fold;
+        for (var f = 0; f < 20; f++) {
+          await tester.pump(const Duration(milliseconds: 16));
+        }
+      }
+      await settle(tester);
+      onScreen('Complete sale');
       cart.update((m) {
         m.method = 'credit';
         m.customer = 'new';

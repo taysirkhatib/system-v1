@@ -27,16 +27,22 @@ class _AppShellState extends ConsumerState<AppShell> with SingleTickerProviderSt
   late final Animation<double> _sideCurve = CurvedAnimation(parent: _side, curve: Curves.easeOutCubic, reverseCurve: Curves.easeInCubic);
   bool? _target;
 
+  /// Whether the sidebar shows its full content (true from the first frame of opening until the
+  /// last frame of folding). Changes twice per slide, so the sidebar is rebuilt only then.
+  final _open = ValueNotifier<bool>(true);
+
   @override
   void initState() {
     super.initState();
     HardwareKeyboard.instance.addHandler(_onKey);
+    _side.addListener(() => _open.value = _side.value > 0);
   }
 
   @override
   void dispose() {
     HardwareKeyboard.instance.removeHandler(_onKey);
     _side.dispose();
+    _open.dispose();
     super.dispose();
   }
 
@@ -96,6 +102,18 @@ class _AppShellState extends ConsumerState<AppShell> with SingleTickerProviderSt
     final width = MediaQuery.sizeOf(context).width;
     final collapsed = (ref.watch(sideCollapsedProvider) ?? s.sideCollapsed) || width < 1100;
     _syncSide(collapsed);
+    // Made once per build (not per frame), so the slide only moves and clips them.
+    final side = ClipRect(
+      child: ValueListenableBuilder<bool>(
+        valueListenable: _open,
+        builder: (context, open, _) => OverflowBox(
+          alignment: AlignmentDirectional.topStart,
+          minWidth: open ? _sideOpen : _sideFolded,
+          maxWidth: open ? _sideOpen : _sideFolded,
+          child: RepaintBoundary(child: Sidebar(view: widget.view, collapsed: !open)),
+        ),
+      ),
+    );
     return Scaffold(
       backgroundColor: c.bg,
       body: Stack(children: [
@@ -114,31 +132,14 @@ class _AppShellState extends ConsumerState<AppShell> with SingleTickerProviderSt
             ),
           ),
         ),
-        Row(children: [
-          // The sidebar's content is laid out at its final width and clipped while the panel
-          // slides, so nothing is squeezed (no overflow) during the animation.
-          AnimatedBuilder(
+        // Smooth slide: per frame only the sidebar's clip and the panel's position change. The panel
+        // keeps one width while sliding (the folded-sidebar width, so it always reaches the window
+        // edge) and is laid out once at its final width when the slide ends: no relayout or repaint
+        // of the page on every frame.
+        LayoutBuilder(
+          builder: (context, k) => AnimatedBuilder(
             animation: _sideCurve,
-            builder: (context, _) {
-              final v = _sideCurve.value;
-              final open = _side.value > 0;
-              final w = _sideFolded + (_sideOpen - _sideFolded) * v;
-              return SizedBox(
-                width: w,
-                child: ClipRect(
-                  child: OverflowBox(
-                    alignment: AlignmentDirectional.topStart,
-                    minWidth: open ? _sideOpen : _sideFolded,
-                    maxWidth: open ? _sideOpen : _sideFolded,
-                    child: Sidebar(view: widget.view, collapsed: !open),
-                  ),
-                ),
-              );
-            },
-          ),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(0, 12, 12, 12),
+            child: RepaintBoundary(
               child: Container(
                 clipBehavior: Clip.antiAlias,
                 decoration: BoxDecoration(
@@ -156,8 +157,22 @@ class _AppShellState extends ConsumerState<AppShell> with SingleTickerProviderSt
                 ]),
               ),
             ),
+            builder: (context, panel) {
+              final w = _sideFolded + (_sideOpen - _sideFolded) * _sideCurve.value;
+              final pw = (_side.isAnimating ? k.maxWidth - _sideFolded : k.maxWidth - w) - 12;
+              return Stack(clipBehavior: Clip.hardEdge, children: [
+                PositionedDirectional(
+                  start: 0,
+                  top: 0,
+                  bottom: 0,
+                  width: w,
+                  child: side,
+                ),
+                PositionedDirectional(start: w, top: 12, bottom: 12, width: pw, child: panel!),
+              ]);
+            },
           ),
-        ]),
+        ),
       ]),
     );
   }

@@ -1,4 +1,7 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/calc.dart';
@@ -104,9 +107,8 @@ class _PosPageState extends ConsumerState<PosPage> {
             return AutoGrid(minWidth: 168, gap: 12, children: [for (final i in ls) _ItemTile(i)]);
           }),
         ]);
-        // The cart fills the height beside the items and never scrolls as a whole. Only very short
-        // windows (where it cannot fit) fall back to one scrolling column.
-        if (wide && k.maxHeight >= 530) {
+        // The cart sits beside the items at full height.
+        if (wide) {
           return Padding(
             padding: const EdgeInsets.fromLTRB(28, 18, 28, 20),
             child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -348,17 +350,20 @@ class _CartPanelState extends ConsumerState<CartPanel> {
     ];
 
     // Totals, payment and the two finish buttons: always visible.
-    final bottom = Gap(gap: 10, children: [
+    final bottom = Gap(gap: 8, children: [
       Container(height: 1, color: c.line),
+      // Subtotal and the discount box share one row.
       Row(children: [
-        Expanded(child: Text(t.subtotal, style: TextStyle(color: c.mut, fontSize: 14))),
+        Text(t.subtotal, style: TextStyle(color: c.mut, fontSize: 14)),
+        const SizedBox(width: 8),
         Num(f.money(tot.subtotal), size: 14, weight: FontWeight.w500),
+        const Spacer(),
+        if (session?.can(Perm.discount) ?? false) ...[
+          Text(t.discount, style: TextStyle(color: c.mut, fontSize: 14)),
+          const SizedBox(width: 8),
+          SizedBox(width: 92, child: MzInput(controller: _disc, number: true, hint: '0.00', height: 32, fontSize: 14, textAlign: TextAlign.end, onChanged: (v) => upd((m) => m.discount = v))),
+        ],
       ]),
-      if (session?.can(Perm.discount) ?? false)
-        Row(children: [
-          Expanded(child: Text(t.discount, style: TextStyle(color: c.mut, fontSize: 14))),
-          SizedBox(width: 110, child: MzInput(controller: _disc, number: true, hint: '0.00', height: 34, fontSize: 14, textAlign: TextAlign.end, onChanged: (v) => upd((m) => m.discount = v))),
-        ]),
       if (tot.vat > 0)
         Row(children: [
           Expanded(child: Text('${t.vatLine(Fmt.trimNum(s.vat.rateBp * 10))}${s.vat.included ? ' · ${t.vatIncl}' : ''}', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: c.mut, fontSize: 14))),
@@ -441,20 +446,76 @@ class _CartPanelState extends ConsumerState<CartPanel> {
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
       child: LayoutBuilder(
         builder: (context, k) {
-          final all = Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [head, const SizedBox(height: 8), ...lines, bottom]);
-          if (!widget.fill) return all;
-          // A window too short for the totals and buttons scrolls rather than cutting them off.
-          if (k.maxHeight < 480) return SingleChildScrollView(child: all);
-          return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            head,
-            const SizedBox(height: 8),
-            Expanded(child: ListView(padding: EdgeInsets.zero, children: lines)),
-            bottom,
-          ]);
+          if (!widget.fill) {
+            return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [head, const SizedBox(height: 8), ...lines, bottom]);
+          }
+          // Totals and buttons pinned at the bottom, lines in the space left. Only if even the
+          // totals do not fit (a very short window) does the cart scroll.
+          return SingleChildScrollView(
+            child: _CartColumn(
+              height: k.maxHeight,
+              children: [
+                Padding(padding: const EdgeInsets.only(bottom: 8), child: head),
+                ListView(padding: EdgeInsets.zero, children: lines),
+                bottom,
+              ],
+            ),
+          );
         },
       ),
     );
   }
+}
+
+/// Lays out [head], [lines] and [bottom] top to bottom in [height]: head and bottom at their own
+/// height, the lines in what is left (at least [minLines]). It is taller than [height] only when
+/// head + bottom + minLines do not fit, so the scroll view around it scrolls only then.
+class _CartColumn extends MultiChildRenderObjectWidget {
+  const _CartColumn({required this.height, required super.children}) : assert(children.length == 3);
+  final double height;
+  @override
+  RenderObject createRenderObject(BuildContext context) => _RenderCartColumn(height);
+  @override
+  void updateRenderObject(BuildContext context, _RenderCartColumn renderObject) => renderObject.height = height;
+}
+
+class _CartParentData extends ContainerBoxParentData<RenderBox> {}
+
+class _RenderCartColumn extends RenderBox with ContainerRenderObjectMixin<RenderBox, _CartParentData>, RenderBoxContainerDefaultsMixin<RenderBox, _CartParentData> {
+  _RenderCartColumn(this._height);
+  static const minLines = 56.0;
+  double _height;
+  set height(double v) {
+    if (v == _height) return;
+    _height = v;
+    markNeedsLayout();
+  }
+
+  @override
+  void setupParentData(RenderBox child) {
+    if (child.parentData is! _CartParentData) child.parentData = _CartParentData();
+  }
+
+  @override
+  void performLayout() {
+    final w = constraints.maxWidth;
+    final head = firstChild!, lines = childAfter(head)!, bottom = childAfter(lines)!;
+    final loose = BoxConstraints.tightFor(width: w);
+    head.layout(loose, parentUsesSize: true);
+    bottom.layout(loose, parentUsesSize: true);
+    final lh = math.max(minLines, _height - head.size.height - bottom.size.height);
+    lines.layout(BoxConstraints.tightFor(width: w, height: lh));
+    (head.parentData! as _CartParentData).offset = Offset.zero;
+    (lines.parentData! as _CartParentData).offset = Offset(0, head.size.height);
+    (bottom.parentData! as _CartParentData).offset = Offset(0, head.size.height + lh);
+    size = constraints.constrain(Size(w, head.size.height + lh + bottom.size.height));
+  }
+
+  @override
+  void paint(PaintingContext context, Offset offset) => defaultPaint(context, offset);
+
+  @override
+  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) => defaultHitTestChildren(result, position: position);
 }
 
 /// What is left to pay, or the change to give back (in USD or LBP).
@@ -475,7 +536,8 @@ class _ChangeBox extends ConsumerWidget {
           Expanded(
             child: Text(
               debt ? t.leaveDebt(f.money(st.remaining)) : t.tooLittle,
-              maxLines: 2,
+              maxLines: debt ? 1 : 2,
+              overflow: TextOverflow.ellipsis,
               style: TextStyle(fontSize: 12.5, color: debt ? c.warn : c.red, fontWeight: FontWeight.w600),
             ),
           ),
