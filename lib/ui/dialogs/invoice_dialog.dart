@@ -75,26 +75,6 @@ Future<InvoiceDoc> invoiceDoc(WidgetRef ref, S t, InvoiceView v) async {
   );
 }
 
-/// Prints an invoice's receipt straight away, with no preview or dialog: to the receipt printer
-/// chosen in Settings, or the Windows default printer. Returns what to tell the cashier: a
-/// success note, or why nothing was printed (the sale itself is already saved).
-Future<({bool ok, String message})> printReceipt(WidgetRef ref, S t, String id) async {
-  var number = '';
-  try {
-    final v = await ref.read(salesRepoProvider).invoice(id);
-    if (v == null) return (ok: false, message: t.errorT);
-    number = v.inv.number;
-    final s = ref.read(settingsProvider);
-    final bytes = await receiptPdf(await invoiceDoc(ref, t, v), paper: s.paper);
-    await SystemPrinter(printerName: s.s('printer')).printDirect(bytes, jobName: number, format: rollFormat(s.paper));
-    return (ok: true, message: '${t.saleSaved(number)} · ${t.printNote}');
-  } on NoPrinter {
-    return (ok: false, message: t.noPrinter(number));
-  } catch (e) {
-    return (ok: false, message: '${t.saleSaved(number)} · ${t.printFail('$e')}');
-  }
-}
-
 class _InvoiceDialog extends ConsumerStatefulWidget {
   const _InvoiceDialog({required this.id, required this.fresh});
   final String id;
@@ -133,6 +113,9 @@ class _InvoiceDialogState extends ConsumerState<_InvoiceDialog> {
       final doc = await invoiceDoc(ref, t, x);
       final paper = ref.read(settingsProvider).paper;
       bytes = mode == 'a4' ? await a4Pdf(doc) : await receiptPdf(doc, paper: paper);
+      // Print and Save PDF work as soon as the document is ready, before the picture is drawn.
+      if (!mounted || g != _gen) return;
+      setState(() => pdf = bytes);
       final image = await previewPng(bytes, dpi: mode == 'a4' ? 110 : 200);
       if (!mounted || g != _gen) return;
       setState(() {
@@ -153,12 +136,17 @@ class _InvoiceDialogState extends ConsumerState<_InvoiceDialog> {
     final b = pdf, x = v;
     if (b == null || x == null) return;
     final s = ref.read(settingsProvider);
+    final t = context.t;
     try {
+      // Straight to the printer, no second dialog: receipts to the receipt printer chosen in
+      // Settings, A4 (or when none is chosen) to the Windows default printer.
       await SystemPrinter(printerName: mode == 'a4' ? '' : s.s('printer'))
-          .printPdf(b, jobName: x.inv.number, format: mode == 'a4' ? PdfPageFormat.a4 : rollFormat(s.paper));
-      if (mounted) Toast.show(context, context.t.printNote);
+          .printDirect(b, jobName: x.inv.number, format: mode == 'a4' ? PdfPageFormat.a4 : rollFormat(s.paper));
+      if (mounted) Toast.show(context, t.printNote);
+    } on NoPrinter {
+      if (mounted) Toast.show(context, t.noPrinter, bad: true);
     } catch (e) {
-      if (mounted) Toast.show(context, context.t.printFail('$e'), bad: true);
+      if (mounted) Toast.show(context, t.printFail('$e'), bad: true);
     }
   }
 
@@ -263,7 +251,8 @@ class _InvoiceDialogState extends ConsumerState<_InvoiceDialog> {
       actions: x == null
           ? []
           : [
-              if (x.due > 0 && (session?.can(Perm.payments) ?? false))
+              // Right after a sale the choices are just WhatsApp, PDF and Print.
+              if (!widget.fresh && x.due > 0 && (session?.can(Perm.payments) ?? false))
                 MzButton(
                   label: t.recordPay,
                   icon: 'wallet',

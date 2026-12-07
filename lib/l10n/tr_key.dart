@@ -400,6 +400,8 @@ String trKey(S t, String key) {
       return t.noPermission;
     case 'noPhone':
       return t.noPhone;
+    case 'noPrinter':
+      return t.noPrinter;
     case 'noRes':
       return t.noRes;
     case 'noWaste':

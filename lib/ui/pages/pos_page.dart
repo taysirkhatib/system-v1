@@ -281,8 +281,8 @@ class _CartPanelState extends ConsumerState<CartPanel> {
       }
       if (!mounted) return;
       if (!print) return Toast.show(context, t.saleSaved(number));
-      final r = await printReceipt(ref, t, id);
-      if (mounted) Toast.show(context, r.message, bad: !r.ok);
+      // The invoice preview: print it, save it as PDF or send it on WhatsApp.
+      showInvoice(context, id, fresh: true);
     } catch (e) {
       if (mounted) Toast.show(context, '${t.errorT}: $e', bad: true);
     } finally {

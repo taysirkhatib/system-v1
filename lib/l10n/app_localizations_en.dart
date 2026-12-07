@@ -670,9 +670,8 @@ class SEn extends S {
   String get noPhone => 'No phone number saved';
 
   @override
-  String noPrinter(String n) {
-    return 'Sale saved · $n — no printer found. Add a printer in Windows or choose one in Settings.';
-  }
+  String get noPrinter =>
+      'No printer found. Add a printer in Windows or choose one in Settings.';
 
   @override
   String get noRes => 'No reservations here';

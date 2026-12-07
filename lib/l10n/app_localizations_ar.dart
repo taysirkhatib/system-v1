@@ -668,9 +668,8 @@ class SAr extends S {
   String get noPhone => 'لا يوجد رقم هاتف';
 
   @override
-  String noPrinter(String n) {
-    return 'تم حفظ البيع · $n — لا توجد طابعة. أضف طابعة في ويندوز أو اخترها من الإعدادات.';
-  }
+  String get noPrinter =>
+      'لا توجد طابعة. أضف طابعة في ويندوز أو اخترها من الإعدادات.';
 
   @override
   String get noRes => 'لا توجد حجوزات هنا';

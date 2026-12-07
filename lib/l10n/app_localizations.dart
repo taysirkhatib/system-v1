@@ -1360,8 +1360,8 @@ abstract class S {
   /// No description provided for @noPrinter.
   ///
   /// In en, this message translates to:
-  /// **'Sale saved · {n} — no printer found. Add a printer in Windows or choose one in Settings.'**
-  String noPrinter(String n);
+  /// **'No printer found. Add a printer in Windows or choose one in Settings.'**
+  String get noPrinter;
 
   /// No description provided for @noRes.
   ///

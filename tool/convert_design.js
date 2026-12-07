@@ -144,7 +144,7 @@ const X = {
   debt: ['Debt', 'دين'],
   checkoutPrint: ['Complete & print', 'إتمام وطباعة'],
   saleSaved: ['Sale saved · {n}', 'تم حفظ البيع · {n}'],
-  noPrinter: ['Sale saved · {n} — no printer found. Add a printer in Windows or choose one in Settings.', 'تم حفظ البيع · {n} — لا توجد طابعة. أضف طابعة في ويندوز أو اخترها من الإعدادات.'],
+  noPrinter: ['No printer found. Add a printer in Windows or choose one in Settings.', 'لا توجد طابعة. أضف طابعة في ويندوز أو اخترها من الإعدادات.'],
 };
 Object.assign(L, X);
 

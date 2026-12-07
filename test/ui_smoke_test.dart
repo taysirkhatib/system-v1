@@ -12,7 +12,7 @@ import 'package:mizan/data/providers.dart';
 import 'package:mizan/data/seed.dart';
 import 'package:mizan/ui/app.dart';
 import 'package:mizan/ui/cart_model.dart';
-import 'package:mizan/ui/common.dart' show pagePaths, PageScaffold;
+import 'package:mizan/ui/common.dart' show pagePaths, PageScaffold, DialogShell;
 import 'package:mizan/ui/dialogs/invoice_dialog.dart';
 import 'package:mizan/ui/dialogs/pay_dialog.dart';
 import 'package:mizan/ui/dialogs/purchase_dialog.dart';
@@ -250,8 +250,8 @@ void main() {
       await tester.pump(const Duration(seconds: 4));
     });
   }
-  // "Complete & print" never opens a print dialog: it prints straight to the chosen or default
-  // printer, and with no printer at all it still saves the sale and says so.
+  // "Complete & print" saves the sale and opens the invoice preview with WhatsApp, Save PDF and
+  // Print. Print there goes straight to the printer (no second dialog), or says there is none.
   for (final printers in [<Map<String, Object>>[], [{'url': 'POS-80', 'name': 'POS-80', 'default': true, 'available': true}]]) {
     testWidgets('complete & print · ${printers.isEmpty ? 'no printer' : 'default printer'}', (tester) async {
       final calls = <MethodCall>[];
@@ -279,12 +279,23 @@ void main() {
       final after = (await tester.runAsync(() => db.select(db.invoices).get()))!.length;
       expect(after, before + 1);
       expect(cart.isEmpty, isTrue);
+      // The preview with its three choices, and nothing printed yet.
+      expect(find.byType(DialogShell), findsOneWidget);
+      for (final b in ['WhatsApp', 'Save PDF', 'Print']) {
+        expect(find.text(b), findsOneWidget, reason: b);
+      }
+      expect(find.text('Record payment'), findsNothing);
+      expect(calls.where((c) => c.method == 'printPdf'), isEmpty);
+      await tester.tap(find.text('Print'));
+      for (var i = 0; i < 4; i++) {
+        await settle(tester);
+      }
       final prints = calls.where((c) => c.method == 'printPdf').toList();
       if (printers.isEmpty) {
         expect(prints, isEmpty);
-        expect(find.textContaining('no printer found'), findsOneWidget);
+        expect(find.textContaining('No printer found'), findsOneWidget);
       } else {
-        // Sent to the default printer by name: no dialog (a dialog is a printPdf call without one).
+        // Sent to the default printer by name: no Windows dialog (that is a printPdf call without one).
         expect(prints.length, 1);
         expect((prints.single.arguments as Map)['printer'], 'POS-80');
       }
