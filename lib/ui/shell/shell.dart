@@ -152,7 +152,9 @@ class _AppShellState extends ConsumerState<AppShell> with SingleTickerProviderSt
                   ],
                 ),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  TopBar(view: widget.view),
+                  // The full app bar (shop logo, date, search, alerts) is on the Dashboard only; other
+                  // pages show just their icon and title in a slim header, leaving more height.
+                  if (widget.view == 'dashboard') TopBar(view: widget.view),
                   Expanded(child: RepaintBoundary(child: widget.child)),
                 ]),
               ),

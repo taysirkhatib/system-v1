@@ -8,6 +8,7 @@ import '../core/ui/dialogs.dart';
 import '../core/ui/widgets.dart';
 import '../core/whatsapp.dart';
 import '../data/providers.dart';
+import '../l10n/app_localizations.dart';
 import '../l10n/tr_key.dart';
 
 export '../core/format.dart';
@@ -137,7 +138,20 @@ class PageScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.c, t = context.t;
-    final header = Padding(
+    final header = view == 'dashboard' ? _fullHeader(c, t) : _slimHeader(c, t);
+    if (body != null) {
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [header, Expanded(child: body!)]);
+    }
+    return SingleChildScrollView(
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        header,
+        Padding(padding: const EdgeInsets.fromLTRB(28, 18, 28, 32), child: Gap(children: children ?? const [])),
+      ]),
+    );
+  }
+
+  /// Dashboard: big title and description under the full app bar.
+  Widget _fullHeader(MzColors c, S t) => Padding(
       padding: const EdgeInsets.fromLTRB(28, 24, 28, 2),
       child: Wrap(
         alignment: WrapAlignment.spaceBetween,
@@ -154,16 +168,36 @@ class PageScaffold extends StatelessWidget {
         ],
       ),
     );
-    if (body != null) {
-      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [header, Expanded(child: body!)]);
-    }
-    return SingleChildScrollView(
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        header,
-        Padding(padding: const EdgeInsets.fromLTRB(28, 18, 28, 32), child: Gap(children: children ?? const [])),
-      ]),
-    );
-  }
+
+  /// Other pages (no app bar): one slim row with the page's red round icon and title, and the
+  /// page's buttons on the right.
+  Widget _slimHeader(MzColors c, S t) => Padding(
+        padding: const EdgeInsets.fromLTRB(28, 16, 28, 0),
+        child: Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          runSpacing: 10,
+          spacing: 16,
+          children: [
+            Row(mainAxisSize: MainAxisSize.min, children: [
+              Container(
+                width: 40,
+                height: 40,
+                alignment: Alignment.center,
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: LinearGradient(begin: Alignment(-.5, -1), end: Alignment(.5, 1), colors: [kRedA, kRedB]),
+                  boxShadow: [BoxShadow(color: Color(0x99B3261F), blurRadius: 12, offset: Offset(0, 5), spreadRadius: -5)],
+                ),
+                child: MzIcon(pageIcons[view]!, size: 19, color: Colors.white),
+              ),
+              const SizedBox(width: 12),
+              Text(trKey(t, view), style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800, letterSpacing: -.5, height: 1.15)),
+            ]),
+            if (actions.isNotEmpty) Wrap(spacing: 10, runSpacing: 10, children: actions),
+          ],
+        ),
+      );
 }
 
 /// Search box with a magnifier.
