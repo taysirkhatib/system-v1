@@ -444,7 +444,7 @@ class _ReadyCard extends StatelessWidget {
   }
 }
 
-/// Shop logo + name | page name and date | Search (Ctrl+K) and the alerts bell.
+/// Shop logo + name | page name and date | Search and the alerts bell.
 class TopBar extends ConsumerWidget {
   const TopBar({super.key, required this.view});
   final String view;
@@ -518,22 +518,9 @@ class TopBar extends ConsumerWidget {
             constraints: BoxConstraints(minWidth: narrow ? 220 : 300),
             padding: const EdgeInsetsDirectional.fromSTEB(22, 0, 18, 0),
             decoration: BoxDecoration(color: c.card, borderRadius: BorderRadius.circular(99), boxShadow: h ? c.shadowLift : shadow),
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
+            child: Row(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               Text(t.search7, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: c.ink)),
               const SizedBox(width: 40),
-              if (!narrow) ...[
-                for (final k in ['Ctrl', 'K'])
-                  Container(
-                    margin: const EdgeInsetsDirectional.only(end: 3),
-                    constraints: const BoxConstraints(minWidth: 24),
-                    height: 24,
-                    padding: const EdgeInsets.symmetric(horizontal: 5),
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(color: c.card2, borderRadius: BorderRadius.circular(7), border: Border.all(color: c.line2)),
-                    child: Text(k, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: c.mut)),
-                  ),
-                const SizedBox(width: 9),
-              ],
               MzIcon('search', size: 20, color: c.ink),
             ]),
           ),
