@@ -1,0 +1,629 @@
+{
+  "@@locale": "en",
+  "a4": "A4 invoice / PDF",
+  "accounts": "Debts & payments",
+  "activate": "Activate",
+  "activateSub": "Enter the license key you received for this computer.",
+  "activateTitle": "Activate Mizan",
+  "active": "Active",
+  "addCategory": "Add category",
+  "addCust": "Add customer",
+  "addItem": "Add item",
+  "addLine": "Add item",
+  "addPay": "Payment",
+  "addRole": "Add role",
+  "addSup": "Add supplier",
+  "addToCart": "Add to cart",
+  "addUser": "Add user",
+  "added": "Added",
+  "address": "Address",
+  "adjust": "Adjust stock",
+  "alerts": "Needs attention",
+  "all": "All",
+  "allGood": "All clear — nothing needs attention",
+  "amount": "Amount",
+  "app": "Mizan",
+  "attSub": "Overdue orders, low stock and supplier balances",
+  "auto": "Auto",
+  "avail": "Available",
+  "avgTicket": "avg sale {x}",
+  "@avgTicket": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "backspace": "Delete",
+  "backup": "Copy backup (JSON)",
+  "backupDone": "Backup saved",
+  "backupFolder": "An encrypted copy is saved every day in Documents\\Mizan Backups. The last 30 are kept.",
+  "backupNow": "Back up now",
+  "backupPw": "Backup password (optional)",
+  "backupPwHint": "Needed to restore on another computer. Empty uses Mizan’s built-in key.",
+  "backupsT": "Backups",
+  "balance": "Balance",
+  "beef": "Beef",
+  "bestOf": "Best of the period",
+  "billTo": "Bill to",
+  "byAmount": "By amount",
+  "byKg": "Weight (kg)",
+  "byPc": "Piece",
+  "byWeight": "By weight",
+  "cancel": "Cancel",
+  "cancelRes": "Cancel reservation",
+  "card": "Card",
+  "cart": "Cart",
+  "cash": "Cash",
+  "catSaved": "Category saved",
+  "categories": "Categories",
+  "category": "Category",
+  "cc": "Country code",
+  "change": "Change",
+  "change2": "Change",
+  "changeGiven": "Change given",
+  "changeIn": "Give change in",
+  "checkout": "Complete sale",
+  "chicken": "Chicken",
+  "chooseCust": "Choose a customer",
+  "chooseSup": "Choose a supplier",
+  "clear": "Clear",
+  "clearAll": "Delete all shop data",
+  "clearAllQ": "This deletes all items, sales, orders, customers and suppliers. Users, settings and backups stay. Continue?",
+  "clearDone": "All shop data deleted",
+  "close": "Close",
+  "collapse": "Collapse sidebar",
+  "collectNow": "Collect now",
+  "collectedPct": "of sales collected",
+  "collectedToday": "Collected today",
+  "colour": "Colour",
+  "confirmPassword": "Confirm password",
+  "copied": "Copied",
+  "copyCsv": "Copy CSV",
+  "copyId": "Copy ID",
+  "createAccount": "Create account",
+  "credit": "On account",
+  "creditCol": "Paid",
+  "curSym": "Currency symbol",
+  "custOwe": "Customers owe you",
+  "customer": "Customer",
+  "customers": "Customers",
+  "d30": "30 days",
+  "d7": "7 days",
+  "daily": "Daily",
+  "dark": "Dark",
+  "darkMode": "Dark mode",
+  "dashSub": "{n} pickups due today or overdue. Here is your shop at a glance.",
+  "@dashSub": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "dashboard": "Dashboard",
+  "data": "Data",
+  "date": "Date",
+  "debit": "Charge",
+  "debtorsN": "{n} customers with balance",
+  "@debtorsN": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteItem": "Delete item",
+  "deleteItemQ": "Delete this item? Past invoices keep it.",
+  "deposit": "Deposit paid now",
+  "disabled": "Disabled",
+  "discount": "Discount",
+  "done": "Done",
+  "downFrom": "down from yesterday",
+  "driveAuto": "Upload each daily backup to Google Drive",
+  "driveConnect": "Connect Google Drive",
+  "driveConnected": "Connected to Google Drive",
+  "driveDisconnect": "Disconnect",
+  "driveFail": "Google Drive: {e}",
+  "@driveFail": {
+    "placeholders": {
+      "e": {
+        "type": "String"
+      }
+    }
+  },
+  "driveNotSet": "Google Drive needs an OAuth client ID in this build (see README).",
+  "driveUploaded": "Uploaded to Google Drive",
+  "driveWait": "Finish signing in in your browser…",
+  "dueAmt": "Due",
+  "dueToday": "Pickups today",
+  "edit": "Edit",
+  "editItem": "Edit item",
+  "editRes": "Edit reservation",
+  "editRoles": "Roles",
+  "editUser": "Edit user",
+  "edition": "Edition",
+  "emptyCart": "Tap an item to weigh it and add it to the sale",
+  "enterQty": "Enter a weight or quantity first",
+  "errorT": "Something went wrong",
+  "exact": "Exact",
+  "exceeds": "More than available — {r} is reserved for customers",
+  "@exceeds": {
+    "placeholders": {
+      "r": {
+        "type": "String"
+      }
+    }
+  },
+  "expand": "Expand sidebar",
+  "fifoHint": "Applied to the oldest open invoices first.",
+  "first150": "Showing the latest 150",
+  "footer": "Receipt footer",
+  "fromRes": "From reservation",
+  "full": "Full",
+  "fullyPaid": "Fully paid — just hand it over",
+  "g_money": "Money",
+  "g_ops": "Operations",
+  "g_stock": "Stock & insights",
+  "g_sys": "System",
+  "ge": "Good evening",
+  "gm": "Good morning",
+  "half": "Half",
+  "handover": "Hand over",
+  "handoverTitle": "Hand over order",
+  "hoConfirm": "Hand over & create invoice",
+  "inDrawer": "Cash and card received today",
+  "inLbp": "In LBP",
+  "inStock": "In stock",
+  "invNo": "Invoice",
+  "invTitle": "INVOICE",
+  "inventory": "Inventory",
+  "invoices": "Invoices",
+  "invoicesN": "{n} invoices",
+  "@invoicesN": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "issued": "Issued",
+  "item": "Item",
+  "itemDeleted": "Item deleted",
+  "itemSaved": "Item saved",
+  "items": "Items",
+  "itemsCount": "Items",
+  "kg": "kg",
+  "kgSold": "Kg sold",
+  "lamb": "Lamb",
+  "langTheme": "Language & look",
+  "language": "Language",
+  "last7": "Sales, last 7 days",
+  "lastAct": "Last activity",
+  "lastBackup": "Last backup",
+  "lateRes": "{id} · {name} has not picked up",
+  "@lateRes": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "later": "Pay later",
+  "lbp": "LBP",
+  "leaveDebt": "{x} will be added to the customer’s account",
+  "@leaveDebt": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      }
+    }
+  },
+  "left": "left",
+  "licActive": "Licensed to {shop}",
+  "@licActive": {
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
+  "licInvalid": "This key is not valid.",
+  "licOtherMachine": "This key belongs to a different computer.",
+  "licenseKey": "License key",
+  "licenseT": "License",
+  "light": "Light",
+  "lightMode": "Light mode",
+  "loadSample": "Start with sample data",
+  "loadSampleHint": "Fills Mizan with realistic items, sales and orders so you can try it. Clear it later in Settings.",
+  "lowAt": "Alert when below",
+  "lowCount": "Low or out",
+  "lowMsg": "Only {q} left",
+  "@lowMsg": {
+    "placeholders": {
+      "q": {
+        "type": "String"
+      }
+    }
+  },
+  "machineId": "Machine ID",
+  "machineIdHint": "Send this ID to your Mizan seller to receive a key.",
+  "margin": "Margin",
+  "marginOf": "{p}% margin",
+  "@marginOf": {
+    "placeholders": {
+      "p": {
+        "type": "String"
+      }
+    }
+  },
+  "markReady": "Mark ready",
+  "menu": "Menu",
+  "money": "Currency",
+  "monthly": "Monthly",
+  "more": "More",
+  "moveBack": "Move back a step",
+  "name": "Name",
+  "nameAr": "Name (Arabic)",
+  "nameEn": "Name (English)",
+  "needCust": "Choose a customer to leave a balance on account",
+  "needName": "Enter the customer name",
+  "needUsername": "Enter a username",
+  "never": "Never",
+  "newCust": "+ New customer",
+  "newPassword": "New password (empty keeps the current one)",
+  "newPurchase": "New purchase",
+  "newRes": "New reservation",
+  "newSale": "New sale",
+  "newStock": "New stock",
+  "newSup": "+ New supplier",
+  "noBackups": "No backups found",
+  "noCode": "No item with code {c}",
+  "@noCode": {
+    "placeholders": {
+      "c": {
+        "type": "String"
+      }
+    }
+  },
+  "noData": "No sales in this period",
+  "noInv": "No invoices match",
+  "noItems": "Nothing found",
+  "noMatch": "No matches",
+  "noPermission": "You don’t have permission for this",
+  "noPhone": "No phone number saved",
+  "noRes": "No reservations here",
+  "noWaste": "No waste recorded",
+  "notes": "Notes",
+  "nothingNow": "Nothing now",
+  "notify": "Notify",
+  "openFolder": "Open folder",
+  "openInv": "{n} open invoices",
+  "@openInv": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "openNow": "Open",
+  "openOrders": "Open orders",
+  "openStock": "Opening stock",
+  "ordersN": "{n} orders",
+  "@ordersN": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "other": "Other",
+  "outMsg": "Out of stock",
+  "overdue": "Overdue",
+  "oweSup": "You owe {name}",
+  "@oweSup": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "owes": "owes",
+  "owner": "Owner",
+  "ownerName": "Your name",
+  "ownerRoleNote": "The Owner role always has every permission.",
+  "pagesG": "Pages",
+  "paid": "Paid",
+  "paidLbp": "Paid in LBP",
+  "paidNow": "Paid now",
+  "paidUsd": "Paid in USD",
+  "paper": "Thermal paper width",
+  "partial": "Partly paid",
+  "partySaved": "Saved",
+  "password": "Password",
+  "payBreak": "Payments breakdown",
+  "payBreakSub": "Last 7 days, by how customers paid",
+  "payLbp": "LBP",
+  "payMix": "How it was paid",
+  "payRecorded": "Payment recorded",
+  "paySup": "Pay supplier",
+  "payUsd": "USD",
+  "payment": "Payment",
+  "payments": "Payments",
+  "pc": "pc",
+  "pdf": "Save PDF",
+  "pdfNote": "Choose “Save as PDF” in the print dialog. The full app generates PDFs directly.",
+  "perKg": " /kg",
+  "perPc": " /pc",
+  "perm_backups": "Backups & restore",
+  "perm_credit": "Sell on account",
+  "perm_discount": "Give discounts",
+  "perm_inventory": "Edit items & stock",
+  "perm_invoices": "View invoices",
+  "perm_payments": "Record payments",
+  "perm_purchases": "Purchases & suppliers",
+  "perm_reports": "See reports & profit",
+  "perm_reservations": "Manage reservations",
+  "perm_sell": "Sell at the counter",
+  "perm_settings": "Change settings",
+  "perm_users": "Manage users",
+  "permissions": "Permissions",
+  "phone": "Phone",
+  "pickBackup": "Choose a backup",
+  "pickDay": "Pick a day",
+  "pickSub": "Due today or overdue",
+  "pickupDate": "Pickup date",
+  "pickupTime": "Pickup time",
+  "pin": "PIN",
+  "pinBad": "PIN must be 4 to 6 digits",
+  "pinOptional": "PIN, 4–6 digits (optional)",
+  "plu": "Scale code (PLU)",
+  "pos": "Sell",
+  "prep": "Marinated & ready",
+  "prepSub": "New and in-progress orders due by tomorrow",
+  "prepTitle": "To prepare",
+  "preview": "Preview receipt",
+  "price": "Price",
+  "print": "Print",
+  "printFail": "Could not print: {e}",
+  "@printFail": {
+    "placeholders": {
+      "e": {
+        "type": "String"
+      }
+    }
+  },
+  "printNote": "Sent to the printer",
+  "profit": "Gross profit",
+  "purList": "Supplier invoices",
+  "purMonth": "Purchases this month",
+  "purSaved": "Purchase saved — stock updated",
+  "purchase": "Purchase",
+  "purchases": "Purchases",
+  "pwMismatch": "Passwords do not match",
+  "pwShort": "Password must be at least 6 characters",
+  "qa_pay": "Collect or pay a balance",
+  "qa_pur": "Stock in from a supplier",
+  "qa_res": "Hold an order for a customer",
+  "qa_sale": "Weigh & sell",
+  "qty": "Qty",
+  "quick": "Quick amounts",
+  "quickAct": "Quick actions",
+  "rate": "LBP per $1",
+  "rateLine": "$1 = {r} LBP",
+  "@rateLine": {
+    "placeholders": {
+      "r": {
+        "type": "String"
+      }
+    }
+  },
+  "rateToday": "Today’s rate",
+  "rateUpdated": "Exchange rate updated",
+  "readyN": "{n} ready to hand over",
+  "@readyN": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "readyPickup": "Ready for pickup",
+  "reason": "Reason",
+  "receiptS": "Receipts & printing",
+  "receive": "Receive payment",
+  "receiveStock": "Received",
+  "recent": "Recent invoices",
+  "recentSub": "Latest sales from the counter",
+  "recordPay": "Record payment",
+  "remaining": "Remaining",
+  "remainingLbp": "Remaining in LBP",
+  "remind": "Send reminder",
+  "remove": "Remove",
+  "reorder": "Reorder",
+  "reports": "Reports",
+  "resCancelled": "Reservation cancelled",
+  "resSaved": "Reservation saved",
+  "resShort": "reserved",
+  "reservations": "Reservations",
+  "reserved": "Reserved",
+  "reservedKg": "Reserved for customers",
+  "resetDone": "Sample data reloaded",
+  "resetQ": "Replace everything with fresh sample data?",
+  "resetSample": "Reload sample data",
+  "restoreBad": "This file is not a Mizan backup, or the backup password is wrong.",
+  "restoreDone": "Backup restored. Sign in again.",
+  "restoreDrive": "Restore from Google Drive",
+  "restoreFile": "Restore from file",
+  "restoreQ": "Restoring replaces all data on this computer with the backup. Continue?",
+  "revenue": "Revenue",
+  "role": "Role",
+  "roleName": "Role name",
+  "roleSaved": "Role saved",
+  "rs_other": "Other",
+  "rs_spoiled": "Spoiled",
+  "rs_trim": "Trimming / fat",
+  "rt_active": "Active",
+  "rt_all": "All",
+  "rt_cancelled": "Cancelled",
+  "rt_collected": "Collected",
+  "rt_ready": "Ready",
+  "rt_today": "Today",
+  "s_low": "Low",
+  "s_ok": "OK",
+  "s_out": "Out",
+  "saleDone": "Sale completed",
+  "salesBy": "Sales by hour",
+  "salesByDay": "Sales by day",
+  "salesStats": "Sales statistics",
+  "salesStatsSub": "Revenue by hour, day and month",
+  "sample": "Sample data is loaded so you can try Mizan. Clear it in Settings before the shop starts selling.",
+  "save": "Save",
+  "saveCsv": "Save CSV",
+  "saved": "Saved",
+  "savedLocal": "Saved on this device",
+  "savedTo": "Saved to {p}",
+  "@savedTo": {
+    "placeholders": {
+      "p": {
+        "type": "String"
+      }
+    }
+  },
+  "search": "Search items…",
+  "search7": "Search",
+  "searchAll": "Search items, customers, invoices…",
+  "searchInv": "Search invoice number or customer…",
+  "searchP": "Search…",
+  "searchRes": "Search name, phone or number…",
+  "sellPrice": "Selling price",
+  "sendStmt": "Send on WhatsApp",
+  "setCount": "Stock count",
+  "settings": "Settings",
+  "settled": "Settled",
+  "setupSub": "Create the owner account. You will use it to sign in.",
+  "setupTitle": "Set up your shop",
+  "shop": "Shop details",
+  "shopName": "Shop name",
+  "showLbp": "Show LBP totals",
+  "signIn": "Sign in",
+  "signInSub": "Welcome back. Sign in to open the till.",
+  "signOut": "Sign out",
+  "st_cancelled": "Cancelled",
+  "st_collected": "Collected",
+  "st_pending": "New",
+  "st_preparing": "Preparing",
+  "st_ready": "Ready",
+  "startPrep": "Start preparing",
+  "statement": "Statement",
+  "status": "Status",
+  "statusNow": "Status updated",
+  "stillOwed": "Still owed",
+  "stockLeft": "Stock left now",
+  "stockSaved": "Stock updated",
+  "stockShort": "Only {q} in stock",
+  "@stockShort": {
+    "placeholders": {
+      "q": {
+        "type": "String"
+      }
+    }
+  },
+  "stockValue": "Stock value at cost",
+  "sub_accounts": "Who owes you, and whom you owe",
+  "sub_dashboard": "Your shop at a glance",
+  "sub_inventory": "Stock, reserved and free to sell",
+  "sub_invoices": "Every sale, paid or open",
+  "sub_pos": "Weigh, sell and print in seconds",
+  "sub_purchases": "Supplier invoices and stock in",
+  "sub_reports": "Sales, profit and stock by day",
+  "sub_reservations": "Held orders from request to pickup",
+  "sub_settings": "Shop, receipts and messages",
+  "subtotal": "Subtotal",
+  "supplier": "Supplier",
+  "suppliers": "Suppliers",
+  "suppliersN": "{n} suppliers",
+  "@suppliersN": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "tagline": "Butcher shop manager",
+  "taxS": "Tax",
+  "templates": "WhatsApp messages",
+  "tendered": "Cash given",
+  "thanks": "Thank you!",
+  "theme": "Theme",
+  "thermal": "Thermal receipt",
+  "today": "Today",
+  "todaySales": "Sales today",
+  "tomorrow": "Tomorrow",
+  "tooLittle": "Not enough paid — choose a customer to leave the rest on account",
+  "topItems": "Best sellers",
+  "total": "Total",
+  "tplHint": "Placeholders:",
+  "tpl_conf": "Order confirmation",
+  "tpl_debt": "Payment reminder",
+  "tpl_ready": "Order ready",
+  "trend7": "7-day trend",
+  "unit": "Sold by",
+  "unitCost": "Cost",
+  "unpaid": "Unpaid",
+  "unpaidAmt": "Unpaid",
+  "upFrom": "up from yesterday",
+  "update": "Update",
+  "usePassword": "Use password",
+  "usePin": "Use PIN",
+  "userSaved": "User saved",
+  "username": "Username",
+  "usernameTaken": "This username is already used",
+  "usersT": "Users & permissions",
+  "vat": "VAT",
+  "vatEnable": "Charge VAT",
+  "vatIncl": "Prices already include VAT",
+  "vatLine": "VAT {p}%",
+  "@vatLine": {
+    "placeholders": {
+      "p": {
+        "type": "String"
+      }
+    }
+  },
+  "vatNo": "VAT number",
+  "vatNoLine": "VAT no. {n}",
+  "@vatNoLine": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "vatRate": "VAT rate (%)",
+  "version": "Version {v}",
+  "@version": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "viewAll": "View all",
+  "viewDetails": "View details",
+  "vsY": "vs yesterday",
+  "walkin": "Walk-in customer",
+  "wasDue": "Was due",
+  "waste": "Waste",
+  "wasteRange": "Waste recorded",
+  "weekShort": "This week",
+  "weekly": "Weekly",
+  "whatsapp": "WhatsApp",
+  "wrongLogin": "Wrong username or password",
+  "wrongPin": "Wrong PIN",
+  "yesterday": "Yesterday",
+  "youOwe": "You owe suppliers"
+}
