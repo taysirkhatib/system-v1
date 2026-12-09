@@ -105,7 +105,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       children.addAll([
         Wrap(spacing: 8, runSpacing: 8, children: [
           for (final u in withPin)
-            MzChip(u.displayName, on: pinUser == u.id, onTap: () => setState(() {
+            AoChip(u.displayName, on: pinUser == u.id, onTap: () => setState(() {
                   pinUser = u.id;
                   pin = '';
                   error = null;
@@ -146,23 +146,23 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   builder: (context, h) => Container(
                     alignment: Alignment.center,
                     decoration: BoxDecoration(color: h ? c.card2 : c.card, borderRadius: BorderRadius.circular(16), border: Border.all(color: c.line2)),
-                    child: k == '⌫' ? MzIcon('back', size: 22, color: c.ink) : Text(k, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600, color: c.ink)),
+                    child: k == '⌫' ? AoIcon('back', size: 22, color: c.ink) : Text(k, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w600, color: c.ink)),
                   ),
                 ),
             ],
           ),
         ),
         if (error != null) Text(error!, style: TextStyle(color: c.red, fontWeight: FontWeight.w600)),
-        MzButton(label: t.signIn, icon: 'check', kind: BtnKind.pri, size: BtnSize.xl, block: true, onTap: busy || pin.length < 4 ? null : _pin),
-        Center(child: MzButton(label: t.usePassword, icon: 'lock', kind: BtnKind.ghost, size: BtnSize.sm, onTap: () => setState(() => pinMode = false))),
+        AoButton(label: t.signIn, icon: 'check', kind: BtnKind.pri, size: BtnSize.xl, block: true, onTap: busy || pin.length < 4 ? null : _pin),
+        Center(child: AoButton(label: t.usePassword, icon: 'lock', kind: BtnKind.ghost, size: BtnSize.sm, onTap: () => setState(() => pinMode = false))),
       ]);
     } else {
       children.addAll([
-        Field(t.username, child: MzInput(controller: username, autofocus: true, dir: TextDirection.ltr)),
-        Field(t.password, child: MzInput(controller: pw, obscure: true, dir: TextDirection.ltr, onSubmitted: (_) => _password())),
+        Field(t.username, child: AoInput(controller: username, autofocus: true, dir: TextDirection.ltr)),
+        Field(t.password, child: AoInput(controller: pw, obscure: true, dir: TextDirection.ltr, onSubmitted: (_) => _password())),
         if (error != null) Text(error!, style: TextStyle(color: c.red, fontWeight: FontWeight.w600)),
-        MzButton(label: t.signIn, icon: 'check', kind: BtnKind.pri, size: BtnSize.xl, block: true, onTap: busy ? null : _password),
-        if (withPin.isNotEmpty) Center(child: MzButton(label: t.usePin, icon: 'key', kind: BtnKind.ghost, size: BtnSize.sm, onTap: () => setState(() => pinMode = true))),
+        AoButton(label: t.signIn, icon: 'check', kind: BtnKind.pri, size: BtnSize.xl, block: true, onTap: busy ? null : _password),
+        if (withPin.isNotEmpty) Center(child: AoButton(label: t.usePin, icon: 'key', kind: BtnKind.ghost, size: BtnSize.sm, onTap: () => setState(() => pinMode = true))),
       ]);
     }
     return AuthFrame(icon: 'lock', title: ref.watch(settingsProvider).shop, sub: t.signInSub, children: children);

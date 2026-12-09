@@ -4,7 +4,7 @@
   "accounts": "الديون والتسديد",
   "activate": "تفعيل",
   "activateSub": "أدخل مفتاح الترخيص الخاص بهذا الكمبيوتر.",
-  "activateTitle": "تفعيل ميزان",
+  "activateTitle": "تفعيل أتريا أو إس",
   "active": "فعّال",
   "addCategory": "إضافة فئة",
   "addCust": "إضافة زبون",
@@ -14,18 +14,26 @@
   "addRole": "إضافة دور",
   "addSup": "إضافة مورد",
   "addToCart": "أضف للسلة",
-  "addUser": "إضافة مستخدم",
+  "addUser": "إضافة موظف",
   "added": "أُضيف",
   "address": "العنوان",
   "adjust": "تعديل المخزون",
+  "adjustShort": "تعديل",
   "alerts": "بحاجة لمتابعة",
   "all": "الكل",
+  "allCats": "الكل",
   "allGood": "كل شيء على ما يرام",
+  "allRes": "كل الحجوزات",
+  "allSaved": "تم حفظ كل التغييرات",
+  "alsoAllowed": "ويمكنه أيضاً",
   "amount": "المبلغ",
-  "app": "ميزان",
+  "app": "أتريا أو إس",
+  "arVersion": "النسخة العربية",
+  "atGlance": "لمحة سريعة",
   "attSub": "طلبات متأخرة ومخزون منخفض وأرصدة موردين",
   "auto": "تلقائي",
   "avail": "المتوفر",
+  "avgSale": "متوسط البيع",
   "avgTicket": "متوسط الفاتورة {x}",
   "@avgTicket": {
     "placeholders": {
@@ -34,19 +42,31 @@
       }
     }
   },
+  "backedUp": "آخر نسخة احتياطية {when}",
+  "@backedUp": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "backspace": "حذف",
   "backup": "نسخ نسخة احتياطية (JSON)",
   "backupDone": "تم حفظ النسخة الاحتياطية",
-  "backupFolder": "تُحفظ نسخة مشفّرة كل يوم في Documents\\Mizan Backups، ويُحتفظ بآخر 30 نسخة.",
+  "backupFolder": "تُحفظ نسخة مشفّرة كل يوم في Documents\\AtreaOS Backups، ويُحتفظ بآخر 30 نسخة.",
   "backupNow": "نسخ احتياطي الآن",
   "backupPw": "كلمة مرور النسخ (اختياري)",
-  "backupPwHint": "لازمة للاستعادة على كمبيوتر آخر. إذا تُركت فارغة يُستخدم مفتاح ميزان المدمج.",
+  "backupPwHint": "لازمة للاستعادة على كمبيوتر آخر. إذا تُركت فارغة يُستخدم مفتاح أتريا أو إس المدمج.",
   "backupsT": "النسخ الاحتياطي",
   "balance": "الرصيد",
   "beef": "بقر",
+  "bestDay": "أفضل يوم",
   "bestOf": "الأعلى في الفترة",
+  "bestToday": "الأكثر مبيعاً",
   "billTo": "إلى",
+  "busiestHour": "ساعة الذروة",
   "byAmount": "بالمبلغ",
+  "byCategory": "المبيعات حسب الفئة",
   "byKg": "الوزن (كغ)",
   "byPc": "بالقطعة",
   "byWeight": "بالوزن",
@@ -67,6 +87,7 @@
   "checkoutPrint": "إتمام وطباعة",
   "chicken": "دجاج",
   "chooseCust": "اختر زبوناً",
+  "chooseItems": "اختر الأصناف",
   "chooseSup": "اختر مورداً",
   "clear": "مسح",
   "clearAll": "حذف كل بيانات المحل",
@@ -85,13 +106,18 @@
   "createAccount": "إنشاء الحساب",
   "credit": "على الحساب",
   "creditCol": "دائن",
+  "curRate": "العملة وسعر اليوم",
   "curSym": "رمز العملة",
-  "custOwe": "ديون على الزبائن",
+  "currentSale": "البيع الحالي",
+  "custOwe": "ديون الزبائن",
+  "custServed": "زبائن بأسمائهم",
   "customer": "الزبون",
   "customers": "الزبائن",
   "d30": "30 يوماً",
   "d7": "7 أيام",
   "daily": "يومي",
+  "dangerHelp": "امسح بيانات المحل التجريبية قبل أن تبدأ البيع.",
+  "dangerZone": "منطقة الخطر",
   "dark": "داكن",
   "darkMode": "الوضع الداكن",
   "dashSub": "{n} طلبات للاستلام اليوم أو متأخرة. هذه نظرة سريعة على محلك.",
@@ -115,11 +141,23 @@
       }
     }
   },
+  "deleteInv": "حذف الفاتورة",
+  "deleteInvQ": "حذف {n}؟ ستعود أصنافها إلى المخزون وتُحذف دفعاتها. لا يمكن التراجع عن ذلك.",
+  "@deleteInvQ": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteInvRes": " وسيُعاد فتح الطلب الذي جاءت منه.",
   "deleteItem": "حذف الصنف",
   "deleteItemQ": "حذف هذا الصنف؟ تبقى الفواتير السابقة كما هي.",
   "deposit": "العربون المدفوع الآن",
   "disabled": "معطّل",
+  "discGiven": "الخصومات الممنوحة",
   "discount": "حسم",
+  "dollarRate": "سعر الدولار",
   "done": "تم",
   "downFrom": "انخفاض عن الأمس",
   "driveAuto": "رفع كل نسخة يومية إلى Google Drive",
@@ -134,19 +172,32 @@
       }
     }
   },
+  "driveHelp": "نسخة في حساب Google الخاص بك",
   "driveNotSet": "يحتاج Google Drive إلى معرّف OAuth في هذه النسخة (راجع README).",
   "driveUploaded": "تم الرفع إلى Google Drive",
   "driveWait": "أكمل تسجيل الدخول في المتصفح…",
   "dueAmt": "المستحق",
+  "dueLabel": "الموعد",
   "dueToday": "استلام اليوم",
   "edit": "تعديل",
+  "editInvT": "تعديل الفاتورة {n}",
+  "@editInvT": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "editItem": "تعديل الصنف",
   "editRes": "تعديل الحجز",
   "editRoles": "الأدوار",
-  "editUser": "تعديل المستخدم",
+  "editUser": "تعديل الموظف",
   "edition": "الإصدار",
   "emptyCart": "اضغط على صنف لوزنه وإضافته إلى البيع",
+  "enVersion": "النسخة الإنجليزية",
+  "enterHint": "Enter",
   "enterQty": "أدخل الوزن أو الكمية أولاً",
+  "errDetails": "التفاصيل",
   "errorT": "حدث خطأ",
   "exact": "المبلغ تماماً",
   "exceeds": "الكمية أكبر من المتوفر — {r} محجوز للزبائن",
@@ -160,7 +211,9 @@
   "expand": "توسيع القائمة الجانبية",
   "fifoHint": "تُخصم من أقدم الفواتير المفتوحة أولاً.",
   "first150": "عرض آخر 150",
+  "firstName": "الاسم",
   "footer": "تذييل الإيصال",
+  "footerHelp": "يُطبع أسفل كل إيصال",
   "fromRes": "من الحجز",
   "full": "كامل",
   "fullyPaid": "مدفوع بالكامل — سلّم الطلب",
@@ -169,16 +222,66 @@
   "g_stock": "المخزون والتقارير",
   "g_sys": "النظام",
   "ge": "مساء الخير",
+  "genSub": "كيف يظهر محلك على الإيصالات والرسائل، ولغة التطبيق وشكله، وسعر الدولار اليوم.",
+  "giveBack": "أعد {a} إلى الزبون",
+  "@giveBack": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
   "gm": "صباح الخير",
+  "grpCustomers": "الزبائن",
+  "grpMoney": "المال",
+  "grpSafety": "الأمان",
+  "grpShop": "المحل",
   "half": "النصف",
+  "handedOver": "تم التسليم",
   "handover": "تسليم",
   "handoverTitle": "تسليم الطلب",
+  "haveQ": "{q} في المخزون",
+  "@haveQ": {
+    "placeholders": {
+      "q": {
+        "type": "String"
+      }
+    }
+  },
+  "hiAfternoon": "نهارك سعيد، {name}",
+  "@hiAfternoon": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hiEvening": "مساء الخير، {name}",
+  "@hiEvening": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hiMorning": "صباح الخير، {name}",
+  "@hiMorning": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "hoConfirm": "تسليم وإنشاء فاتورة",
+  "inCart": "في السلة",
   "inDrawer": "نقداً وبطاقة اليوم",
   "inLbp": "بالليرة",
   "inStock": "في المخزن",
+  "insertT": "إدراج:",
+  "invDeleted": "تم حذف الفاتورة",
   "invNo": "فاتورة",
   "invTitle": "فاتورة",
+  "invUpdated": "تم تعديل الفاتورة",
   "inventory": "المخزون",
   "invoices": "الفواتير",
   "invoicesN": "{n} فاتورة",
@@ -195,14 +298,25 @@
   "itemSaved": "تم حفظ الصنف",
   "items": "الأصناف",
   "itemsCount": "الأصناف",
+  "itemsN": "{n} أصناف",
+  "@itemsN": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "kg": "كغ",
+  "kgPerSale": "كغ لكل عملية",
   "kgSold": "الكيلوغرامات المباعة",
   "lamb": "غنم",
+  "langHelp": "العربية تجعل التطبيق كله من اليمين إلى اليسار",
   "langTheme": "اللغة والمظهر",
   "language": "اللغة",
   "last7": "المبيعات آخر 7 أيام",
   "lastAct": "آخر حركة",
   "lastBackup": "آخر نسخة",
+  "lastName": "الشهرة",
   "lateRes": "{id} · {name} لم يستلم بعد",
   "@lateRes": {
     "placeholders": {
@@ -216,6 +330,7 @@
   },
   "later": "الدفع لاحقاً",
   "lbp": "ل.ل",
+  "lbpHelp": "تحت كل مجموع بالدولار، في السلة وعلى الإيصالات",
   "leaveDebt": "سيُسجَّل {x} ديناً على حساب الزبون",
   "@leaveDebt": {
     "placeholders": {
@@ -237,10 +352,11 @@
   "licOtherMachine": "هذا المفتاح لجهاز آخر.",
   "licenseKey": "مفتاح الترخيص",
   "licenseT": "الترخيص",
+  "licensedTo": "مرخّص لـ",
   "light": "فاتح",
   "lightMode": "الوضع الفاتح",
   "loadSample": "البدء ببيانات تجريبية",
-  "loadSampleHint": "يملأ ميزان بأصناف ومبيعات وطلبات واقعية للتجربة. يمكنك مسحها لاحقاً من الإعدادات.",
+  "loadSampleHint": "يملأ أتريا أو إس بأصناف ومبيعات وطلبات واقعية للتجربة. يمكنك مسحها لاحقاً من الإعدادات.",
   "lowAt": "تنبيه عند أقل من",
   "lowCount": "منخفض أو نافد",
   "lowMsg": "بقي {q} فقط",
@@ -252,7 +368,7 @@
     }
   },
   "machineId": "رقم الجهاز",
-  "machineIdHint": "أرسل هذا الرقم إلى بائع ميزان للحصول على مفتاح.",
+  "machineIdHint": "أرسل هذا الرقم إلى بائع أتريا أو إس للحصول على مفتاح.",
   "margin": "الهامش",
   "marginOf": "هامش {p}%",
   "@marginOf": {
@@ -268,11 +384,32 @@
   "monthly": "شهري",
   "more": "المزيد",
   "moveBack": "إرجاع خطوة",
+  "nCust": "{n} زبائن",
+  "@nCust": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "nPages": "{n} صفحات",
+  "@nPages": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "name": "الاسم",
   "nameAr": "الاسم (عربي)",
   "nameEn": "الاسم (إنجليزي)",
+  "navReceipts": "الإيصالات والطباعة",
+  "navTax": "الضريبة (TVA)",
   "needCust": "اختر زبوناً لتسجيل المتبقي على حسابه",
+  "needFirst": "أدخل اسم الزبون",
+  "needLine": "أبقِ صنفاً واحداً على الأقل",
   "needName": "أدخل اسم الزبون",
+  "needPage": "اختر صفحة واحدة على الأقل",
   "needUsername": "أدخل اسم المستخدم",
   "never": "أبداً",
   "newCust": "+ زبون جديد",
@@ -280,8 +417,11 @@
   "newPurchase": "فاتورة شراء",
   "newRes": "حجز جديد",
   "newSale": "بيع جديد",
+  "newSaleT": "بيع جديد",
   "newStock": "المخزون الجديد",
   "newSup": "+ مورد جديد",
+  "newTotal": "المجموع الجديد",
+  "noBackupYet": "لا توجد نسخة احتياطية بعد",
   "noBackups": "لا توجد نسخ",
   "noCode": "لا يوجد صنف بالرمز {c}",
   "@noCode": {
@@ -297,12 +437,19 @@
   "noMatch": "لا نتائج",
   "noPermission": "ليست لديك صلاحية لهذا",
   "noPhone": "لا يوجد رقم هاتف",
+  "noPickups": "لا استلامات اليوم",
   "noPrinter": "لا توجد طابعة. أضف طابعة في ويندوز أو اخترها من الإعدادات.",
   "noRes": "لا توجد حجوزات هنا",
+  "noSalesYet": "لا مبيعات في هذه الفترة",
   "noWaste": "لا يوجد تالف",
+  "nobodyOwes": "لا ديون على الزبائن",
+  "notConnected": "غير متصل",
+  "notSet": "غير محدد",
   "notes": "ملاحظات",
   "nothingNow": "لا شيء الآن",
+  "nothingToSettle": "لا شيء للتسوية: المجموع لم يتغير",
   "notify": "إبلاغ",
+  "onBalance": "أضفها إلى رصيده",
   "openFolder": "فتح المجلد",
   "openInv": "{n} فواتير مفتوحة",
   "@openInv": {
@@ -314,7 +461,11 @@
   },
   "openNow": "مفتوح",
   "openOrders": "فتح الطلبات",
+  "openRes": "الحجوزات المفتوحة",
+  "openResSub": "اضغط «تم التسليم» عندما يستلم الزبون الطلب.",
   "openStock": "المخزون الافتتاحي",
+  "optional": "اختياري",
+  "orWord": "أو",
   "ordersN": "{n} طلبات",
   "@ordersN": {
     "placeholders": {
@@ -324,8 +475,10 @@
     }
   },
   "other": "أخرى",
+  "otherCat": "أخرى",
   "outMsg": "نفد من المخزون",
   "overdue": "متأخر",
+  "overview": "نظرة عامة",
   "oweSup": "عليك لـ {name}",
   "@oweSup": {
     "placeholders": {
@@ -335,15 +488,20 @@
     }
   },
   "owes": "عليه",
+  "ownAccess": "لا يمكنك تغيير صلاحياتك بنفسك. يمكن لحساب آخر لديه صلاحية «إضافة الموظفين وتعديلهم» ذلك.",
   "owner": "المالك",
+  "ownerAll": "المالك يمكنه فتح كل شيء.",
   "ownerName": "اسمك",
   "ownerRoleNote": "دور المالك لديه كل الصلاحيات دائماً.",
   "pagesG": "الصفحات",
+  "pagesTitle": "الصفحات التي يمكنه فتحها",
   "paid": "مدفوع",
   "paidLbp": "مدفوع بالليرة",
   "paidNow": "المدفوع الآن",
+  "paidSoFar": "المدفوع حتى الآن",
   "paidUsd": "مدفوع بالدولار",
   "paper": "عرض ورق الطابعة",
+  "paperHelp": "عرض لفة الإيصالات",
   "partial": "مدفوع جزئياً",
   "partySaved": "تم الحفظ",
   "password": "كلمة المرور",
@@ -363,7 +521,9 @@
   "perPc": " /قطعة",
   "perm_backups": "النسخ والاستعادة",
   "perm_credit": "البيع على الحساب",
+  "perm_dashboard": "الرئيسية والمجاميع اليومية",
   "perm_discount": "منح الحسومات",
+  "perm_editInvoices": "تعديل الفواتير أو حذفها",
   "perm_inventory": "تعديل الأصناف والمخزون",
   "perm_invoices": "عرض الفواتير",
   "perm_payments": "تسجيل الدفعات",
@@ -372,9 +532,18 @@
   "perm_reservations": "إدارة الحجوزات",
   "perm_sell": "البيع",
   "perm_settings": "تغيير الإعدادات",
-  "perm_users": "إدارة المستخدمين",
+  "perm_users": "إضافة الموظفين وتعديلهم",
   "permissions": "الصلاحيات",
+  "ph_balance": "الرصيد",
+  "ph_due": "وقت الاستلام",
+  "ph_id": "رقم الطلب",
+  "ph_items": "الأصناف",
+  "ph_name": "الاسم",
+  "ph_remaining": "المتبقي",
+  "ph_shop": "المحل",
+  "ph_total": "المجموع",
   "phone": "الهاتف",
+  "phoneHelp": "يتواصل الزبائن معك على هذا الرقم",
   "pickBackup": "اختر نسخة",
   "pickDay": "اختر يوماً",
   "pickSub": "اليوم أو متأخرة",
@@ -385,10 +554,15 @@
   "pinOptional": "رمز PIN من 4 إلى 6 أرقام (اختياري)",
   "plu": "رمز الميزان (PLU)",
   "pos": "بيع",
+  "preAll": "كل الصفحات",
+  "preCashier": "كاشير",
+  "preManager": "مدير",
   "prep": "متبّل وجاهز",
   "prepSub": "طلبات جديدة وقيد التحضير حتى الغد",
   "prepTitle": "للتحضير",
   "preview": "معاينة الإيصال",
+  "previewCap": "معاينة",
+  "previewHelp": "يعرض آخر فاتورة",
   "price": "السعر",
   "print": "طباعة",
   "printFail": "تعذّرت الطباعة: {e}",
@@ -400,9 +574,13 @@
     }
   },
   "printNote": "تم الإرسال إلى الطابعة",
+  "printerHelp": "الطابعة التي تُطبع عليها الإيصالات",
+  "printerL": "الطابعة",
   "profit": "الربح الإجمالي",
   "purList": "فواتير الموردين",
   "purMonth": "مشتريات هذا الشهر",
+  "purNone": "لا أصناف بعد",
+  "purPick": "اضغط على صنف لإضافته، أو ابحث واضغط Enter.",
   "purSaved": "تم حفظ الشراء وتحديث المخزون",
   "purchase": "شراء",
   "purchases": "المشتريات",
@@ -415,7 +593,9 @@
   "qty": "الكمية",
   "quick": "مبالغ سريعة",
   "quickAct": "إجراءات سريعة",
+  "quickFill": "تعبئة سريعة:",
   "rate": "ليرة لكل دولار",
+  "rateHelp": "يُستخدم لكل مبلغ بالليرة اليوم",
   "rateLine": "1$ = {r} ل.ل",
   "@rateLine": {
     "placeholders": {
@@ -436,15 +616,19 @@
   },
   "readyPickup": "جاهز للاستلام",
   "reason": "السبب",
+  "receiptL": "الإيصال",
   "receiptS": "الإيصالات والطباعة",
   "receive": "قبض دفعة",
   "receiveStock": "استلام",
   "recent": "آخر الفواتير",
+  "recentBackups": "آخر النسخ",
   "recentSub": "آخر المبيعات",
   "recordPay": "تسجيل دفعة",
+  "refundL": "مبلغ مُعاد",
   "remaining": "المتبقي",
   "remainingLbp": "المتبقي بالليرة",
   "remind": "إرسال تذكير",
+  "remindShort": "تذكير",
   "remove": "حذف",
   "reorder": "طلب شراء",
   "reports": "التقارير",
@@ -454,15 +638,36 @@
   "reservations": "الحجوزات",
   "reserved": "محجوز",
   "reservedKg": "محجوز للزبائن",
+  "resetDefault": "إعادة النص الأصلي",
   "resetDone": "تمت إعادة البيانات",
   "resetQ": "استبدال كل البيانات ببيانات تجريبية جديدة؟",
   "resetSample": "إعادة البيانات التجريبية",
-  "restoreBad": "هذا الملف ليس نسخة ميزان، أو كلمة مرور النسخ خاطئة.",
+  "restoreBackup": "استعادة من نسخة احتياطية",
+  "restoreBad": "هذا الملف ليس نسخة أتريا أو إس، أو كلمة مرور النسخ خاطئة.",
   "restoreDone": "تمت الاستعادة. سجّل الدخول من جديد.",
   "restoreDrive": "استعادة من Google Drive",
   "restoreFile": "استعادة من ملف",
   "restoreQ": "الاستعادة تستبدل كل بيانات هذا الكمبيوتر بالنسخة الاحتياطية. هل تريد المتابعة؟",
+  "restoreShort": "استعادة",
+  "revDays": "الإيرادات · آخر {n} يوم",
+  "@revDays": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "revToday": "الإيرادات · اليوم حسب الساعة",
   "revenue": "الإيرادات",
+  "rl_accounts": "الديون",
+  "rl_dashboard": "الرئيسية",
+  "rl_inventory": "المخزون",
+  "rl_invoices": "الفواتير",
+  "rl_pos": "بيع",
+  "rl_purchases": "الشراء",
+  "rl_reports": "التقارير",
+  "rl_reservations": "الطلبات",
+  "rl_settings": "الإعدادات",
   "role": "الدور",
   "roleName": "اسم الدور",
   "roleSaved": "تم حفظ الدور",
@@ -475,6 +680,7 @@
   "rt_collected": "مستلمة",
   "rt_ready": "جاهزة",
   "rt_today": "اليوم",
+  "runLow": "مخزون منخفض",
   "s_low": "منخفض",
   "s_ok": "جيد",
   "s_out": "نفد",
@@ -489,10 +695,12 @@
   },
   "salesBy": "المبيعات حسب الساعة",
   "salesByDay": "المبيعات حسب اليوم",
+  "salesCount": "عمليات البيع",
   "salesStats": "إحصاءات المبيعات",
   "salesStatsSub": "الإيرادات حسب الساعة واليوم والشهر",
-  "sample": "تم تحميل بيانات تجريبية لتجربة ميزان. امسحها من الإعدادات قبل بدء البيع الفعلي.",
+  "sample": "تم تحميل بيانات تجريبية لتجربة أتريا أو إس. امسحها من الإعدادات قبل بدء البيع الفعلي.",
   "save": "حفظ",
+  "saveChanges": "حفظ التعديلات",
   "saveCsv": "حفظ CSV",
   "saved": "تم الحفظ",
   "savedLocal": "محفوظ على هذا الجهاز",
@@ -513,26 +721,50 @@
   "sellPrice": "سعر البيع",
   "sendStmt": "إرسال عبر واتساب",
   "setCount": "جرد",
+  "setGeneral": "عام",
   "settings": "الإعدادات",
   "settled": "مسدّد",
+  "setupRestoreHint": "تنتقل من كمبيوتر آخر؟ استعد نسخته الاحتياطية بدل البدء من الصفر.",
   "setupSub": "أنشئ حساب المالك لتسجيل الدخول.",
   "setupTitle": "إعداد المحل",
+  "shareOf": "{p}% من المبيعات",
+  "@shareOf": {
+    "placeholders": {
+      "p": {
+        "type": "String"
+      }
+    }
+  },
   "shop": "بيانات المحل",
   "shopName": "اسم المحل",
+  "shopNameHelp": "على الإيصالات والرسائل",
+  "shopSettingsPg": "إعدادات المحل",
   "showLbp": "إظهار المجموع بالليرة",
   "signIn": "تسجيل الدخول",
   "signInSub": "أهلاً بعودتك. سجّل الدخول لفتح الصندوق.",
   "signOut": "تسجيل الخروج",
+  "sinceN": "مدين منذ {d}",
+  "@sinceN": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      }
+    }
+  },
   "st_cancelled": "ملغى",
   "st_collected": "تم الاستلام",
+  "st_open": "مفتوح",
   "st_pending": "جديد",
   "st_preparing": "قيد التحضير",
   "st_ready": "جاهز",
+  "startFailSub": "استعد آخر نسخة احتياطية للمتابعة. النسخ اليومية محفوظة في مجلد AtreaOS Backups داخل المستندات.",
+  "startFailT": "تعذّر على أتريا أو إس فتح البيانات",
   "startPrep": "بدء التحضير",
   "statement": "كشف حساب",
   "status": "الحالة",
   "statusNow": "تم تحديث الحالة",
   "stillOwed": "غير مسدد",
+  "stockFine": "المخزون بحالة جيدة",
   "stockLeft": "المخزون المتبقي الآن",
   "stockSaved": "تم تحديث المخزون",
   "stockShort": "المتوفر {q} فقط",
@@ -564,24 +796,49 @@
       }
     }
   },
+  "symHelp": "يظهر مع كل سعر",
+  "tabBooked": "تأكيد الطلب",
   "tagline": "إدارة الملحمة",
+  "takeMore": "خذ {a} إضافية من الزبون",
+  "@takeMore": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "takeNow": "خذها الآن",
   "taxS": "الضريبة",
   "templates": "رسائل واتساب",
   "tendered": "المبلغ المستلم",
   "thanks": "شكراً لكم!",
   "theme": "المظهر",
+  "themeHelp": "تلقائي يتبع إعدادات ويندوز",
   "thermal": "إيصال حراري",
+  "thisPurchase": "هذه الفاتورة",
   "today": "اليوم",
   "todaySales": "مبيعات اليوم",
   "tomorrow": "غداً",
   "tooLittle": "المبلغ غير كافٍ — اختر «دين» لتسجيل الباقي على حساب الزبون",
   "topItems": "الأكثر مبيعاً",
+  "totAvg": "المجموع {total} · المعدل {avg} يومياً",
+  "@totAvg": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "avg": {
+        "type": "String"
+      }
+    }
+  },
   "total": "الإجمالي",
   "tplHint": "المتغيرات:",
   "tpl_conf": "تأكيد الطلب",
   "tpl_debt": "تذكير بالدفع",
   "tpl_ready": "الطلب جاهز",
   "trend7": "اتجاه 7 أيام",
+  "tryAgain": "حاول مجدداً",
   "unit": "طريقة البيع",
   "unitCost": "التكلفة",
   "unpaid": "غير مدفوع",
@@ -593,9 +850,10 @@
   "userSaved": "تم حفظ المستخدم",
   "username": "اسم المستخدم",
   "usernameTaken": "اسم المستخدم مستخدم مسبقاً",
-  "usersT": "المستخدمون والصلاحيات",
+  "usersT": "الموظفون والصلاحيات",
   "vat": "الضريبة",
   "vatEnable": "احتساب الضريبة",
+  "vatHelp": "تُضاف الضريبة إلى كل عملية بيع",
   "vatIncl": "الأسعار تشمل الضريبة",
   "vatLine": "الضريبة {p}%",
   "@vatLine": {
@@ -606,6 +864,7 @@
     }
   },
   "vatNo": "الرقم الضريبي",
+  "vatNoHelp": "فقط إذا كنت تفرض الضريبة",
   "vatNoLine": "الرقم الضريبي {n}",
   "@vatNoLine": {
     "placeholders": {
@@ -615,6 +874,7 @@
     }
   },
   "vatRate": "نسبة الضريبة (%)",
+  "vatRateL": "نسبة الضريبة",
   "version": "الإصدار {v}",
   "@version": {
     "placeholders": {
@@ -625,6 +885,7 @@
   },
   "viewAll": "عرض الكل",
   "viewDetails": "عرض التفاصيل",
+  "vsPrev": "مقارنة بالسابق",
   "vsY": "مقارنة بالأمس",
   "walkin": "زبون عابر",
   "wasDue": "كان موعده",
@@ -633,6 +894,7 @@
   "weekShort": "هذا الأسبوع",
   "weekly": "أسبوعي",
   "whatsapp": "واتساب",
+  "whoOwes": "الأعلى ديناً",
   "wrongLogin": "اسم المستخدم أو كلمة المرور غير صحيحة",
   "wrongPin": "رمز PIN غير صحيح",
   "yesterday": "أمس",

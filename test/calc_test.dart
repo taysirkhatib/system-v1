@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mizan/core/calc.dart';
-import 'package:mizan/core/format.dart';
-import 'package:mizan/core/scale/scale.dart';
+import 'package:atreaos/core/calc.dart';
+import 'package:atreaos/core/format.dart';
+import 'package:atreaos/core/scale/scale.dart';
 
 void main() {
   group('weights and money', () {

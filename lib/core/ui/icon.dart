@@ -4,8 +4,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'icon_paths.dart';
 
 /// The prototype's stroke icons (24x24, round caps), drawn from the same SVG paths.
-class MzIcon extends StatelessWidget {
-  const MzIcon(this.name, {super.key, this.size = 20, this.color, this.stroke = 1.75, this.flip = false});
+class AoIcon extends StatelessWidget {
+  const AoIcon(this.name, {super.key, this.size = 20, this.color, this.stroke = 1.75, this.flip = false});
 
   final String name;
   final double size;

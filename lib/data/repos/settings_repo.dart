@@ -9,7 +9,7 @@ class AppSettings {
   final Map<String, String> raw;
 
   static const defaults = <String, String>{
-    'shop': 'Mizan Butchery',
+    'shop': 'My Butchery',
     'phone': '',
     'address': '',
     'vatNumber': '',
@@ -74,15 +74,14 @@ class SettingsRepo {
 
   Stream<AppSettings> watch() => db.select(db.settings).watch().map((rows) => AppSettings({for (final r in rows) r.id: r.value}));
 
-  Future<void> set(String key, String value) => db.into(db.settings).insertOnConflictUpdate(
-        SettingsCompanion.insert(id: Value(key), value: value, updatedAt: Value(DateTime.now())),
-      );
+  Future<void> set(String key, String value) =>
+      db.into(db.settings).insertOnConflictUpdate(SettingsCompanion.insert(id: Value(key), value: value, updatedAt: Value(DateTime.now())));
 
   Future<void> setAll(Map<String, String> m) => db.transaction(() async {
-        for (final e in m.entries) {
-          await set(e.key, e.value);
-        }
-      });
+    for (final e in m.entries) {
+      await set(e.key, e.value);
+    }
+  });
 
   /// Next document number for a sequence (inv, res, pur) and advances it.
   Future<int> nextSeq(String k) async {

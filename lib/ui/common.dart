@@ -14,6 +14,7 @@ import '../l10n/tr_key.dart';
 export '../core/format.dart';
 export '../core/permissions.dart';
 export '../core/theme.dart';
+export '../core/ui/brand.dart';
 export '../core/ui/dialogs.dart';
 export '../core/ui/widgets.dart';
 export '../data/providers.dart';
@@ -60,10 +61,12 @@ void goPage(BuildContext context, String view, [Map<String, String>? q]) {
 String relTime(BuildContext context, Fmt f, DateTime d) => f.rel(d, today: context.t.today, tomorrow: context.t.tomorrow, yesterday: context.t.yesterday);
 
 /// Item lines as "5 kg Chicken breast · 2 kg Shish tawouk".
-String resLinesText(ResView r, Map<String, ItemView> items, Fmt f, bool ar) => r.lines.map((l) {
+String resLinesText(ResView r, Map<String, ItemView> items, Fmt f, bool ar) => r.lines
+    .map((l) {
       final i = items[l.itemId];
       return '${f.qty(l.qtyMilli, i?.item.unit ?? 'kg')} ${i?.name(ar) ?? '?'}';
-    }).join(' · ');
+    })
+    .join(' · ');
 
 String invLinesText(InvoiceView v, Fmt f, bool ar) => v.lines.map((l) => '${f.qty(l.qtyMilli, l.unit)} ${nm(ar, l.nameEn, l.nameAr)}').join(' · ');
 
@@ -73,8 +76,9 @@ class ResPill extends StatelessWidget {
   final ResView r;
   @override
   Widget build(BuildContext context) {
-    final k = r.late ? 'late' : r.r.status;
-    return Pill(r.late ? context.t.overdue : trKey(context.t, 'st_${r.r.status}'), tone: Pill.toneFor(k));
+    // Reservations are simply open until handed over (older 'preparing'/'ready' ones count as open).
+    final k = r.late ? 'late' : (r.active ? 'open' : r.r.status);
+    return Pill(r.late ? context.t.overdue : trKey(context.t, 'st_$k'), tone: Pill.toneFor(k));
   }
 }
 
@@ -119,18 +123,27 @@ class AsyncBody<T> extends StatelessWidget {
   final Widget Function(T data) builder;
   @override
   Widget build(BuildContext context) => value.when(
-        data: builder,
-        loading: () => const Padding(padding: EdgeInsets.all(40), child: Center(child: SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2)))),
-        error: (e, st) => Padding(padding: const EdgeInsets.all(24), child: SelectableText('${context.t.errorT}: $e', style: TextStyle(color: context.c.red))),
-      );
+    data: builder,
+    loading: () => const Padding(
+      padding: EdgeInsets.all(40),
+      child: Center(child: SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2))),
+    ),
+    error: (e, st) => Padding(
+      padding: const EdgeInsets.all(24),
+      child: SelectableText('${context.t.errorT}: $e', style: TextStyle(color: context.c.red)),
+    ),
+  );
 }
 
 /// Page header (big title, description, actions on the right) and padded scrolling content.
 class PageScaffold extends StatelessWidget {
-  const PageScaffold({super.key, required this.view, this.actions = const [], this.children, this.body});
+  const PageScaffold({super.key, required this.view, this.actions = const [], this.children, this.body, this.header});
   final String view;
   final List<Widget> actions;
   final List<Widget>? children;
+
+  /// Replaces the standard icon + title header (the Dashboard has its own greeting).
+  final Widget? header;
 
   /// Use instead of [children] for pages that manage their own scrolling.
   final Widget? body;
@@ -138,87 +151,80 @@ class PageScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.c, t = context.t;
-    final header = view == 'dashboard' ? _fullHeader(c, t) : _slimHeader(c, t);
+    final header = this.header ?? _slimHeader(c, t);
     if (body != null) {
-      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [header, Expanded(child: body!)]);
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          header,
+          Expanded(child: body!),
+        ],
+      );
     }
     return SingleChildScrollView(
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        header,
-        Padding(padding: const EdgeInsets.fromLTRB(28, 18, 28, 32), child: Gap(children: children ?? const [])),
-      ]),
-    );
-  }
-
-  /// Dashboard: big title and description under the full app bar.
-  Widget _fullHeader(MzColors c, S t) => Padding(
-      padding: const EdgeInsets.fromLTRB(28, 24, 28, 2),
-      child: Wrap(
-        alignment: WrapAlignment.spaceBetween,
-        crossAxisAlignment: WrapCrossAlignment.end,
-        runSpacing: 12,
-        spacing: 16,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-            Text(trKey(t, view), style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w700, letterSpacing: -.75, height: 1.15)),
-            const SizedBox(height: 4),
-            Text(trKey(t, 'sub_$view'), style: TextStyle(fontSize: 14, color: c.mut)),
-          ]),
-          if (actions.isNotEmpty) Wrap(spacing: 10, runSpacing: 10, children: actions),
+          header,
+          Padding(
+            padding: const EdgeInsets.fromLTRB(28, 18, 28, 32),
+            child: Gap(children: children ?? const []),
+          ),
         ],
       ),
     );
+  }
 
-  /// Other pages (no app bar): one slim row with the page's red round icon and title, and the
-  /// page's buttons on the right.
-  Widget _slimHeader(MzColors c, S t) => Padding(
-        padding: const EdgeInsets.fromLTRB(28, 16, 28, 0),
-        child: Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          runSpacing: 10,
-          spacing: 16,
+  /// One slim row with the page's icon and title, and the page's buttons on the right.
+  Widget _slimHeader(AoColors c, S t) => Padding(
+    padding: const EdgeInsets.fromLTRB(28, 16, 28, 0),
+    child: Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      runSpacing: 10,
+      spacing: 16,
+      children: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Row(mainAxisSize: MainAxisSize.min, children: [
-              Container(
-                width: 40,
-                height: 40,
-                alignment: Alignment.center,
-                decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: LinearGradient(begin: Alignment(-.5, -1), end: Alignment(.5, 1), colors: [kRedA, kRedB]),
-                  boxShadow: [BoxShadow(color: Color(0x99B3261F), blurRadius: 12, offset: Offset(0, 5), spreadRadius: -5)],
-                ),
-                child: MzIcon(pageIcons[view]!, size: 19, color: Colors.white),
-              ),
-              const SizedBox(width: 12),
-              Text(trKey(t, view), style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800, letterSpacing: -.5, height: 1.15)),
-            ]),
-            if (actions.isNotEmpty) Wrap(spacing: 10, runSpacing: 10, children: actions),
+            Container(
+              width: 38,
+              height: 38,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(color: c.chip, borderRadius: BorderRadius.circular(11)),
+              child: AoIcon(pageIcons[view]!, size: 19, color: c.chipInk),
+            ),
+            const SizedBox(width: 12),
+            Text(trKey(t, view), style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700, letterSpacing: -.5, height: 1.15)),
           ],
         ),
-      );
+        if (actions.isNotEmpty) Wrap(spacing: 10, runSpacing: 10, children: actions),
+      ],
+    ),
+  );
 }
 
 /// Search box with a magnifier.
 class SearchBox extends StatelessWidget {
-  const SearchBox({super.key, required this.hint, required this.onChanged, this.initial, this.focusNode, this.onSubmitted, this.controller});
+  const SearchBox({super.key, required this.hint, required this.onChanged, this.initial, this.focusNode, this.onSubmitted, this.controller, this.suffix});
   final String hint;
+  final String? suffix;
   final ValueChanged<String> onChanged;
   final String? initial;
   final FocusNode? focusNode;
   final ValueChanged<String>? onSubmitted;
   final TextEditingController? controller;
   @override
-  Widget build(BuildContext context) => MzInput(
-        controller: controller,
-        initial: controller == null ? initial : null,
-        hint: hint,
-        prefixIcon: 'search',
-        onChanged: onChanged,
-        focusNode: focusNode,
-        onSubmitted: onSubmitted,
-      );
+  Widget build(BuildContext context) => AoInput(
+    controller: controller,
+    initial: controller == null ? initial : null,
+    hint: hint,
+    prefixIcon: 'search',
+    suffix: suffix,
+    onChanged: onChanged,
+    focusNode: focusNode,
+    onSubmitted: onSubmitted,
+  );
 }
 
 /// Translated label of a stock move / waste reason.

@@ -22,7 +22,7 @@ class SEn extends S {
       'Enter the license key you received for this computer.';
 
   @override
-  String get activateTitle => 'Activate Mizan';
+  String get activateTitle => 'Activate AtreaOS';
 
   @override
   String get active => 'Active';
@@ -52,7 +52,7 @@ class SEn extends S {
   String get addToCart => 'Add to cart';
 
   @override
-  String get addUser => 'Add user';
+  String get addUser => 'Add employee';
 
   @override
   String get added => 'Added';
@@ -64,19 +64,40 @@ class SEn extends S {
   String get adjust => 'Adjust stock';
 
   @override
+  String get adjustShort => 'Adjust';
+
+  @override
   String get alerts => 'Needs attention';
 
   @override
   String get all => 'All';
 
   @override
+  String get allCats => 'All';
+
+  @override
   String get allGood => 'All clear — nothing needs attention';
+
+  @override
+  String get allRes => 'All reservations';
+
+  @override
+  String get allSaved => 'All changes saved';
+
+  @override
+  String get alsoAllowed => 'They can also';
 
   @override
   String get amount => 'Amount';
 
   @override
-  String get app => 'Mizan';
+  String get app => 'AtreaOS';
+
+  @override
+  String get arVersion => 'Arabic version';
+
+  @override
+  String get atGlance => 'At a glance';
 
   @override
   String get attSub => 'Overdue orders, low stock and supplier balances';
@@ -88,8 +109,16 @@ class SEn extends S {
   String get avail => 'Available';
 
   @override
+  String get avgSale => 'Average sale';
+
+  @override
   String avgTicket(String x) {
     return 'avg sale $x';
+  }
+
+  @override
+  String backedUp(String when) {
+    return 'Backed up $when';
   }
 
   @override
@@ -103,7 +132,7 @@ class SEn extends S {
 
   @override
   String get backupFolder =>
-      'An encrypted copy is saved every day in Documents\\Mizan Backups. The last 30 are kept.';
+      'An encrypted copy is saved every day in Documents\\AtreaOS Backups. The last 30 are kept.';
 
   @override
   String get backupNow => 'Back up now';
@@ -113,7 +142,7 @@ class SEn extends S {
 
   @override
   String get backupPwHint =>
-      'Needed to restore on another computer. Empty uses Mizan’s built-in key.';
+      'Needed to restore on another computer. Empty uses the built-in AtreaOS key.';
 
   @override
   String get backupsT => 'Backups';
@@ -125,13 +154,25 @@ class SEn extends S {
   String get beef => 'Beef';
 
   @override
+  String get bestDay => 'Best day';
+
+  @override
   String get bestOf => 'Best of the period';
+
+  @override
+  String get bestToday => 'Best sellers';
 
   @override
   String get billTo => 'Bill to';
 
   @override
+  String get busiestHour => 'Busiest hour';
+
+  @override
   String get byAmount => 'By amount';
+
+  @override
+  String get byCategory => 'Sales by category';
 
   @override
   String get byKg => 'Weight (kg)';
@@ -194,6 +235,9 @@ class SEn extends S {
   String get chooseCust => 'Choose a customer';
 
   @override
+  String get chooseItems => 'Choose items';
+
+  @override
   String get chooseSup => 'Choose a supplier';
 
   @override
@@ -249,10 +293,19 @@ class SEn extends S {
   String get creditCol => 'Paid';
 
   @override
+  String get curRate => 'Currency and today\'s rate';
+
+  @override
   String get curSym => 'Currency symbol';
 
   @override
-  String get custOwe => 'Customers owe you';
+  String get currentSale => 'Current sale';
+
+  @override
+  String get custOwe => 'Customers owe';
+
+  @override
+  String get custServed => 'Customers served';
 
   @override
   String get customer => 'Customer';
@@ -268,6 +321,12 @@ class SEn extends S {
 
   @override
   String get daily => 'Daily';
+
+  @override
+  String get dangerHelp => 'Clear the sample shop before you start selling.';
+
+  @override
+  String get dangerZone => 'Danger zone';
 
   @override
   String get dark => 'Dark';
@@ -301,6 +360,17 @@ class SEn extends S {
   }
 
   @override
+  String get deleteInv => 'Delete invoice';
+
+  @override
+  String deleteInvQ(String n) {
+    return 'Delete $n? Its items go back into stock and its payments are removed. This can\'t be undone.';
+  }
+
+  @override
+  String get deleteInvRes => ' The order it came from opens again.';
+
+  @override
   String get deleteItem => 'Delete item';
 
   @override
@@ -313,7 +383,13 @@ class SEn extends S {
   String get disabled => 'Disabled';
 
   @override
+  String get discGiven => 'Discounts given';
+
+  @override
   String get discount => 'Discount';
+
+  @override
+  String get dollarRate => 'Dollar rate';
 
   @override
   String get done => 'Done';
@@ -339,6 +415,9 @@ class SEn extends S {
   }
 
   @override
+  String get driveHelp => 'A copy in your own Google account';
+
+  @override
   String get driveNotSet =>
       'Google Drive needs an OAuth client ID in this build (see README).';
 
@@ -352,10 +431,18 @@ class SEn extends S {
   String get dueAmt => 'Due';
 
   @override
+  String get dueLabel => 'Due';
+
+  @override
   String get dueToday => 'Pickups today';
 
   @override
   String get edit => 'Edit';
+
+  @override
+  String editInvT(String n) {
+    return 'Edit invoice $n';
+  }
 
   @override
   String get editItem => 'Edit item';
@@ -367,7 +454,7 @@ class SEn extends S {
   String get editRoles => 'Roles';
 
   @override
-  String get editUser => 'Edit user';
+  String get editUser => 'Edit employee';
 
   @override
   String get edition => 'Edition';
@@ -376,7 +463,16 @@ class SEn extends S {
   String get emptyCart => 'Tap an item to weigh it and add it to the sale';
 
   @override
+  String get enVersion => 'English version';
+
+  @override
+  String get enterHint => 'Enter';
+
+  @override
   String get enterQty => 'Enter a weight or quantity first';
+
+  @override
+  String get errDetails => 'Details';
 
   @override
   String get errorT => 'Something went wrong';
@@ -399,7 +495,13 @@ class SEn extends S {
   String get first150 => 'Showing the latest 150';
 
   @override
+  String get firstName => 'First name';
+
+  @override
   String get footer => 'Receipt footer';
+
+  @override
+  String get footerHelp => 'Printed at the bottom of every receipt';
 
   @override
   String get fromRes => 'From reservation';
@@ -426,10 +528,34 @@ class SEn extends S {
   String get ge => 'Good evening';
 
   @override
+  String get genSub =>
+      'How your shop appears on receipts and messages, the app language and look, and today\'s dollar rate.';
+
+  @override
+  String giveBack(String a) {
+    return 'Give back $a to the customer';
+  }
+
+  @override
   String get gm => 'Good morning';
 
   @override
+  String get grpCustomers => 'CUSTOMERS';
+
+  @override
+  String get grpMoney => 'MONEY';
+
+  @override
+  String get grpSafety => 'SAFETY';
+
+  @override
+  String get grpShop => 'SHOP';
+
+  @override
   String get half => 'Half';
+
+  @override
+  String get handedOver => 'Handed over';
 
   @override
   String get handover => 'Hand over';
@@ -438,7 +564,30 @@ class SEn extends S {
   String get handoverTitle => 'Hand over order';
 
   @override
+  String haveQ(String q) {
+    return '$q in stock';
+  }
+
+  @override
+  String hiAfternoon(String name) {
+    return 'Good afternoon, $name';
+  }
+
+  @override
+  String hiEvening(String name) {
+    return 'Good evening, $name';
+  }
+
+  @override
+  String hiMorning(String name) {
+    return 'Good morning, $name';
+  }
+
+  @override
   String get hoConfirm => 'Hand over & create invoice';
+
+  @override
+  String get inCart => 'In cart';
 
   @override
   String get inDrawer => 'Cash and card received today';
@@ -450,10 +599,19 @@ class SEn extends S {
   String get inStock => 'In stock';
 
   @override
+  String get insertT => 'Insert:';
+
+  @override
+  String get invDeleted => 'Invoice deleted';
+
+  @override
   String get invNo => 'Invoice';
 
   @override
   String get invTitle => 'INVOICE';
+
+  @override
+  String get invUpdated => 'Invoice updated';
 
   @override
   String get inventory => 'Inventory';
@@ -485,13 +643,24 @@ class SEn extends S {
   String get itemsCount => 'Items';
 
   @override
+  String itemsN(String n) {
+    return '$n items';
+  }
+
+  @override
   String get kg => 'kg';
+
+  @override
+  String get kgPerSale => 'Kg per sale';
 
   @override
   String get kgSold => 'Kg sold';
 
   @override
   String get lamb => 'Lamb';
+
+  @override
+  String get langHelp => 'Arabic turns the whole app right to left';
 
   @override
   String get langTheme => 'Language & look';
@@ -509,6 +678,9 @@ class SEn extends S {
   String get lastBackup => 'Last backup';
 
   @override
+  String get lastName => 'Last name';
+
+  @override
   String lateRes(String id, String name) {
     return '$id · $name has not picked up';
   }
@@ -518,6 +690,9 @@ class SEn extends S {
 
   @override
   String get lbp => 'LBP';
+
+  @override
+  String get lbpHelp => 'Under every dollar total, in the cart and on receipts';
 
   @override
   String leaveDebt(String x) {
@@ -545,6 +720,9 @@ class SEn extends S {
   String get licenseT => 'License';
 
   @override
+  String get licensedTo => 'Licensed to';
+
+  @override
   String get light => 'Light';
 
   @override
@@ -555,7 +733,7 @@ class SEn extends S {
 
   @override
   String get loadSampleHint =>
-      'Fills Mizan with realistic items, sales and orders so you can try it. Clear it later in Settings.';
+      'Fills AtreaOS with realistic items, sales and orders so you can try it. Clear it later in Settings.';
 
   @override
   String get lowAt => 'Alert when below';
@@ -573,7 +751,7 @@ class SEn extends S {
 
   @override
   String get machineIdHint =>
-      'Send this ID to your Mizan seller to receive a key.';
+      'Send this ID to your AtreaOS seller to receive a key.';
 
   @override
   String get margin => 'Margin';
@@ -602,6 +780,16 @@ class SEn extends S {
   String get moveBack => 'Move back a step';
 
   @override
+  String nCust(String n) {
+    return '$n customers';
+  }
+
+  @override
+  String nPages(String n) {
+    return '$n pages';
+  }
+
+  @override
   String get name => 'Name';
 
   @override
@@ -611,10 +799,25 @@ class SEn extends S {
   String get nameEn => 'Name (English)';
 
   @override
+  String get navReceipts => 'Receipts and printing';
+
+  @override
+  String get navTax => 'Tax (VAT)';
+
+  @override
   String get needCust => 'Choose a customer to leave a balance on account';
 
   @override
+  String get needFirst => 'Enter the customer\'s first name';
+
+  @override
+  String get needLine => 'Keep at least one item';
+
+  @override
   String get needName => 'Enter the customer name';
+
+  @override
+  String get needPage => 'Pick at least one page';
 
   @override
   String get needUsername => 'Enter a username';
@@ -638,10 +841,19 @@ class SEn extends S {
   String get newSale => 'New sale';
 
   @override
+  String get newSaleT => 'New sale';
+
+  @override
   String get newStock => 'New stock';
 
   @override
   String get newSup => '+ New supplier';
+
+  @override
+  String get newTotal => 'New total';
+
+  @override
+  String get noBackupYet => 'No backup yet';
 
   @override
   String get noBackups => 'No backups found';
@@ -670,6 +882,9 @@ class SEn extends S {
   String get noPhone => 'No phone number saved';
 
   @override
+  String get noPickups => 'No pickups due today';
+
+  @override
   String get noPrinter =>
       'No printer found. Add a printer in Windows or choose one in Settings.';
 
@@ -677,7 +892,19 @@ class SEn extends S {
   String get noRes => 'No reservations here';
 
   @override
+  String get noSalesYet => 'No sales in this period';
+
+  @override
   String get noWaste => 'No waste recorded';
+
+  @override
+  String get nobodyOwes => 'Nobody owes the shop';
+
+  @override
+  String get notConnected => 'Not connected';
+
+  @override
+  String get notSet => 'Not set';
 
   @override
   String get notes => 'Notes';
@@ -686,7 +913,13 @@ class SEn extends S {
   String get nothingNow => 'Nothing now';
 
   @override
+  String get nothingToSettle => 'Nothing to settle: the total is unchanged';
+
+  @override
   String get notify => 'Notify';
+
+  @override
+  String get onBalance => 'Add to their balance';
 
   @override
   String get openFolder => 'Open folder';
@@ -703,7 +936,20 @@ class SEn extends S {
   String get openOrders => 'Open orders';
 
   @override
+  String get openRes => 'Open reservations';
+
+  @override
+  String get openResSub =>
+      'Tap Handed over when the customer collects the order.';
+
+  @override
   String get openStock => 'Opening stock';
+
+  @override
+  String get optional => 'Optional';
+
+  @override
+  String get orWord => 'or';
 
   @override
   String ordersN(String n) {
@@ -714,10 +960,16 @@ class SEn extends S {
   String get other => 'Other';
 
   @override
+  String get otherCat => 'Other';
+
+  @override
   String get outMsg => 'Out of stock';
 
   @override
   String get overdue => 'Overdue';
+
+  @override
+  String get overview => 'Overview';
 
   @override
   String oweSup(String name) {
@@ -728,7 +980,14 @@ class SEn extends S {
   String get owes => 'owes';
 
   @override
+  String get ownAccess =>
+      'You can’t change your own access. Another account with “Add and edit employees” can.';
+
+  @override
   String get owner => 'Owner';
+
+  @override
+  String get ownerAll => 'The owner can open everything.';
 
   @override
   String get ownerName => 'Your name';
@@ -740,6 +999,9 @@ class SEn extends S {
   String get pagesG => 'Pages';
 
   @override
+  String get pagesTitle => 'Pages they can open';
+
+  @override
   String get paid => 'Paid';
 
   @override
@@ -749,10 +1011,16 @@ class SEn extends S {
   String get paidNow => 'Paid now';
 
   @override
+  String get paidSoFar => 'Paid so far';
+
+  @override
   String get paidUsd => 'Paid in USD';
 
   @override
   String get paper => 'Thermal paper width';
+
+  @override
+  String get paperHelp => 'Width of the receipt roll';
 
   @override
   String get partial => 'Partly paid';
@@ -813,7 +1081,13 @@ class SEn extends S {
   String get perm_credit => 'Sell on account';
 
   @override
+  String get perm_dashboard => 'Home and daily totals';
+
+  @override
   String get perm_discount => 'Give discounts';
+
+  @override
+  String get perm_editInvoices => 'Edit or delete invoices';
 
   @override
   String get perm_inventory => 'Edit items & stock';
@@ -840,13 +1114,40 @@ class SEn extends S {
   String get perm_settings => 'Change settings';
 
   @override
-  String get perm_users => 'Manage users';
+  String get perm_users => 'Add and edit employees';
 
   @override
   String get permissions => 'Permissions';
 
   @override
+  String get ph_balance => 'Balance';
+
+  @override
+  String get ph_due => 'Pickup time';
+
+  @override
+  String get ph_id => 'Order no.';
+
+  @override
+  String get ph_items => 'Items';
+
+  @override
+  String get ph_name => 'Name';
+
+  @override
+  String get ph_remaining => 'Remaining';
+
+  @override
+  String get ph_shop => 'Shop';
+
+  @override
+  String get ph_total => 'Total';
+
+  @override
   String get phone => 'Phone';
+
+  @override
+  String get phoneHelp => 'Customers reply to this number';
 
   @override
   String get pickBackup => 'Choose a backup';
@@ -879,6 +1180,15 @@ class SEn extends S {
   String get pos => 'Sell';
 
   @override
+  String get preAll => 'All pages';
+
+  @override
+  String get preCashier => 'Cashier';
+
+  @override
+  String get preManager => 'Manager';
+
+  @override
   String get prep => 'Marinated & ready';
 
   @override
@@ -889,6 +1199,12 @@ class SEn extends S {
 
   @override
   String get preview => 'Preview receipt';
+
+  @override
+  String get previewCap => 'PREVIEW';
+
+  @override
+  String get previewHelp => 'Shows your latest invoice';
 
   @override
   String get price => 'Price';
@@ -905,6 +1221,12 @@ class SEn extends S {
   String get printNote => 'Sent to the printer';
 
   @override
+  String get printerHelp => 'Where receipts are printed';
+
+  @override
+  String get printerL => 'Printer';
+
+  @override
   String get profit => 'Gross profit';
 
   @override
@@ -912,6 +1234,12 @@ class SEn extends S {
 
   @override
   String get purMonth => 'Purchases this month';
+
+  @override
+  String get purNone => 'No items yet';
+
+  @override
+  String get purPick => 'Tap an item to add it, or search and press Enter.';
 
   @override
   String get purSaved => 'Purchase saved — stock updated';
@@ -950,7 +1278,13 @@ class SEn extends S {
   String get quickAct => 'Quick actions';
 
   @override
+  String get quickFill => 'Quick fill:';
+
+  @override
   String get rate => 'LBP per \$1';
+
+  @override
+  String get rateHelp => 'Used for every LBP amount today';
 
   @override
   String rateLine(String r) {
@@ -975,6 +1309,9 @@ class SEn extends S {
   String get reason => 'Reason';
 
   @override
+  String get receiptL => 'Receipt';
+
+  @override
   String get receiptS => 'Receipts & printing';
 
   @override
@@ -987,10 +1324,16 @@ class SEn extends S {
   String get recent => 'Recent invoices';
 
   @override
+  String get recentBackups => 'Recent backups';
+
+  @override
   String get recentSub => 'Latest sales from the counter';
 
   @override
   String get recordPay => 'Record payment';
+
+  @override
+  String get refundL => 'Refund';
 
   @override
   String get remaining => 'Remaining';
@@ -1000,6 +1343,9 @@ class SEn extends S {
 
   @override
   String get remind => 'Send reminder';
+
+  @override
+  String get remindShort => 'Remind';
 
   @override
   String get remove => 'Remove';
@@ -1029,6 +1375,9 @@ class SEn extends S {
   String get reservedKg => 'Reserved for customers';
 
   @override
+  String get resetDefault => 'Reset to default';
+
+  @override
   String get resetDone => 'Sample data reloaded';
 
   @override
@@ -1038,8 +1387,11 @@ class SEn extends S {
   String get resetSample => 'Reload sample data';
 
   @override
+  String get restoreBackup => 'Restore from a backup';
+
+  @override
   String get restoreBad =>
-      'This file is not a Mizan backup, or the backup password is wrong.';
+      'This file is not an AtreaOS backup, or the backup password is wrong.';
 
   @override
   String get restoreDone => 'Backup restored. Sign in again.';
@@ -1055,7 +1407,45 @@ class SEn extends S {
       'Restoring replaces all data on this computer with the backup. Continue?';
 
   @override
+  String get restoreShort => 'Restore';
+
+  @override
+  String revDays(String n) {
+    return 'Revenue · last $n days';
+  }
+
+  @override
+  String get revToday => 'Revenue · today by hour';
+
+  @override
   String get revenue => 'Revenue';
+
+  @override
+  String get rl_accounts => 'Debts';
+
+  @override
+  String get rl_dashboard => 'Home';
+
+  @override
+  String get rl_inventory => 'Stock';
+
+  @override
+  String get rl_invoices => 'Invoices';
+
+  @override
+  String get rl_pos => 'Sell';
+
+  @override
+  String get rl_purchases => 'Buying';
+
+  @override
+  String get rl_reports => 'Reports';
+
+  @override
+  String get rl_reservations => 'Orders';
+
+  @override
+  String get rl_settings => 'Settings';
 
   @override
   String get role => 'Role';
@@ -1094,6 +1484,9 @@ class SEn extends S {
   String get rt_today => 'Today';
 
   @override
+  String get runLow => 'Running low';
+
+  @override
   String get s_low => 'Low';
 
   @override
@@ -1117,6 +1510,9 @@ class SEn extends S {
   String get salesByDay => 'Sales by day';
 
   @override
+  String get salesCount => 'Sales';
+
+  @override
   String get salesStats => 'Sales statistics';
 
   @override
@@ -1124,10 +1520,13 @@ class SEn extends S {
 
   @override
   String get sample =>
-      'Sample data is loaded so you can try Mizan. Clear it in Settings before the shop starts selling.';
+      'Sample data is loaded so you can try AtreaOS. Clear it in Settings before the shop starts selling.';
 
   @override
   String get save => 'Save';
+
+  @override
+  String get saveChanges => 'Save changes';
 
   @override
   String get saveCsv => 'Save CSV';
@@ -1171,10 +1570,17 @@ class SEn extends S {
   String get setCount => 'Stock count';
 
   @override
+  String get setGeneral => 'General';
+
+  @override
   String get settings => 'Settings';
 
   @override
   String get settled => 'Settled';
+
+  @override
+  String get setupRestoreHint =>
+      'Moving from another computer? Restore its backup instead of starting empty.';
 
   @override
   String get setupSub =>
@@ -1184,10 +1590,21 @@ class SEn extends S {
   String get setupTitle => 'Set up your shop';
 
   @override
+  String shareOf(String p) {
+    return '$p% of sales';
+  }
+
+  @override
   String get shop => 'Shop details';
 
   @override
   String get shopName => 'Shop name';
+
+  @override
+  String get shopNameHelp => 'On receipts and messages';
+
+  @override
+  String get shopSettingsPg => 'Shop settings';
 
   @override
   String get showLbp => 'Show LBP totals';
@@ -1202,10 +1619,18 @@ class SEn extends S {
   String get signOut => 'Sign out';
 
   @override
+  String sinceN(String d) {
+    return 'Owes since $d';
+  }
+
+  @override
   String get st_cancelled => 'Cancelled';
 
   @override
   String get st_collected => 'Collected';
+
+  @override
+  String get st_open => 'Open';
 
   @override
   String get st_pending => 'New';
@@ -1215,6 +1640,13 @@ class SEn extends S {
 
   @override
   String get st_ready => 'Ready';
+
+  @override
+  String get startFailSub =>
+      'Restore your latest backup to carry on. Daily backups are kept in the AtreaOS Backups folder in Documents.';
+
+  @override
+  String get startFailT => 'AtreaOS could not open its data';
 
   @override
   String get startPrep => 'Start preparing';
@@ -1230,6 +1662,9 @@ class SEn extends S {
 
   @override
   String get stillOwed => 'Still owed';
+
+  @override
+  String get stockFine => 'Stock levels are fine';
 
   @override
   String get stockLeft => 'Stock left now';
@@ -1287,7 +1722,21 @@ class SEn extends S {
   }
 
   @override
+  String get symHelp => 'Shown with every price';
+
+  @override
+  String get tabBooked => 'Order booked';
+
+  @override
   String get tagline => 'Butcher shop manager';
+
+  @override
+  String takeMore(String a) {
+    return 'Take $a more from the customer';
+  }
+
+  @override
+  String get takeNow => 'Take it now';
 
   @override
   String get taxS => 'Tax';
@@ -1305,7 +1754,13 @@ class SEn extends S {
   String get theme => 'Theme';
 
   @override
+  String get themeHelp => 'Auto follows Windows';
+
+  @override
   String get thermal => 'Thermal receipt';
+
+  @override
+  String get thisPurchase => 'This purchase';
 
   @override
   String get today => 'Today';
@@ -1324,6 +1779,11 @@ class SEn extends S {
   String get topItems => 'Best sellers';
 
   @override
+  String totAvg(String total, String avg) {
+    return '$total total · avg $avg/day';
+  }
+
+  @override
   String get total => 'Total';
 
   @override
@@ -1340,6 +1800,9 @@ class SEn extends S {
 
   @override
   String get trend7 => '7-day trend';
+
+  @override
+  String get tryAgain => 'Try again';
 
   @override
   String get unit => 'Sold by';
@@ -1375,13 +1838,16 @@ class SEn extends S {
   String get usernameTaken => 'This username is already used';
 
   @override
-  String get usersT => 'Users & permissions';
+  String get usersT => 'Employees and access';
 
   @override
   String get vat => 'VAT';
 
   @override
   String get vatEnable => 'Charge VAT';
+
+  @override
+  String get vatHelp => 'Adds VAT to every sale';
 
   @override
   String get vatIncl => 'Prices already include VAT';
@@ -1395,12 +1861,18 @@ class SEn extends S {
   String get vatNo => 'VAT number';
 
   @override
+  String get vatNoHelp => 'Only if you charge VAT';
+
+  @override
   String vatNoLine(String n) {
     return 'VAT no. $n';
   }
 
   @override
   String get vatRate => 'VAT rate (%)';
+
+  @override
+  String get vatRateL => 'VAT rate';
 
   @override
   String version(String v) {
@@ -1412,6 +1884,9 @@ class SEn extends S {
 
   @override
   String get viewDetails => 'View details';
+
+  @override
+  String get vsPrev => 'vs previous';
 
   @override
   String get vsY => 'vs yesterday';
@@ -1436,6 +1911,9 @@ class SEn extends S {
 
   @override
   String get whatsapp => 'WhatsApp';
+
+  @override
+  String get whoOwes => 'Who owes the most';
 
   @override
   String get wrongLogin => 'Wrong username or password';

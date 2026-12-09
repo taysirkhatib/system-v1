@@ -9,21 +9,36 @@ class PeopleRepo {
   final AppDatabase db;
 
   Future<List<Customer>> customers() =>
-      (db.select(db.customers)..where((t) => t.deletedAt.isNull())..orderBy([(t) => OrderingTerm.asc(t.name)])).get();
+      (db.select(db.customers)
+            ..where((t) => t.deletedAt.isNull())
+            ..orderBy([(t) => OrderingTerm.asc(t.name)]))
+          .get();
 
   Future<List<Supplier>> suppliers() =>
-      (db.select(db.suppliers)..where((t) => t.deletedAt.isNull())..orderBy([(t) => OrderingTerm.asc(t.name)])).get();
+      (db.select(db.suppliers)
+            ..where((t) => t.deletedAt.isNull())
+            ..orderBy([(t) => OrderingTerm.asc(t.name)]))
+          .get();
 
-  Future<Customer?> customer(String? id) =>
-      id == null ? Future.value(null) : (db.select(db.customers)..where((t) => t.id.equals(id))).getSingleOrNull();
+  Future<Customer?> customer(String? id) => id == null ? Future.value(null) : (db.select(db.customers)..where((t) => t.id.equals(id))).getSingleOrNull();
 
-  Future<Supplier?> supplier(String? id) =>
-      id == null ? Future.value(null) : (db.select(db.suppliers)..where((t) => t.id.equals(id))).getSingleOrNull();
+  Future<Supplier?> supplier(String? id) => id == null ? Future.value(null) : (db.select(db.suppliers)..where((t) => t.id.equals(id))).getSingleOrNull();
 
   Future<String> addCustomer(String name, String phone) async {
     final id = newId();
     await db.into(db.customers).insert(CustomersCompanion.insert(id: Value(id), name: name.trim(), phone: Value(phone.trim())));
     return id;
+  }
+
+  /// The customer for a typed name: [keep] if its name still matches, else the customer with
+  /// exactly that name (case ignored), else a new customer.
+  Future<String> customerByName(String name, {String? keep}) async {
+    final n = name.trim().replaceAll(RegExp(r'\s+'), ' ');
+    final k = n.toLowerCase();
+    final all = await customers();
+    if (keep != null && all.any((c) => c.id == keep && c.name.trim().toLowerCase() == k)) return keep;
+    final hit = all.where((c) => c.name.trim().replaceAll(RegExp(r'\s+'), ' ').toLowerCase() == k).firstOrNull;
+    return hit?.id ?? await addCustomer(n, '');
   }
 
   Future<String> addSupplier(String name, String phone) async {
@@ -43,49 +58,43 @@ class PeopleRepo {
 
   /// customer id -> amount owed to the shop.
   Future<Map<String, int>> customerBalances() async {
-    final rows = await db.customSelect(
-      'SELECT customer_id AS id, SUM(total_cents - paid_cents) AS bal FROM invoices '
-      'WHERE deleted_at IS NULL AND customer_id IS NOT NULL GROUP BY customer_id',
-      readsFrom: {db.invoices},
-    ).get();
+    final rows = await db
+        .customSelect(
+          'SELECT customer_id AS id, SUM(total_cents - paid_cents) AS bal FROM invoices '
+          'WHERE deleted_at IS NULL AND customer_id IS NOT NULL GROUP BY customer_id',
+          readsFrom: {db.invoices},
+        )
+        .get();
     return {for (final r in rows) r.read<String>('id'): r.read<int>('bal')};
   }
 
   /// supplier id -> amount the shop owes.
   Future<Map<String, int>> supplierBalances() async {
-    final rows = await db.customSelect(
-      'SELECT supplier_id AS id, SUM(total_cents - paid_cents) AS bal FROM purchases WHERE deleted_at IS NULL GROUP BY supplier_id',
-      readsFrom: {db.purchases},
-    ).get();
+    final rows = await db
+        .customSelect(
+          'SELECT supplier_id AS id, SUM(total_cents - paid_cents) AS bal FROM purchases WHERE deleted_at IS NULL GROUP BY supplier_id',
+          readsFrom: {db.purchases},
+        )
+        .get();
     return {for (final r in rows) r.read<String>('id'): r.read<int>('bal')};
   }
 
   Future<List<PartyView>> parties(bool isCustomer) async {
     final docTable = isCustomer ? 'invoices' : 'purchases';
     final col = isCustomer ? 'customer_id' : 'supplier_id';
-    final rows = await db.customSelect(
-      'SELECT $col AS id, SUM(total_cents - paid_cents) AS bal, '
-      'SUM(CASE WHEN total_cents > paid_cents THEN 1 ELSE 0 END) AS open, MAX(updated_at) AS last '
-      'FROM $docTable WHERE deleted_at IS NULL AND $col IS NOT NULL GROUP BY $col',
-      readsFrom: {isCustomer ? db.invoices : db.purchases},
-    ).get();
-    final agg = {
-      for (final r in rows) r.read<String>('id'): (r.read<int>('bal'), r.read<int>('open'), r.readNullable<DateTime>('last')),
-    };
-    final list = isCustomer
-        ? [for (final c in await customers()) (c.id, c.name, c.phone)]
-        : [for (final s in await suppliers()) (s.id, s.name, s.phone)];
+    final rows = await db
+        .customSelect(
+          'SELECT $col AS id, SUM(total_cents - paid_cents) AS bal, '
+          'SUM(CASE WHEN total_cents > paid_cents THEN 1 ELSE 0 END) AS open, MAX(updated_at) AS last '
+          'FROM $docTable WHERE deleted_at IS NULL AND $col IS NOT NULL GROUP BY $col',
+          readsFrom: {isCustomer ? db.invoices : db.purchases},
+        )
+        .get();
+    final agg = {for (final r in rows) r.read<String>('id'): (r.read<int>('bal'), r.read<int>('open'), r.readNullable<DateTime>('last'))};
+    final list = isCustomer ? [for (final c in await customers()) (c.id, c.name, c.phone)] : [for (final s in await suppliers()) (s.id, s.name, s.phone)];
     final out = [
       for (final p in list)
-        PartyView(
-          id: p.$1,
-          name: p.$2,
-          phone: p.$3,
-          balance: agg[p.$1]?.$1 ?? 0,
-          open: agg[p.$1]?.$2 ?? 0,
-          last: agg[p.$1]?.$3,
-          isCustomer: isCustomer,
-        ),
+        PartyView(id: p.$1, name: p.$2, phone: p.$3, balance: agg[p.$1]?.$1 ?? 0, open: agg[p.$1]?.$2 ?? 0, last: agg[p.$1]?.$3, isCustomer: isCustomer),
     ];
     out.sort((a, b) {
       final c = b.balance.compareTo(a.balance);
@@ -111,7 +120,9 @@ class PeopleRepo {
       _addPays(ev, pays);
     } else {
       final purs = await (db.select(db.purchases)..where((t) => t.supplierId.equals(id) & t.deletedAt.isNull())).get();
-      final pays = await (db.select(db.payments)..where((t) => t.docKind.equals('purchase') & t.docId.isIn(purs.map((v) => v.id)) & t.deletedAt.isNull())).get();
+      final pays = await (db.select(
+        db.payments,
+      )..where((t) => t.docKind.equals('purchase') & t.docId.isIn(purs.map((v) => v.id)) & t.deletedAt.isNull())).get();
       for (final p in purs) {
         ev.add(StatementLine(date: p.date, label: 'pur|${p.number}', debit: p.totalCents, docId: p.id));
       }

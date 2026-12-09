@@ -180,7 +180,7 @@ Win32Window::MessageHandler(HWND hwnd,
                             LPARAM const lparam) noexcept {
   switch (message) {
     case WM_GETMINMAXINFO: {
-      // Mizan needs room for the sidebar, the item grid and the cart.
+      // AtreaOS needs room for the sidebar, the item grid and the cart.
       auto info = reinterpret_cast<MINMAXINFO*>(lparam);
       HMONITOR monitor = MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST);
       double scale = FlutterDesktopGetDpiForMonitor(monitor) / 96.0;

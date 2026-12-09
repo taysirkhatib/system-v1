@@ -117,101 +117,166 @@ class _WeighState extends ConsumerState<_Weigh> {
     final quick = pc
         ? [1, 2, 3, 5, 10, 12].map((x) => x * 1000).toList()
         : mode == 'w'
-            ? [250, 500, 750, 1000, 1500, 2000, 3000, 5000]
-            : [500, 1000, 1500, 2000, 3000, 5000];
+        ? [250, 500, 750, 1000, 1500, 2000, 3000, 5000]
+        : [500, 1000, 1500, 2000, 3000, 5000];
     final (qty, amt) = _vals(i);
     const amber = Color(0xFFFFC766);
+    final h = MediaQuery.sizeOf(context).height;
+    // Laptop screens: a slimmer display and body padding leave more room for the keys.
+    final short = h < 820;
+    // Very short windows: the keypad goes beside the display, so nothing needs scrolling.
+    final side = h < 680;
+    final info = Row(
+      children: [
+        Num(f.money(i.item.priceCents)),
+        Mut(pc ? t.perPc : t.perKg, size: 14.5),
+        const Spacer(),
+        Mut('${t.avail}: ', size: 14.5),
+        Num(f.qty(av < 0 ? 0 : av, i.item.unit), color: av <= 0 ? c.red : null),
+        if (i.reserved > 0) ...[Mut(' · ${t.reserved} ', size: 14.5), Num(f.qty(i.reserved, i.item.unit))],
+      ],
+    );
+    final seg = pc
+        ? null
+        : Seg<String>(
+            items: [
+              SegItem('w', t.byWeight, icon: 'scale'),
+              SegItem('a', t.byAmount, icon: 'cash'),
+            ],
+            value: mode,
+            onChanged: (m) => setState(() {
+              mode = m;
+              buf = '';
+            }),
+          );
+    final display = Directionality(
+      textDirection: TextDirection.ltr,
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 22, vertical: short ? 10 : 18),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: Colors.white.withValues(alpha: .08)),
+          gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF22171A), Color(0xFF120B0D)]),
+          boxShadow: const [BoxShadow(color: Color(0x80000000), blurRadius: 30, offset: Offset(0, 14), spreadRadius: -16)],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Text.rich(
+              TextSpan(
+                children: [
+                  if (mode == 'a')
+                    TextSpan(
+                      text: '${s.cur} ',
+                      style: const TextStyle(fontSize: 20, color: Color(0xFFE6B86A)),
+                    ),
+                  TextSpan(text: buf.isEmpty ? '0' : buf),
+                  if (mode != 'a')
+                    TextSpan(
+                      text: pc ? ' pc' : ' kg',
+                      style: const TextStyle(fontSize: 20, color: Color(0xFFE6B86A)),
+                    ),
+                ],
+              ),
+              style: TextStyle(
+                fontSize: short ? 40 : 48,
+                fontWeight: FontWeight.w700,
+                height: 1.1,
+                color: amber,
+                fontFeatures: tabular,
+                shadows: const [Shadow(color: Color(0x59FFC766), blurRadius: 22)],
+              ),
+            ),
+            Text(
+              mode == 'a' ? '= ${f.qty(qty, 'kg')}' : '= ${f.money(amt)}',
+              style: TextStyle(color: const Color(0xFFE7D4CF), fontSize: short ? 16 : 18, fontFeatures: tabular),
+            ),
+          ],
+        ),
+      ),
+    );
+    final chips = ChipRow(
+      children: [
+        for (final q in quick)
+          AoChip(mode == 'a' ? f.money(q) : f.qty(q, i.item.unit), onTap: () => setState(() => buf = mode == 'a' ? Fmt.dec(q) : Fmt.trimNum(q))),
+      ],
+    );
+    Widget keypad(double keyH) {
+      final keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', pc ? 'C' : '.', '0', '⌫'];
+      Widget pad(String k) => Hover(
+        onTap: () => key(k),
+        tooltip: k == '⌫' ? t.backspace : null,
+        builder: (context, h) => Container(
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: h ? c.card2 : c.card,
+            borderRadius: BorderRadius.circular(keyH < 50 ? 12 : 16),
+            border: Border.all(color: c.line2),
+            boxShadow: const [BoxShadow(color: Color(0x1F101828), blurRadius: 6, offset: Offset(0, 2), spreadRadius: -2)],
+          ),
+          child: k == '⌫'
+              ? AoIcon('back', size: keyH < 50 ? 21 : 24, color: c.ink)
+              : Text(
+                  k,
+                  style: TextStyle(fontSize: keyH < 50 ? 20 : 23, fontWeight: FontWeight.w600, color: c.ink),
+                ),
+        ),
+      );
+      return Directionality(
+        textDirection: TextDirection.ltr,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (var r = 0; r < 4; r++) ...[
+              if (r > 0) const SizedBox(height: 8),
+              SizedBox(
+                height: keyH,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (var col = 0; col < 3; col++) ...[if (col > 0) const SizedBox(width: 8), Expanded(child: pad(keys[r * 3 + col]))],
+                  ],
+                ),
+              ),
+            ],
+          ],
+        ),
+      );
+    }
+
     return Focus(
       focusNode: _focus,
       autofocus: true,
       onKeyEvent: _onKey,
       child: DialogShell(
+        scroll: false,
+        maxWidth: side ? 900 : null,
+        bodyPadding: short ? const EdgeInsets.fromLTRB(22, 14, 22, 14) : null,
         leading: Swatch(i.letter(ar), tone: i.tone),
         title: i.name(ar),
-        body: [
-          Row(children: [
-            Num(f.money(i.item.priceCents)),
-            Mut(pc ? t.perPc : t.perKg, size: 14.5),
-            const Spacer(),
-            Mut('${t.avail}: ', size: 14.5),
-            Num(f.qty(av < 0 ? 0 : av, i.item.unit), color: av <= 0 ? c.red : null),
-            if (i.reserved > 0) ...[Mut(' · ${t.reserved} ', size: 14.5), Num(f.qty(i.reserved, i.item.unit))],
-          ]),
-          if (!pc)
-            Seg<String>(
-              items: [SegItem('w', t.byWeight, icon: 'scale'), SegItem('a', t.byAmount, icon: 'cash')],
-              value: mode,
-              onChanged: (m) => setState(() {
-                mode = m;
-                buf = '';
-              }),
-            ),
-          Directionality(
-            textDirection: TextDirection.ltr,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 18),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: Colors.white.withValues(alpha: .08)),
-                gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF22171A), Color(0xFF120B0D)]),
-                boxShadow: const [BoxShadow(color: Color(0x80000000), blurRadius: 30, offset: Offset(0, 14), spreadRadius: -16)],
-              ),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                Text.rich(
-                  TextSpan(children: [
-                    if (mode == 'a') TextSpan(text: '${s.cur} ', style: const TextStyle(fontSize: 20, color: Color(0xFFE6B86A))),
-                    TextSpan(text: buf.isEmpty ? '0' : buf),
-                    if (mode != 'a') TextSpan(text: pc ? ' pc' : ' kg', style: const TextStyle(fontSize: 20, color: Color(0xFFE6B86A))),
-                  ]),
-                  style: const TextStyle(
-                    fontSize: 48,
-                    fontWeight: FontWeight.w700,
-                    height: 1.1,
-                    color: amber,
-                    fontFeatures: tabular,
-                    shadows: [Shadow(color: Color(0x59FFC766), blurRadius: 22)],
-                  ),
+        body: side
+            ? [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(child: Gap(gap: 12, children: [info, ?seg, display, chips])),
+                    const SizedBox(width: 18),
+                    SizedBox(width: 340, child: keypad(pc ? 44 : 52)),
+                  ],
                 ),
-                Text(mode == 'a' ? '= ${f.qty(qty, 'kg')}' : '= ${f.money(amt)}', style: const TextStyle(color: Color(0xFFE7D4CF), fontSize: 18, fontFeatures: tabular)),
-              ]),
-            ),
-          ),
-          ChipRow(children: [
-            for (final q in quick)
-              MzChip(mode == 'a' ? f.money(q) : f.qty(q, i.item.unit), onTap: () => setState(() => buf = mode == 'a' ? Fmt.dec(q) : Fmt.trimNum(q))),
-          ]),
-          Directionality(
-            textDirection: TextDirection.ltr,
-            child: GridView.count(
-              crossAxisCount: 3,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              mainAxisSpacing: 8,
-              crossAxisSpacing: 8,
-              childAspectRatio: 2.6,
-              children: [
-                for (final k in ['1', '2', '3', '4', '5', '6', '7', '8', '9', pc ? 'C' : '.', '0', '⌫'])
-                  Hover(
-                    onTap: () => key(k),
-                    tooltip: k == '⌫' ? t.backspace : null,
-                    builder: (context, h) => Container(
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                        color: h ? c.card2 : c.card,
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: c.line2),
-                        boxShadow: const [BoxShadow(color: Color(0x1F101828), blurRadius: 6, offset: Offset(0, 2), spreadRadius: -2)],
-                      ),
-                      child: k == '⌫' ? MzIcon('back', size: 24, color: c.ink) : Text(k, style: TextStyle(fontSize: 23, fontWeight: FontWeight.w600, color: c.ink)),
-                    ),
-                  ),
+              ]
+            : [
+                info,
+                ?seg,
+                display,
+                chips,
+                // The keys take the height that is left, so the whole pad (0 included) is always on
+                // screen: as tall as before on a big screen, shorter on a small one.
+                Flexible(child: LayoutBuilder(builder: (context, k) => keypad(((k.maxHeight - 3 * 8) / 4).clamp(34.0, 64.0)))),
               ],
-            ),
-          ),
-        ],
         actions: [
-          MzButton(label: t.cancel, onTap: () => Navigator.pop(context)),
-          MzButton(label: widget.index != null ? t.update : t.addToCart, icon: widget.index != null ? 'check' : 'plus', kind: BtnKind.pri, onTap: add),
+          AoButton(label: t.cancel, onTap: () => Navigator.pop(context)),
+          AoButton(label: widget.index != null ? t.update : t.addToCart, icon: widget.index != null ? 'check' : 'plus', kind: BtnKind.pri, onTap: add),
         ],
       ),
     );

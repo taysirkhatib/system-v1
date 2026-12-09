@@ -29,8 +29,11 @@ class AppDirs {
 
 /// Startup state that decides which screen shows: activation, owner setup, sign-in or the app.
 class AppGate extends ChangeNotifier {
-  AppGate({required this.machineId, this.license, required this.hasUsers});
+  AppGate({required this.machineId, this.legacyMachineId, this.license, required this.hasUsers});
   final String machineId;
+
+  /// The ID shown before the hardware lock; keys issued for it keep working here.
+  final String? legacyMachineId;
   LicenseInfo? license;
   bool hasUsers;
   Session? session;
@@ -163,10 +166,21 @@ final dashboardProvider = FutureProvider<DashboardData>((ref) async {
   final now = DateTime.now();
   final today = startOfDay(now);
   final yest = today.subtract(const Duration(days: 1));
-  final inv = await sales.invoices(from: DateTime(now.year, now.month, now.day - 29));
+  final inv = await sales.invoices(from: DateTime(now.year, now.month, now.day - 59));
   final res = await ref.watch(reservationsProvider.future);
   final cb = await ref.watch(custBalancesProvider.future);
   final alerts = await ref.watch(alertsProvider.future);
+  final items = await ref.watch(itemsProvider.future);
+  final custs = await ref.watch(customersProvider.future);
+  final owers = [
+    for (final c in custs)
+      if ((cb[c.id] ?? 0) > 0)
+        Ower(
+          c,
+          cb[c.id]!,
+          inv.where((v) => v.inv.customerId == c.id && v.due > 0).map((v) => v.inv.date).fold<DateTime?>(null, (m, d) => m == null || d.isBefore(m) ? d : m),
+        ),
+  ]..sort((a, b) => b.balance.compareTo(a.balance));
   int sumOn(DateTime d) => inv.where((v) => dayKey(v.inv.date) == dayKey(d)).fold(0, (s, v) => s + v.inv.totalCents);
   final tomorrow = DateTime(now.year, now.month, now.day + 1);
   return DashboardData(
@@ -179,6 +193,8 @@ final dashboardProvider = FutureProvider<DashboardData>((ref) async {
     due: res.where((r) => r.active && r.r.dueAt.isBefore(tomorrow)).toList(),
     invoices: inv,
     alerts: alerts,
+    items: items,
+    owers: owers,
   );
 });
 

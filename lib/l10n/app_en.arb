@@ -4,7 +4,7 @@
   "accounts": "Debts & payments",
   "activate": "Activate",
   "activateSub": "Enter the license key you received for this computer.",
-  "activateTitle": "Activate Mizan",
+  "activateTitle": "Activate AtreaOS",
   "active": "Active",
   "addCategory": "Add category",
   "addCust": "Add customer",
@@ -14,18 +14,26 @@
   "addRole": "Add role",
   "addSup": "Add supplier",
   "addToCart": "Add to cart",
-  "addUser": "Add user",
+  "addUser": "Add employee",
   "added": "Added",
   "address": "Address",
   "adjust": "Adjust stock",
+  "adjustShort": "Adjust",
   "alerts": "Needs attention",
   "all": "All",
+  "allCats": "All",
   "allGood": "All clear — nothing needs attention",
+  "allRes": "All reservations",
+  "allSaved": "All changes saved",
+  "alsoAllowed": "They can also",
   "amount": "Amount",
-  "app": "Mizan",
+  "app": "AtreaOS",
+  "arVersion": "Arabic version",
+  "atGlance": "At a glance",
   "attSub": "Overdue orders, low stock and supplier balances",
   "auto": "Auto",
   "avail": "Available",
+  "avgSale": "Average sale",
   "avgTicket": "avg sale {x}",
   "@avgTicket": {
     "placeholders": {
@@ -34,19 +42,31 @@
       }
     }
   },
+  "backedUp": "Backed up {when}",
+  "@backedUp": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "backspace": "Delete",
   "backup": "Copy backup (JSON)",
   "backupDone": "Backup saved",
-  "backupFolder": "An encrypted copy is saved every day in Documents\\Mizan Backups. The last 30 are kept.",
+  "backupFolder": "An encrypted copy is saved every day in Documents\\AtreaOS Backups. The last 30 are kept.",
   "backupNow": "Back up now",
   "backupPw": "Backup password (optional)",
-  "backupPwHint": "Needed to restore on another computer. Empty uses Mizan’s built-in key.",
+  "backupPwHint": "Needed to restore on another computer. Empty uses the built-in AtreaOS key.",
   "backupsT": "Backups",
   "balance": "Balance",
   "beef": "Beef",
+  "bestDay": "Best day",
   "bestOf": "Best of the period",
+  "bestToday": "Best sellers",
   "billTo": "Bill to",
+  "busiestHour": "Busiest hour",
   "byAmount": "By amount",
+  "byCategory": "Sales by category",
   "byKg": "Weight (kg)",
   "byPc": "Piece",
   "byWeight": "By weight",
@@ -67,6 +87,7 @@
   "checkoutPrint": "Complete & print",
   "chicken": "Chicken",
   "chooseCust": "Choose a customer",
+  "chooseItems": "Choose items",
   "chooseSup": "Choose a supplier",
   "clear": "Clear",
   "clearAll": "Delete all shop data",
@@ -85,13 +106,18 @@
   "createAccount": "Create account",
   "credit": "On account",
   "creditCol": "Paid",
+  "curRate": "Currency and today's rate",
   "curSym": "Currency symbol",
-  "custOwe": "Customers owe you",
+  "currentSale": "Current sale",
+  "custOwe": "Customers owe",
+  "custServed": "Customers served",
   "customer": "Customer",
   "customers": "Customers",
   "d30": "30 days",
   "d7": "7 days",
   "daily": "Daily",
+  "dangerHelp": "Clear the sample shop before you start selling.",
+  "dangerZone": "Danger zone",
   "dark": "Dark",
   "darkMode": "Dark mode",
   "dashSub": "{n} pickups due today or overdue. Here is your shop at a glance.",
@@ -115,11 +141,23 @@
       }
     }
   },
+  "deleteInv": "Delete invoice",
+  "deleteInvQ": "Delete {n}? Its items go back into stock and its payments are removed. This can't be undone.",
+  "@deleteInvQ": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteInvRes": " The order it came from opens again.",
   "deleteItem": "Delete item",
   "deleteItemQ": "Delete this item? Past invoices keep it.",
   "deposit": "Deposit paid now",
   "disabled": "Disabled",
+  "discGiven": "Discounts given",
   "discount": "Discount",
+  "dollarRate": "Dollar rate",
   "done": "Done",
   "downFrom": "down from yesterday",
   "driveAuto": "Upload each daily backup to Google Drive",
@@ -134,19 +172,32 @@
       }
     }
   },
+  "driveHelp": "A copy in your own Google account",
   "driveNotSet": "Google Drive needs an OAuth client ID in this build (see README).",
   "driveUploaded": "Uploaded to Google Drive",
   "driveWait": "Finish signing in in your browser…",
   "dueAmt": "Due",
+  "dueLabel": "Due",
   "dueToday": "Pickups today",
   "edit": "Edit",
+  "editInvT": "Edit invoice {n}",
+  "@editInvT": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "editItem": "Edit item",
   "editRes": "Edit reservation",
   "editRoles": "Roles",
-  "editUser": "Edit user",
+  "editUser": "Edit employee",
   "edition": "Edition",
   "emptyCart": "Tap an item to weigh it and add it to the sale",
+  "enVersion": "English version",
+  "enterHint": "Enter",
   "enterQty": "Enter a weight or quantity first",
+  "errDetails": "Details",
   "errorT": "Something went wrong",
   "exact": "Exact",
   "exceeds": "More than available — {r} is reserved for customers",
@@ -160,7 +211,9 @@
   "expand": "Expand sidebar",
   "fifoHint": "Applied to the oldest open invoices first.",
   "first150": "Showing the latest 150",
+  "firstName": "First name",
   "footer": "Receipt footer",
+  "footerHelp": "Printed at the bottom of every receipt",
   "fromRes": "From reservation",
   "full": "Full",
   "fullyPaid": "Fully paid — just hand it over",
@@ -169,16 +222,66 @@
   "g_stock": "Stock & insights",
   "g_sys": "System",
   "ge": "Good evening",
+  "genSub": "How your shop appears on receipts and messages, the app language and look, and today's dollar rate.",
+  "giveBack": "Give back {a} to the customer",
+  "@giveBack": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
   "gm": "Good morning",
+  "grpCustomers": "CUSTOMERS",
+  "grpMoney": "MONEY",
+  "grpSafety": "SAFETY",
+  "grpShop": "SHOP",
   "half": "Half",
+  "handedOver": "Handed over",
   "handover": "Hand over",
   "handoverTitle": "Hand over order",
+  "haveQ": "{q} in stock",
+  "@haveQ": {
+    "placeholders": {
+      "q": {
+        "type": "String"
+      }
+    }
+  },
+  "hiAfternoon": "Good afternoon, {name}",
+  "@hiAfternoon": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hiEvening": "Good evening, {name}",
+  "@hiEvening": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hiMorning": "Good morning, {name}",
+  "@hiMorning": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "hoConfirm": "Hand over & create invoice",
+  "inCart": "In cart",
   "inDrawer": "Cash and card received today",
   "inLbp": "In LBP",
   "inStock": "In stock",
+  "insertT": "Insert:",
+  "invDeleted": "Invoice deleted",
   "invNo": "Invoice",
   "invTitle": "INVOICE",
+  "invUpdated": "Invoice updated",
   "inventory": "Inventory",
   "invoices": "Invoices",
   "invoicesN": "{n} invoices",
@@ -195,14 +298,25 @@
   "itemSaved": "Item saved",
   "items": "Items",
   "itemsCount": "Items",
+  "itemsN": "{n} items",
+  "@itemsN": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "kg": "kg",
+  "kgPerSale": "Kg per sale",
   "kgSold": "Kg sold",
   "lamb": "Lamb",
+  "langHelp": "Arabic turns the whole app right to left",
   "langTheme": "Language & look",
   "language": "Language",
   "last7": "Sales, last 7 days",
   "lastAct": "Last activity",
   "lastBackup": "Last backup",
+  "lastName": "Last name",
   "lateRes": "{id} · {name} has not picked up",
   "@lateRes": {
     "placeholders": {
@@ -216,6 +330,7 @@
   },
   "later": "Pay later",
   "lbp": "LBP",
+  "lbpHelp": "Under every dollar total, in the cart and on receipts",
   "leaveDebt": "{x} will be added to the customer’s account",
   "@leaveDebt": {
     "placeholders": {
@@ -237,10 +352,11 @@
   "licOtherMachine": "This key belongs to a different computer.",
   "licenseKey": "License key",
   "licenseT": "License",
+  "licensedTo": "Licensed to",
   "light": "Light",
   "lightMode": "Light mode",
   "loadSample": "Start with sample data",
-  "loadSampleHint": "Fills Mizan with realistic items, sales and orders so you can try it. Clear it later in Settings.",
+  "loadSampleHint": "Fills AtreaOS with realistic items, sales and orders so you can try it. Clear it later in Settings.",
   "lowAt": "Alert when below",
   "lowCount": "Low or out",
   "lowMsg": "Only {q} left",
@@ -252,7 +368,7 @@
     }
   },
   "machineId": "Machine ID",
-  "machineIdHint": "Send this ID to your Mizan seller to receive a key.",
+  "machineIdHint": "Send this ID to your AtreaOS seller to receive a key.",
   "margin": "Margin",
   "marginOf": "{p}% margin",
   "@marginOf": {
@@ -268,11 +384,32 @@
   "monthly": "Monthly",
   "more": "More",
   "moveBack": "Move back a step",
+  "nCust": "{n} customers",
+  "@nCust": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "nPages": "{n} pages",
+  "@nPages": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
   "name": "Name",
   "nameAr": "Name (Arabic)",
   "nameEn": "Name (English)",
+  "navReceipts": "Receipts and printing",
+  "navTax": "Tax (VAT)",
   "needCust": "Choose a customer to leave a balance on account",
+  "needFirst": "Enter the customer's first name",
+  "needLine": "Keep at least one item",
   "needName": "Enter the customer name",
+  "needPage": "Pick at least one page",
   "needUsername": "Enter a username",
   "never": "Never",
   "newCust": "+ New customer",
@@ -280,8 +417,11 @@
   "newPurchase": "New purchase",
   "newRes": "New reservation",
   "newSale": "New sale",
+  "newSaleT": "New sale",
   "newStock": "New stock",
   "newSup": "+ New supplier",
+  "newTotal": "New total",
+  "noBackupYet": "No backup yet",
   "noBackups": "No backups found",
   "noCode": "No item with code {c}",
   "@noCode": {
@@ -297,12 +437,19 @@
   "noMatch": "No matches",
   "noPermission": "You don’t have permission for this",
   "noPhone": "No phone number saved",
+  "noPickups": "No pickups due today",
   "noPrinter": "No printer found. Add a printer in Windows or choose one in Settings.",
   "noRes": "No reservations here",
+  "noSalesYet": "No sales in this period",
   "noWaste": "No waste recorded",
+  "nobodyOwes": "Nobody owes the shop",
+  "notConnected": "Not connected",
+  "notSet": "Not set",
   "notes": "Notes",
   "nothingNow": "Nothing now",
+  "nothingToSettle": "Nothing to settle: the total is unchanged",
   "notify": "Notify",
+  "onBalance": "Add to their balance",
   "openFolder": "Open folder",
   "openInv": "{n} open invoices",
   "@openInv": {
@@ -314,7 +461,11 @@
   },
   "openNow": "Open",
   "openOrders": "Open orders",
+  "openRes": "Open reservations",
+  "openResSub": "Tap Handed over when the customer collects the order.",
   "openStock": "Opening stock",
+  "optional": "Optional",
+  "orWord": "or",
   "ordersN": "{n} orders",
   "@ordersN": {
     "placeholders": {
@@ -324,8 +475,10 @@
     }
   },
   "other": "Other",
+  "otherCat": "Other",
   "outMsg": "Out of stock",
   "overdue": "Overdue",
+  "overview": "Overview",
   "oweSup": "You owe {name}",
   "@oweSup": {
     "placeholders": {
@@ -335,15 +488,20 @@
     }
   },
   "owes": "owes",
+  "ownAccess": "You can’t change your own access. Another account with “Add and edit employees” can.",
   "owner": "Owner",
+  "ownerAll": "The owner can open everything.",
   "ownerName": "Your name",
   "ownerRoleNote": "The Owner role always has every permission.",
   "pagesG": "Pages",
+  "pagesTitle": "Pages they can open",
   "paid": "Paid",
   "paidLbp": "Paid in LBP",
   "paidNow": "Paid now",
+  "paidSoFar": "Paid so far",
   "paidUsd": "Paid in USD",
   "paper": "Thermal paper width",
+  "paperHelp": "Width of the receipt roll",
   "partial": "Partly paid",
   "partySaved": "Saved",
   "password": "Password",
@@ -363,7 +521,9 @@
   "perPc": " /pc",
   "perm_backups": "Backups & restore",
   "perm_credit": "Sell on account",
+  "perm_dashboard": "Home and daily totals",
   "perm_discount": "Give discounts",
+  "perm_editInvoices": "Edit or delete invoices",
   "perm_inventory": "Edit items & stock",
   "perm_invoices": "View invoices",
   "perm_payments": "Record payments",
@@ -372,9 +532,18 @@
   "perm_reservations": "Manage reservations",
   "perm_sell": "Sell at the counter",
   "perm_settings": "Change settings",
-  "perm_users": "Manage users",
+  "perm_users": "Add and edit employees",
   "permissions": "Permissions",
+  "ph_balance": "Balance",
+  "ph_due": "Pickup time",
+  "ph_id": "Order no.",
+  "ph_items": "Items",
+  "ph_name": "Name",
+  "ph_remaining": "Remaining",
+  "ph_shop": "Shop",
+  "ph_total": "Total",
   "phone": "Phone",
+  "phoneHelp": "Customers reply to this number",
   "pickBackup": "Choose a backup",
   "pickDay": "Pick a day",
   "pickSub": "Due today or overdue",
@@ -385,10 +554,15 @@
   "pinOptional": "PIN, 4–6 digits (optional)",
   "plu": "Scale code (PLU)",
   "pos": "Sell",
+  "preAll": "All pages",
+  "preCashier": "Cashier",
+  "preManager": "Manager",
   "prep": "Marinated & ready",
   "prepSub": "New and in-progress orders due by tomorrow",
   "prepTitle": "To prepare",
   "preview": "Preview receipt",
+  "previewCap": "PREVIEW",
+  "previewHelp": "Shows your latest invoice",
   "price": "Price",
   "print": "Print",
   "printFail": "Could not print: {e}",
@@ -400,9 +574,13 @@
     }
   },
   "printNote": "Sent to the printer",
+  "printerHelp": "Where receipts are printed",
+  "printerL": "Printer",
   "profit": "Gross profit",
   "purList": "Supplier invoices",
   "purMonth": "Purchases this month",
+  "purNone": "No items yet",
+  "purPick": "Tap an item to add it, or search and press Enter.",
   "purSaved": "Purchase saved — stock updated",
   "purchase": "Purchase",
   "purchases": "Purchases",
@@ -415,7 +593,9 @@
   "qty": "Qty",
   "quick": "Quick amounts",
   "quickAct": "Quick actions",
+  "quickFill": "Quick fill:",
   "rate": "LBP per $1",
+  "rateHelp": "Used for every LBP amount today",
   "rateLine": "$1 = {r} LBP",
   "@rateLine": {
     "placeholders": {
@@ -436,15 +616,19 @@
   },
   "readyPickup": "Ready for pickup",
   "reason": "Reason",
+  "receiptL": "Receipt",
   "receiptS": "Receipts & printing",
   "receive": "Receive payment",
   "receiveStock": "Received",
   "recent": "Recent invoices",
+  "recentBackups": "Recent backups",
   "recentSub": "Latest sales from the counter",
   "recordPay": "Record payment",
+  "refundL": "Refund",
   "remaining": "Remaining",
   "remainingLbp": "Remaining in LBP",
   "remind": "Send reminder",
+  "remindShort": "Remind",
   "remove": "Remove",
   "reorder": "Reorder",
   "reports": "Reports",
@@ -454,15 +638,36 @@
   "reservations": "Reservations",
   "reserved": "Reserved",
   "reservedKg": "Reserved for customers",
+  "resetDefault": "Reset to default",
   "resetDone": "Sample data reloaded",
   "resetQ": "Replace everything with fresh sample data?",
   "resetSample": "Reload sample data",
-  "restoreBad": "This file is not a Mizan backup, or the backup password is wrong.",
+  "restoreBackup": "Restore from a backup",
+  "restoreBad": "This file is not an AtreaOS backup, or the backup password is wrong.",
   "restoreDone": "Backup restored. Sign in again.",
   "restoreDrive": "Restore from Google Drive",
   "restoreFile": "Restore from file",
   "restoreQ": "Restoring replaces all data on this computer with the backup. Continue?",
+  "restoreShort": "Restore",
+  "revDays": "Revenue · last {n} days",
+  "@revDays": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "revToday": "Revenue · today by hour",
   "revenue": "Revenue",
+  "rl_accounts": "Debts",
+  "rl_dashboard": "Home",
+  "rl_inventory": "Stock",
+  "rl_invoices": "Invoices",
+  "rl_pos": "Sell",
+  "rl_purchases": "Buying",
+  "rl_reports": "Reports",
+  "rl_reservations": "Orders",
+  "rl_settings": "Settings",
   "role": "Role",
   "roleName": "Role name",
   "roleSaved": "Role saved",
@@ -475,6 +680,7 @@
   "rt_collected": "Collected",
   "rt_ready": "Ready",
   "rt_today": "Today",
+  "runLow": "Running low",
   "s_low": "Low",
   "s_ok": "OK",
   "s_out": "Out",
@@ -489,10 +695,12 @@
   },
   "salesBy": "Sales by hour",
   "salesByDay": "Sales by day",
+  "salesCount": "Sales",
   "salesStats": "Sales statistics",
   "salesStatsSub": "Revenue by hour, day and month",
-  "sample": "Sample data is loaded so you can try Mizan. Clear it in Settings before the shop starts selling.",
+  "sample": "Sample data is loaded so you can try AtreaOS. Clear it in Settings before the shop starts selling.",
   "save": "Save",
+  "saveChanges": "Save changes",
   "saveCsv": "Save CSV",
   "saved": "Saved",
   "savedLocal": "Saved on this device",
@@ -513,26 +721,50 @@
   "sellPrice": "Selling price",
   "sendStmt": "Send on WhatsApp",
   "setCount": "Stock count",
+  "setGeneral": "General",
   "settings": "Settings",
   "settled": "Settled",
+  "setupRestoreHint": "Moving from another computer? Restore its backup instead of starting empty.",
   "setupSub": "Create the owner account. You will use it to sign in.",
   "setupTitle": "Set up your shop",
+  "shareOf": "{p}% of sales",
+  "@shareOf": {
+    "placeholders": {
+      "p": {
+        "type": "String"
+      }
+    }
+  },
   "shop": "Shop details",
   "shopName": "Shop name",
+  "shopNameHelp": "On receipts and messages",
+  "shopSettingsPg": "Shop settings",
   "showLbp": "Show LBP totals",
   "signIn": "Sign in",
   "signInSub": "Welcome back. Sign in to open the till.",
   "signOut": "Sign out",
+  "sinceN": "Owes since {d}",
+  "@sinceN": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      }
+    }
+  },
   "st_cancelled": "Cancelled",
   "st_collected": "Collected",
+  "st_open": "Open",
   "st_pending": "New",
   "st_preparing": "Preparing",
   "st_ready": "Ready",
+  "startFailSub": "Restore your latest backup to carry on. Daily backups are kept in the AtreaOS Backups folder in Documents.",
+  "startFailT": "AtreaOS could not open its data",
   "startPrep": "Start preparing",
   "statement": "Statement",
   "status": "Status",
   "statusNow": "Status updated",
   "stillOwed": "Still owed",
+  "stockFine": "Stock levels are fine",
   "stockLeft": "Stock left now",
   "stockSaved": "Stock updated",
   "stockShort": "Only {q} in stock",
@@ -564,24 +796,49 @@
       }
     }
   },
+  "symHelp": "Shown with every price",
+  "tabBooked": "Order booked",
   "tagline": "Butcher shop manager",
+  "takeMore": "Take {a} more from the customer",
+  "@takeMore": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      }
+    }
+  },
+  "takeNow": "Take it now",
   "taxS": "Tax",
   "templates": "WhatsApp messages",
   "tendered": "Cash given",
   "thanks": "Thank you!",
   "theme": "Theme",
+  "themeHelp": "Auto follows Windows",
   "thermal": "Thermal receipt",
+  "thisPurchase": "This purchase",
   "today": "Today",
   "todaySales": "Sales today",
   "tomorrow": "Tomorrow",
   "tooLittle": "Not enough paid — choose Debt to put the rest on a customer’s account",
   "topItems": "Best sellers",
+  "totAvg": "{total} total · avg {avg}/day",
+  "@totAvg": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "avg": {
+        "type": "String"
+      }
+    }
+  },
   "total": "Total",
   "tplHint": "Placeholders:",
   "tpl_conf": "Order confirmation",
   "tpl_debt": "Payment reminder",
   "tpl_ready": "Order ready",
   "trend7": "7-day trend",
+  "tryAgain": "Try again",
   "unit": "Sold by",
   "unitCost": "Cost",
   "unpaid": "Unpaid",
@@ -593,9 +850,10 @@
   "userSaved": "User saved",
   "username": "Username",
   "usernameTaken": "This username is already used",
-  "usersT": "Users & permissions",
+  "usersT": "Employees and access",
   "vat": "VAT",
   "vatEnable": "Charge VAT",
+  "vatHelp": "Adds VAT to every sale",
   "vatIncl": "Prices already include VAT",
   "vatLine": "VAT {p}%",
   "@vatLine": {
@@ -606,6 +864,7 @@
     }
   },
   "vatNo": "VAT number",
+  "vatNoHelp": "Only if you charge VAT",
   "vatNoLine": "VAT no. {n}",
   "@vatNoLine": {
     "placeholders": {
@@ -615,6 +874,7 @@
     }
   },
   "vatRate": "VAT rate (%)",
+  "vatRateL": "VAT rate",
   "version": "Version {v}",
   "@version": {
     "placeholders": {
@@ -625,6 +885,7 @@
   },
   "viewAll": "View all",
   "viewDetails": "View details",
+  "vsPrev": "vs previous",
   "vsY": "vs yesterday",
   "walkin": "Walk-in customer",
   "wasDue": "Was due",
@@ -633,6 +894,7 @@
   "weekShort": "This week",
   "weekly": "Weekly",
   "whatsapp": "WhatsApp",
+  "whoOwes": "Who owes the most",
   "wrongLogin": "Wrong username or password",
   "wrongPin": "Wrong PIN",
   "yesterday": "Yesterday",

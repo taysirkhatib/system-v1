@@ -25,7 +25,7 @@ class _ActivationPageState extends ConsumerState<ActivationPage> {
       busy = true;
       error = null;
     });
-    final r = await verifyLicense(key.text, gate.machineId);
+    final r = await verifyLicense(key.text, gate.machineId, legacyId: gate.legacyMachineId);
     if (!mounted) return;
     if (!r.ok) {
       setState(() {
@@ -52,26 +52,43 @@ class _ActivationPageState extends ConsumerState<ActivationPage> {
           hint: t.machineIdHint,
           child: Container(
             padding: const EdgeInsets.fromLTRB(14, 6, 6, 6),
-            decoration: BoxDecoration(color: c.card2, borderRadius: BorderRadius.circular(12), border: Border.all(color: c.line2)),
-            child: Row(children: [
-              Expanded(
-                child: SelectableText(mid, textDirection: TextDirection.ltr, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, letterSpacing: 1.5, fontFeatures: tabular)),
-              ),
-              MzButton(
-                label: t.copyId,
-                icon: 'copy',
-                size: BtnSize.sm,
-                onTap: () {
-                  Clipboard.setData(ClipboardData(text: mid));
-                  Toast.show(context, t.copied);
-                },
-              ),
-            ]),
+            decoration: BoxDecoration(
+              color: c.card2,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: c.line2),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: SelectableText(
+                    mid,
+                    textDirection: TextDirection.ltr,
+                    style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, letterSpacing: 1.5, fontFeatures: tabular),
+                  ),
+                ),
+                AoButton(
+                  label: t.copyId,
+                  icon: 'copy',
+                  size: BtnSize.sm,
+                  onTap: () {
+                    Clipboard.setData(ClipboardData(text: mid));
+                    Toast.show(context, t.copied);
+                  },
+                ),
+              ],
+            ),
           ),
         ),
-        Field(t.licenseKey, child: MzInput(controller: key, maxLines: 4, height: 100, dir: TextDirection.ltr, hint: 'MZN1.…', autofocus: true)),
-        if (error != null) Text(error!, style: TextStyle(color: c.red, fontWeight: FontWeight.w600)),
-        MzButton(label: t.activate, icon: 'check', kind: BtnKind.pri, size: BtnSize.xl, block: true, onTap: busy ? null : _activate),
+        Field(
+          t.licenseKey,
+          child: AoInput(controller: key, maxLines: 4, height: 100, dir: TextDirection.ltr, hint: '$licensePrefix.…', autofocus: true),
+        ),
+        if (error != null)
+          Text(
+            error!,
+            style: TextStyle(color: c.red, fontWeight: FontWeight.w600),
+          ),
+        AoButton(label: t.activate, icon: 'check', kind: BtnKind.pri, size: BtnSize.xl, block: true, onTap: busy ? null : _activate),
       ],
     );
   }

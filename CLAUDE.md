@@ -1,8 +1,8 @@
-# Mizan — Butcher Shop POS (Flutter)
+# AtreaOS — Butcher Shop POS (Flutter)
 
-Project brief for Claude Code. Read this first, then open `design/mizan-design-preview7.html` in a browser: it is the approved, working UI prototype. Match its look, layout, features and behaviour.
+Project brief for Claude Code. Read this first, then open `design/atreaos-design-preview7.html` in a browser: it is the approved, working UI prototype. Match its look, layout, features and behaviour.
 
-## What Mizan is
+## What AtreaOS is
 A point-of-sale and shop-management app for chicken and meat butcher shops (and similar shops). It will be **sold to many shops**. Each shop runs it on its own computer, fully offline.
 
 Core problems it solves:
@@ -19,6 +19,7 @@ Core problems it solves:
 ## Decisions made with the owner
 | Topic | Decision |
 |---|---|
+| Name and logo | **AtreaOS** (Arabic: أتريا أو إس), first named Mizan. Logo: the "Layers" mark (a red diamond on two stacked layers). Everything uses the new name (package `atreaos`, `atreaos.db`, `AOS1` keys, `.aosb` backups, `AtreaOS Keygen` folder). The old names live only in `lib/core/legacy.dart`, to open data, backups and keys made before the rename. |
 | Framework | Flutter |
 | Platforms | **Windows first.** Android later from the same code. Leave the phone app until the Windows app is finished. |
 | Offline | Must work 100% offline |
@@ -30,7 +31,7 @@ Core problems it solves:
 | Tax | **Optional VAT per shop** (on/off and rate, e.g. 11%) |
 | Weight entry | Keypad for now. Build the weight input so a digital scale or barcode-label scale can be added later. |
 | Printer | Not decided yet. A4 PDF now. Build a printer layer so thermal printers (ESC/POS over USB, Bluetooth or network, 58/80 mm) can be added later. |
-| Backup | (1) **Automatic daily backup file** on the computer: an encrypted copy of the database in `Documents\Mizan Backups`, keeping the last 30. (2) **Google Drive** upload to the shop's own Google account when online. Plus a "Backup now" button and **Restore** from a file or from Drive. |
+| Backup | (1) **Automatic daily backup file** on the computer: an encrypted copy of the database in `Documents\AtreaOS Backups`, keeping the last 30. (2) **Google Drive** upload to the shop's own Google account when online. Plus a "Backup now" button and **Restore** from a file or from Drive. |
 | Languages | English and Arabic, full right-to-left layout |
 
 ## Suggested technical choices

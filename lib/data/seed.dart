@@ -61,11 +61,7 @@ const _customers = [
   ('Hadi Mansour', '71 503 886'),
 ];
 
-const _suppliers = [
-  ('Golden Feather Poultry', '05 812 300'),
-  ('Bekaa Valley Livestock', '08 540 211'),
-  ('Al Sahel Distributors', '01 377 940'),
-];
+const _suppliers = [('Golden Feather Poultry', '05 812 300'), ('Bekaa Valley Livestock', '08 540 211'), ('Al Sahel Distributors', '01 377 940')];
 
 int _c(double v) => (v * 100).round();
 int _m(double v) => (v * 1000).round();
@@ -83,9 +79,8 @@ Future<void> clearShopData(AppDatabase db) async {
   });
 }
 
-Future<void> _flag(AppDatabase db, String v) => db.into(db.settings).insertOnConflictUpdate(
-      SettingsCompanion.insert(id: const Value('sampleLoaded'), value: v, updatedAt: Value(DateTime.now())),
-    );
+Future<void> _flag(AppDatabase db, String v) =>
+    db.into(db.settings).insertOnConflictUpdate(SettingsCompanion.insert(id: const Value('sampleLoaded'), value: v, updatedAt: Value(DateTime.now())));
 
 /// Categories every new shop starts with (no items).
 Future<void> seedCategories(AppDatabase db) async {
@@ -118,19 +113,23 @@ Future<void> seedSampleData(AppDatabase db) async {
       final id = newId();
       itemIds[it.$1] = id;
       itemByKey[it.$1] = (it.$2, it.$3, it.$5, _c(it.$6), _c(it.$7));
-      await db.into(db.items).insert(ItemsCompanion.insert(
-            id: Value(id),
-            nameEn: it.$2,
-            nameAr: it.$3,
-            categoryId: catIds[it.$4]!,
-            unit: Value(it.$5),
-            priceCents: _c(it.$6),
-            costCents: Value(_c(it.$7)),
-            stockMilli: Value(_m(it.$8)),
-            lowMilli: Value(_m(it.$9)),
-            plu: Value(100 + i),
-            sortOrder: Value(i++),
-          ));
+      await db
+          .into(db.items)
+          .insert(
+            ItemsCompanion.insert(
+              id: Value(id),
+              nameEn: it.$2,
+              nameAr: it.$3,
+              categoryId: catIds[it.$4]!,
+              unit: Value(it.$5),
+              priceCents: _c(it.$6),
+              costCents: Value(_c(it.$7)),
+              stockMilli: Value(_m(it.$8)),
+              lowMilli: Value(_m(it.$9)),
+              plu: Value(100 + i),
+              sortOrder: Value(i++),
+            ),
+          );
     }
     final custIds = <String>[];
     for (final c in _customers) {
@@ -191,45 +190,57 @@ Future<void> seedSampleData(AppDatabase db) async {
     var no = 1001;
     for (final v in invs) {
       final id = newId();
-      await db.into(db.invoices).insert(InvoicesCompanion.insert(
-            id: Value(id),
-            number: 'INV-${no++}',
-            date: v.dt,
-            customerId: Value(v.cust),
-            subtotalCents: v.total,
-            totalCents: v.total,
-            paidCents: Value(v.paid),
-            method: Value(v.method),
-            rateLbp: const Value(89500),
-            tenderedUsdCents: Value(v.pays.isNotEmpty ? v.pays.first.$2 : 0),
-          ));
+      await db
+          .into(db.invoices)
+          .insert(
+            InvoicesCompanion.insert(
+              id: Value(id),
+              number: 'INV-${no++}',
+              date: v.dt,
+              customerId: Value(v.cust),
+              subtotalCents: v.total,
+              totalCents: v.total,
+              paidCents: Value(v.paid),
+              method: Value(v.method),
+              rateLbp: const Value(89500),
+              tenderedUsdCents: Value(v.pays.isNotEmpty ? v.pays.first.$2 : 0),
+            ),
+          );
       var s = 0;
       for (final l in v.lines) {
         final x = itemByKey[l.$1]!;
-        await db.into(db.invoiceLines).insert(InvoiceLinesCompanion.insert(
-              invoiceId: id,
-              itemId: itemIds[l.$1]!,
-              nameEn: x.$1,
-              nameAr: x.$2,
-              unit: x.$3,
-              qtyMilli: l.$2,
-              priceCents: l.$3,
-              costCents: Value(l.$4),
-              totalCents: lineTotal(l.$2, l.$3),
-              sortOrder: Value(s++),
-            ));
+        await db
+            .into(db.invoiceLines)
+            .insert(
+              InvoiceLinesCompanion.insert(
+                invoiceId: id,
+                itemId: itemIds[l.$1]!,
+                nameEn: x.$1,
+                nameAr: x.$2,
+                unit: x.$3,
+                qtyMilli: l.$2,
+                priceCents: l.$3,
+                costCents: Value(l.$4),
+                totalCents: lineTotal(l.$2, l.$3),
+                sortOrder: Value(s++),
+              ),
+            );
       }
       for (final p in v.pays) {
-        await db.into(db.payments).insert(PaymentsCompanion.insert(
-              date: p.$1,
-              docKind: 'invoice',
-              docId: id,
-              partyId: Value(v.cust),
-              amountCents: p.$2,
-              method: Value(p.$3),
-              originalAmount: p.$2,
-              rateLbp: const Value(89500),
-            ));
+        await db
+            .into(db.payments)
+            .insert(
+              PaymentsCompanion.insert(
+                date: p.$1,
+                docKind: 'invoice',
+                docId: id,
+                partyId: Value(v.cust),
+                amountCents: p.$2,
+                method: Value(p.$3),
+                originalAmount: p.$2,
+                rateLbp: const Value(89500),
+              ),
+            );
       }
     }
 
@@ -239,47 +250,59 @@ Future<void> seedSampleData(AppDatabase db) async {
       final lines = [for (final l in ls) (itemIds[l.$1]!, _m(l.$2), itemByKey[l.$1]!.$4)];
       final total = lines.fold<int>(0, (s, l) => s + lineTotal(l.$2, l.$3));
       final p = paid == 'full' ? total : _c((paid as num).toDouble());
-      await db.into(db.reservations).insert(ReservationsCompanion.insert(
-            id: Value(rid),
-            number: number,
-            customerId: custIds[cust],
-            dueAt: due,
-            status: Value(status),
-            totalCents: total,
-            paidCents: Value(p),
-            notes: Value(notes),
-            collectedAt: Value(status == 'collected' ? due : null),
-            createdAt: Value(at(-2, 10)),
-          ));
+      await db
+          .into(db.reservations)
+          .insert(
+            ReservationsCompanion.insert(
+              id: Value(rid),
+              number: number,
+              customerId: custIds[cust],
+              dueAt: due,
+              status: Value(status),
+              totalCents: total,
+              paidCents: Value(p),
+              notes: Value(notes),
+              collectedAt: Value(status == 'collected' ? due : null),
+              createdAt: Value(at(-2, 10)),
+            ),
+          );
       var s = 0;
       for (final l in lines) {
-        await db.into(db.reservationLines).insert(ReservationLinesCompanion.insert(
-              reservationId: rid,
-              itemId: l.$1,
-              qtyMilli: l.$2,
-              priceCents: l.$3,
-              totalCents: lineTotal(l.$2, l.$3),
-              sortOrder: Value(s++),
-            ));
+        await db
+            .into(db.reservationLines)
+            .insert(
+              ReservationLinesCompanion.insert(
+                reservationId: rid,
+                itemId: l.$1,
+                qtyMilli: l.$2,
+                priceCents: l.$3,
+                totalCents: lineTotal(l.$2, l.$3),
+                sortOrder: Value(s++),
+              ),
+            );
       }
       if (p > 0) {
-        await db.into(db.payments).insert(PaymentsCompanion.insert(
-              date: at(-2, 10),
-              docKind: 'reservation',
-              docId: rid,
-              partyId: Value(custIds[cust]),
-              amountCents: p,
-              originalAmount: p,
-              rateLbp: const Value(89500),
-            ));
+        await db
+            .into(db.payments)
+            .insert(
+              PaymentsCompanion.insert(
+                date: at(-2, 10),
+                docKind: 'reservation',
+                docId: rid,
+                partyId: Value(custIds[cust]),
+                amountCents: p,
+                originalAmount: p,
+                rateLbp: const Value(89500),
+              ),
+            );
       }
     }
 
-    await res('R-301', 0, [('c2', 5), ('p1', 2)], at(0, 17), 'preparing', 20, 'Skin off, cut into cubes');
-    await res('R-302', 2, [('c1', 12), ('p2', 4), ('l2', 3)], at(0, 12), 'ready', 0, 'Catering — whole chickens cut in 8');
+    await res('R-301', 0, [('c2', 5), ('p1', 2)], at(0, 17), 'pending', 20, 'Skin off, cut into cubes');
+    await res('R-302', 2, [('c1', 12), ('p2', 4), ('l2', 3)], at(0, 12), 'pending', 0, 'Catering — whole chickens cut in 8');
     await res('R-303', 1, [('b2', 1.5)], at(1, 11), 'pending', 'full');
     await res('R-304', 3, [('c2', 8), ('c4', 5)], at(1, 9), 'pending', 0, 'Wings for the weekend grill');
-    await res('R-305', 4, [('l1', 2), ('l3', 1)], at(-1, 18), 'ready', 20);
+    await res('R-305', 4, [('l1', 2), ('l3', 1)], at(-1, 18), 'pending', 20);
     await res('R-306', 5, [('p3', 12), ('o3', 2)], at(2, 13), 'pending', 10);
     await res('R-307', 6, [('c1', 3)], at(-1, 16), 'collected', 'full');
     await res('R-308', 7, [('b1', 2)], at(-2, 12), 'cancelled', 0);
@@ -291,15 +314,38 @@ Future<void> seedSampleData(AppDatabase db) async {
       final lines = [for (final l in ls) (itemIds[l.$1]!, _m(l.$2), _c(l.$3))];
       final total = lines.fold<int>(0, (s, l) => s + lineTotal(l.$2, l.$3));
       final p = paid == 'full' ? total : _c((paid as num).toDouble());
-      await db.into(db.purchases).insert(PurchasesCompanion.insert(id: Value(pid), number: number, supplierId: supIds[sup], date: date, totalCents: total, paidCents: Value(p)));
+      await db
+          .into(db.purchases)
+          .insert(PurchasesCompanion.insert(id: Value(pid), number: number, supplierId: supIds[sup], date: date, totalCents: total, paidCents: Value(p)));
       var s = 0;
       for (final l in lines) {
-        await db.into(db.purchaseLines).insert(PurchaseLinesCompanion.insert(
-            purchaseId: pid, itemId: l.$1, qtyMilli: l.$2, costCents: l.$3, totalCents: lineTotal(l.$2, l.$3), sortOrder: Value(s++)));
+        await db
+            .into(db.purchaseLines)
+            .insert(
+              PurchaseLinesCompanion.insert(
+                purchaseId: pid,
+                itemId: l.$1,
+                qtyMilli: l.$2,
+                costCents: l.$3,
+                totalCents: lineTotal(l.$2, l.$3),
+                sortOrder: Value(s++),
+              ),
+            );
       }
       if (p > 0) {
-        await db.into(db.payments).insert(PaymentsCompanion.insert(
-            date: date, docKind: 'purchase', docId: pid, partyId: Value(supIds[sup]), amountCents: p, originalAmount: p, rateLbp: const Value(89500)));
+        await db
+            .into(db.payments)
+            .insert(
+              PaymentsCompanion.insert(
+                date: date,
+                docKind: 'purchase',
+                docId: pid,
+                partyId: Value(supIds[sup]),
+                amountCents: p,
+                originalAmount: p,
+                rateLbp: const Value(89500),
+              ),
+            );
       }
     }
 
@@ -311,14 +357,18 @@ Future<void> seedSampleData(AppDatabase db) async {
 
     // Waste.
     for (final x in [(-3, 19, 'c6', .8, 'spoiled'), (-1, 18, 'b1', .5, 'trim'), (0, 9, 'c1', 1.2, 'spoiled')]) {
-      await db.into(db.stockMoves).insert(StockMovesCompanion.insert(
-            date: at(x.$1, x.$2),
-            itemId: itemIds[x.$3]!,
-            kind: 'waste',
-            qtyMilli: -_m(x.$4),
-            reason: Value(x.$5),
-            unitCostCents: Value(itemByKey[x.$3]!.$5),
-          ));
+      await db
+          .into(db.stockMoves)
+          .insert(
+            StockMovesCompanion.insert(
+              date: at(x.$1, x.$2),
+              itemId: itemIds[x.$3]!,
+              kind: 'waste',
+              qtyMilli: -_m(x.$4),
+              reason: Value(x.$5),
+              unitCostCents: Value(itemByKey[x.$3]!.$5),
+            ),
+          );
     }
 
     for (final e in {'seq.inv': '$no', 'seq.res': '309', 'seq.pur': '506'}.entries) {

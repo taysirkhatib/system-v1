@@ -21,7 +21,7 @@ class SAr extends S {
   String get activateSub => 'أدخل مفتاح الترخيص الخاص بهذا الكمبيوتر.';
 
   @override
-  String get activateTitle => 'تفعيل ميزان';
+  String get activateTitle => 'تفعيل أتريا أو إس';
 
   @override
   String get active => 'فعّال';
@@ -51,7 +51,7 @@ class SAr extends S {
   String get addToCart => 'أضف للسلة';
 
   @override
-  String get addUser => 'إضافة مستخدم';
+  String get addUser => 'إضافة موظف';
 
   @override
   String get added => 'أُضيف';
@@ -63,19 +63,40 @@ class SAr extends S {
   String get adjust => 'تعديل المخزون';
 
   @override
+  String get adjustShort => 'تعديل';
+
+  @override
   String get alerts => 'بحاجة لمتابعة';
 
   @override
   String get all => 'الكل';
 
   @override
+  String get allCats => 'الكل';
+
+  @override
   String get allGood => 'كل شيء على ما يرام';
+
+  @override
+  String get allRes => 'كل الحجوزات';
+
+  @override
+  String get allSaved => 'تم حفظ كل التغييرات';
+
+  @override
+  String get alsoAllowed => 'ويمكنه أيضاً';
 
   @override
   String get amount => 'المبلغ';
 
   @override
-  String get app => 'ميزان';
+  String get app => 'أتريا أو إس';
+
+  @override
+  String get arVersion => 'النسخة العربية';
+
+  @override
+  String get atGlance => 'لمحة سريعة';
 
   @override
   String get attSub => 'طلبات متأخرة ومخزون منخفض وأرصدة موردين';
@@ -87,8 +108,16 @@ class SAr extends S {
   String get avail => 'المتوفر';
 
   @override
+  String get avgSale => 'متوسط البيع';
+
+  @override
   String avgTicket(String x) {
     return 'متوسط الفاتورة $x';
+  }
+
+  @override
+  String backedUp(String when) {
+    return 'آخر نسخة احتياطية $when';
   }
 
   @override
@@ -102,7 +131,7 @@ class SAr extends S {
 
   @override
   String get backupFolder =>
-      'تُحفظ نسخة مشفّرة كل يوم في Documents\\Mizan Backups، ويُحتفظ بآخر 30 نسخة.';
+      'تُحفظ نسخة مشفّرة كل يوم في Documents\\AtreaOS Backups، ويُحتفظ بآخر 30 نسخة.';
 
   @override
   String get backupNow => 'نسخ احتياطي الآن';
@@ -112,7 +141,7 @@ class SAr extends S {
 
   @override
   String get backupPwHint =>
-      'لازمة للاستعادة على كمبيوتر آخر. إذا تُركت فارغة يُستخدم مفتاح ميزان المدمج.';
+      'لازمة للاستعادة على كمبيوتر آخر. إذا تُركت فارغة يُستخدم مفتاح أتريا أو إس المدمج.';
 
   @override
   String get backupsT => 'النسخ الاحتياطي';
@@ -124,13 +153,25 @@ class SAr extends S {
   String get beef => 'بقر';
 
   @override
+  String get bestDay => 'أفضل يوم';
+
+  @override
   String get bestOf => 'الأعلى في الفترة';
+
+  @override
+  String get bestToday => 'الأكثر مبيعاً';
 
   @override
   String get billTo => 'إلى';
 
   @override
+  String get busiestHour => 'ساعة الذروة';
+
+  @override
   String get byAmount => 'بالمبلغ';
+
+  @override
+  String get byCategory => 'المبيعات حسب الفئة';
 
   @override
   String get byKg => 'الوزن (كغ)';
@@ -193,6 +234,9 @@ class SAr extends S {
   String get chooseCust => 'اختر زبوناً';
 
   @override
+  String get chooseItems => 'اختر الأصناف';
+
+  @override
   String get chooseSup => 'اختر مورداً';
 
   @override
@@ -248,10 +292,19 @@ class SAr extends S {
   String get creditCol => 'دائن';
 
   @override
+  String get curRate => 'العملة وسعر اليوم';
+
+  @override
   String get curSym => 'رمز العملة';
 
   @override
-  String get custOwe => 'ديون على الزبائن';
+  String get currentSale => 'البيع الحالي';
+
+  @override
+  String get custOwe => 'ديون الزبائن';
+
+  @override
+  String get custServed => 'زبائن بأسمائهم';
 
   @override
   String get customer => 'الزبون';
@@ -267,6 +320,12 @@ class SAr extends S {
 
   @override
   String get daily => 'يومي';
+
+  @override
+  String get dangerHelp => 'امسح بيانات المحل التجريبية قبل أن تبدأ البيع.';
+
+  @override
+  String get dangerZone => 'منطقة الخطر';
 
   @override
   String get dark => 'داكن';
@@ -300,6 +359,17 @@ class SAr extends S {
   }
 
   @override
+  String get deleteInv => 'حذف الفاتورة';
+
+  @override
+  String deleteInvQ(String n) {
+    return 'حذف $n؟ ستعود أصنافها إلى المخزون وتُحذف دفعاتها. لا يمكن التراجع عن ذلك.';
+  }
+
+  @override
+  String get deleteInvRes => ' وسيُعاد فتح الطلب الذي جاءت منه.';
+
+  @override
   String get deleteItem => 'حذف الصنف';
 
   @override
@@ -312,7 +382,13 @@ class SAr extends S {
   String get disabled => 'معطّل';
 
   @override
+  String get discGiven => 'الخصومات الممنوحة';
+
+  @override
   String get discount => 'حسم';
+
+  @override
+  String get dollarRate => 'سعر الدولار';
 
   @override
   String get done => 'تم';
@@ -338,6 +414,9 @@ class SAr extends S {
   }
 
   @override
+  String get driveHelp => 'نسخة في حساب Google الخاص بك';
+
+  @override
   String get driveNotSet =>
       'يحتاج Google Drive إلى معرّف OAuth في هذه النسخة (راجع README).';
 
@@ -351,10 +430,18 @@ class SAr extends S {
   String get dueAmt => 'المستحق';
 
   @override
+  String get dueLabel => 'الموعد';
+
+  @override
   String get dueToday => 'استلام اليوم';
 
   @override
   String get edit => 'تعديل';
+
+  @override
+  String editInvT(String n) {
+    return 'تعديل الفاتورة $n';
+  }
 
   @override
   String get editItem => 'تعديل الصنف';
@@ -366,7 +453,7 @@ class SAr extends S {
   String get editRoles => 'الأدوار';
 
   @override
-  String get editUser => 'تعديل المستخدم';
+  String get editUser => 'تعديل الموظف';
 
   @override
   String get edition => 'الإصدار';
@@ -375,7 +462,16 @@ class SAr extends S {
   String get emptyCart => 'اضغط على صنف لوزنه وإضافته إلى البيع';
 
   @override
+  String get enVersion => 'النسخة الإنجليزية';
+
+  @override
+  String get enterHint => 'Enter';
+
+  @override
   String get enterQty => 'أدخل الوزن أو الكمية أولاً';
+
+  @override
+  String get errDetails => 'التفاصيل';
 
   @override
   String get errorT => 'حدث خطأ';
@@ -398,7 +494,13 @@ class SAr extends S {
   String get first150 => 'عرض آخر 150';
 
   @override
+  String get firstName => 'الاسم';
+
+  @override
   String get footer => 'تذييل الإيصال';
+
+  @override
+  String get footerHelp => 'يُطبع أسفل كل إيصال';
 
   @override
   String get fromRes => 'من الحجز';
@@ -425,10 +527,34 @@ class SAr extends S {
   String get ge => 'مساء الخير';
 
   @override
+  String get genSub =>
+      'كيف يظهر محلك على الإيصالات والرسائل، ولغة التطبيق وشكله، وسعر الدولار اليوم.';
+
+  @override
+  String giveBack(String a) {
+    return 'أعد $a إلى الزبون';
+  }
+
+  @override
   String get gm => 'صباح الخير';
 
   @override
+  String get grpCustomers => 'الزبائن';
+
+  @override
+  String get grpMoney => 'المال';
+
+  @override
+  String get grpSafety => 'الأمان';
+
+  @override
+  String get grpShop => 'المحل';
+
+  @override
   String get half => 'النصف';
+
+  @override
+  String get handedOver => 'تم التسليم';
 
   @override
   String get handover => 'تسليم';
@@ -437,7 +563,30 @@ class SAr extends S {
   String get handoverTitle => 'تسليم الطلب';
 
   @override
+  String haveQ(String q) {
+    return '$q في المخزون';
+  }
+
+  @override
+  String hiAfternoon(String name) {
+    return 'نهارك سعيد، $name';
+  }
+
+  @override
+  String hiEvening(String name) {
+    return 'مساء الخير، $name';
+  }
+
+  @override
+  String hiMorning(String name) {
+    return 'صباح الخير، $name';
+  }
+
+  @override
   String get hoConfirm => 'تسليم وإنشاء فاتورة';
+
+  @override
+  String get inCart => 'في السلة';
 
   @override
   String get inDrawer => 'نقداً وبطاقة اليوم';
@@ -449,10 +598,19 @@ class SAr extends S {
   String get inStock => 'في المخزن';
 
   @override
+  String get insertT => 'إدراج:';
+
+  @override
+  String get invDeleted => 'تم حذف الفاتورة';
+
+  @override
   String get invNo => 'فاتورة';
 
   @override
   String get invTitle => 'فاتورة';
+
+  @override
+  String get invUpdated => 'تم تعديل الفاتورة';
 
   @override
   String get inventory => 'المخزون';
@@ -484,13 +642,24 @@ class SAr extends S {
   String get itemsCount => 'الأصناف';
 
   @override
+  String itemsN(String n) {
+    return '$n أصناف';
+  }
+
+  @override
   String get kg => 'كغ';
+
+  @override
+  String get kgPerSale => 'كغ لكل عملية';
 
   @override
   String get kgSold => 'الكيلوغرامات المباعة';
 
   @override
   String get lamb => 'غنم';
+
+  @override
+  String get langHelp => 'العربية تجعل التطبيق كله من اليمين إلى اليسار';
 
   @override
   String get langTheme => 'اللغة والمظهر';
@@ -508,6 +677,9 @@ class SAr extends S {
   String get lastBackup => 'آخر نسخة';
 
   @override
+  String get lastName => 'الشهرة';
+
+  @override
   String lateRes(String id, String name) {
     return '$id · $name لم يستلم بعد';
   }
@@ -517,6 +689,9 @@ class SAr extends S {
 
   @override
   String get lbp => 'ل.ل';
+
+  @override
+  String get lbpHelp => 'تحت كل مجموع بالدولار، في السلة وعلى الإيصالات';
 
   @override
   String leaveDebt(String x) {
@@ -544,6 +719,9 @@ class SAr extends S {
   String get licenseT => 'الترخيص';
 
   @override
+  String get licensedTo => 'مرخّص لـ';
+
+  @override
   String get light => 'فاتح';
 
   @override
@@ -554,7 +732,7 @@ class SAr extends S {
 
   @override
   String get loadSampleHint =>
-      'يملأ ميزان بأصناف ومبيعات وطلبات واقعية للتجربة. يمكنك مسحها لاحقاً من الإعدادات.';
+      'يملأ أتريا أو إس بأصناف ومبيعات وطلبات واقعية للتجربة. يمكنك مسحها لاحقاً من الإعدادات.';
 
   @override
   String get lowAt => 'تنبيه عند أقل من';
@@ -571,7 +749,8 @@ class SAr extends S {
   String get machineId => 'رقم الجهاز';
 
   @override
-  String get machineIdHint => 'أرسل هذا الرقم إلى بائع ميزان للحصول على مفتاح.';
+  String get machineIdHint =>
+      'أرسل هذا الرقم إلى بائع أتريا أو إس للحصول على مفتاح.';
 
   @override
   String get margin => 'الهامش';
@@ -600,6 +779,16 @@ class SAr extends S {
   String get moveBack => 'إرجاع خطوة';
 
   @override
+  String nCust(String n) {
+    return '$n زبائن';
+  }
+
+  @override
+  String nPages(String n) {
+    return '$n صفحات';
+  }
+
+  @override
   String get name => 'الاسم';
 
   @override
@@ -609,10 +798,25 @@ class SAr extends S {
   String get nameEn => 'الاسم (إنجليزي)';
 
   @override
+  String get navReceipts => 'الإيصالات والطباعة';
+
+  @override
+  String get navTax => 'الضريبة (TVA)';
+
+  @override
   String get needCust => 'اختر زبوناً لتسجيل المتبقي على حسابه';
 
   @override
+  String get needFirst => 'أدخل اسم الزبون';
+
+  @override
+  String get needLine => 'أبقِ صنفاً واحداً على الأقل';
+
+  @override
   String get needName => 'أدخل اسم الزبون';
+
+  @override
+  String get needPage => 'اختر صفحة واحدة على الأقل';
 
   @override
   String get needUsername => 'أدخل اسم المستخدم';
@@ -636,10 +840,19 @@ class SAr extends S {
   String get newSale => 'بيع جديد';
 
   @override
+  String get newSaleT => 'بيع جديد';
+
+  @override
   String get newStock => 'المخزون الجديد';
 
   @override
   String get newSup => '+ مورد جديد';
+
+  @override
+  String get newTotal => 'المجموع الجديد';
+
+  @override
+  String get noBackupYet => 'لا توجد نسخة احتياطية بعد';
 
   @override
   String get noBackups => 'لا توجد نسخ';
@@ -668,6 +881,9 @@ class SAr extends S {
   String get noPhone => 'لا يوجد رقم هاتف';
 
   @override
+  String get noPickups => 'لا استلامات اليوم';
+
+  @override
   String get noPrinter =>
       'لا توجد طابعة. أضف طابعة في ويندوز أو اخترها من الإعدادات.';
 
@@ -675,7 +891,19 @@ class SAr extends S {
   String get noRes => 'لا توجد حجوزات هنا';
 
   @override
+  String get noSalesYet => 'لا مبيعات في هذه الفترة';
+
+  @override
   String get noWaste => 'لا يوجد تالف';
+
+  @override
+  String get nobodyOwes => 'لا ديون على الزبائن';
+
+  @override
+  String get notConnected => 'غير متصل';
+
+  @override
+  String get notSet => 'غير محدد';
 
   @override
   String get notes => 'ملاحظات';
@@ -684,7 +912,13 @@ class SAr extends S {
   String get nothingNow => 'لا شيء الآن';
 
   @override
+  String get nothingToSettle => 'لا شيء للتسوية: المجموع لم يتغير';
+
+  @override
   String get notify => 'إبلاغ';
+
+  @override
+  String get onBalance => 'أضفها إلى رصيده';
 
   @override
   String get openFolder => 'فتح المجلد';
@@ -701,7 +935,19 @@ class SAr extends S {
   String get openOrders => 'فتح الطلبات';
 
   @override
+  String get openRes => 'الحجوزات المفتوحة';
+
+  @override
+  String get openResSub => 'اضغط «تم التسليم» عندما يستلم الزبون الطلب.';
+
+  @override
   String get openStock => 'المخزون الافتتاحي';
+
+  @override
+  String get optional => 'اختياري';
+
+  @override
+  String get orWord => 'أو';
 
   @override
   String ordersN(String n) {
@@ -712,10 +958,16 @@ class SAr extends S {
   String get other => 'أخرى';
 
   @override
+  String get otherCat => 'أخرى';
+
+  @override
   String get outMsg => 'نفد من المخزون';
 
   @override
   String get overdue => 'متأخر';
+
+  @override
+  String get overview => 'نظرة عامة';
 
   @override
   String oweSup(String name) {
@@ -726,7 +978,14 @@ class SAr extends S {
   String get owes => 'عليه';
 
   @override
+  String get ownAccess =>
+      'لا يمكنك تغيير صلاحياتك بنفسك. يمكن لحساب آخر لديه صلاحية «إضافة الموظفين وتعديلهم» ذلك.';
+
+  @override
   String get owner => 'المالك';
+
+  @override
+  String get ownerAll => 'المالك يمكنه فتح كل شيء.';
 
   @override
   String get ownerName => 'اسمك';
@@ -738,6 +997,9 @@ class SAr extends S {
   String get pagesG => 'الصفحات';
 
   @override
+  String get pagesTitle => 'الصفحات التي يمكنه فتحها';
+
+  @override
   String get paid => 'مدفوع';
 
   @override
@@ -747,10 +1009,16 @@ class SAr extends S {
   String get paidNow => 'المدفوع الآن';
 
   @override
+  String get paidSoFar => 'المدفوع حتى الآن';
+
+  @override
   String get paidUsd => 'مدفوع بالدولار';
 
   @override
   String get paper => 'عرض ورق الطابعة';
+
+  @override
+  String get paperHelp => 'عرض لفة الإيصالات';
 
   @override
   String get partial => 'مدفوع جزئياً';
@@ -811,7 +1079,13 @@ class SAr extends S {
   String get perm_credit => 'البيع على الحساب';
 
   @override
+  String get perm_dashboard => 'الرئيسية والمجاميع اليومية';
+
+  @override
   String get perm_discount => 'منح الحسومات';
+
+  @override
+  String get perm_editInvoices => 'تعديل الفواتير أو حذفها';
 
   @override
   String get perm_inventory => 'تعديل الأصناف والمخزون';
@@ -838,13 +1112,40 @@ class SAr extends S {
   String get perm_settings => 'تغيير الإعدادات';
 
   @override
-  String get perm_users => 'إدارة المستخدمين';
+  String get perm_users => 'إضافة الموظفين وتعديلهم';
 
   @override
   String get permissions => 'الصلاحيات';
 
   @override
+  String get ph_balance => 'الرصيد';
+
+  @override
+  String get ph_due => 'وقت الاستلام';
+
+  @override
+  String get ph_id => 'رقم الطلب';
+
+  @override
+  String get ph_items => 'الأصناف';
+
+  @override
+  String get ph_name => 'الاسم';
+
+  @override
+  String get ph_remaining => 'المتبقي';
+
+  @override
+  String get ph_shop => 'المحل';
+
+  @override
+  String get ph_total => 'المجموع';
+
+  @override
   String get phone => 'الهاتف';
+
+  @override
+  String get phoneHelp => 'يتواصل الزبائن معك على هذا الرقم';
 
   @override
   String get pickBackup => 'اختر نسخة';
@@ -877,6 +1178,15 @@ class SAr extends S {
   String get pos => 'بيع';
 
   @override
+  String get preAll => 'كل الصفحات';
+
+  @override
+  String get preCashier => 'كاشير';
+
+  @override
+  String get preManager => 'مدير';
+
+  @override
   String get prep => 'متبّل وجاهز';
 
   @override
@@ -887,6 +1197,12 @@ class SAr extends S {
 
   @override
   String get preview => 'معاينة الإيصال';
+
+  @override
+  String get previewCap => 'معاينة';
+
+  @override
+  String get previewHelp => 'يعرض آخر فاتورة';
 
   @override
   String get price => 'السعر';
@@ -903,6 +1219,12 @@ class SAr extends S {
   String get printNote => 'تم الإرسال إلى الطابعة';
 
   @override
+  String get printerHelp => 'الطابعة التي تُطبع عليها الإيصالات';
+
+  @override
+  String get printerL => 'الطابعة';
+
+  @override
   String get profit => 'الربح الإجمالي';
 
   @override
@@ -910,6 +1232,12 @@ class SAr extends S {
 
   @override
   String get purMonth => 'مشتريات هذا الشهر';
+
+  @override
+  String get purNone => 'لا أصناف بعد';
+
+  @override
+  String get purPick => 'اضغط على صنف لإضافته، أو ابحث واضغط Enter.';
 
   @override
   String get purSaved => 'تم حفظ الشراء وتحديث المخزون';
@@ -948,7 +1276,13 @@ class SAr extends S {
   String get quickAct => 'إجراءات سريعة';
 
   @override
+  String get quickFill => 'تعبئة سريعة:';
+
+  @override
   String get rate => 'ليرة لكل دولار';
+
+  @override
+  String get rateHelp => 'يُستخدم لكل مبلغ بالليرة اليوم';
 
   @override
   String rateLine(String r) {
@@ -973,6 +1307,9 @@ class SAr extends S {
   String get reason => 'السبب';
 
   @override
+  String get receiptL => 'الإيصال';
+
+  @override
   String get receiptS => 'الإيصالات والطباعة';
 
   @override
@@ -985,10 +1322,16 @@ class SAr extends S {
   String get recent => 'آخر الفواتير';
 
   @override
+  String get recentBackups => 'آخر النسخ';
+
+  @override
   String get recentSub => 'آخر المبيعات';
 
   @override
   String get recordPay => 'تسجيل دفعة';
+
+  @override
+  String get refundL => 'مبلغ مُعاد';
 
   @override
   String get remaining => 'المتبقي';
@@ -998,6 +1341,9 @@ class SAr extends S {
 
   @override
   String get remind => 'إرسال تذكير';
+
+  @override
+  String get remindShort => 'تذكير';
 
   @override
   String get remove => 'حذف';
@@ -1027,6 +1373,9 @@ class SAr extends S {
   String get reservedKg => 'محجوز للزبائن';
 
   @override
+  String get resetDefault => 'إعادة النص الأصلي';
+
+  @override
   String get resetDone => 'تمت إعادة البيانات';
 
   @override
@@ -1036,8 +1385,11 @@ class SAr extends S {
   String get resetSample => 'إعادة البيانات التجريبية';
 
   @override
+  String get restoreBackup => 'استعادة من نسخة احتياطية';
+
+  @override
   String get restoreBad =>
-      'هذا الملف ليس نسخة ميزان، أو كلمة مرور النسخ خاطئة.';
+      'هذا الملف ليس نسخة أتريا أو إس، أو كلمة مرور النسخ خاطئة.';
 
   @override
   String get restoreDone => 'تمت الاستعادة. سجّل الدخول من جديد.';
@@ -1053,7 +1405,45 @@ class SAr extends S {
       'الاستعادة تستبدل كل بيانات هذا الكمبيوتر بالنسخة الاحتياطية. هل تريد المتابعة؟';
 
   @override
+  String get restoreShort => 'استعادة';
+
+  @override
+  String revDays(String n) {
+    return 'الإيرادات · آخر $n يوم';
+  }
+
+  @override
+  String get revToday => 'الإيرادات · اليوم حسب الساعة';
+
+  @override
   String get revenue => 'الإيرادات';
+
+  @override
+  String get rl_accounts => 'الديون';
+
+  @override
+  String get rl_dashboard => 'الرئيسية';
+
+  @override
+  String get rl_inventory => 'المخزون';
+
+  @override
+  String get rl_invoices => 'الفواتير';
+
+  @override
+  String get rl_pos => 'بيع';
+
+  @override
+  String get rl_purchases => 'الشراء';
+
+  @override
+  String get rl_reports => 'التقارير';
+
+  @override
+  String get rl_reservations => 'الطلبات';
+
+  @override
+  String get rl_settings => 'الإعدادات';
 
   @override
   String get role => 'الدور';
@@ -1092,6 +1482,9 @@ class SAr extends S {
   String get rt_today => 'اليوم';
 
   @override
+  String get runLow => 'مخزون منخفض';
+
+  @override
   String get s_low => 'منخفض';
 
   @override
@@ -1115,6 +1508,9 @@ class SAr extends S {
   String get salesByDay => 'المبيعات حسب اليوم';
 
   @override
+  String get salesCount => 'عمليات البيع';
+
+  @override
   String get salesStats => 'إحصاءات المبيعات';
 
   @override
@@ -1122,10 +1518,13 @@ class SAr extends S {
 
   @override
   String get sample =>
-      'تم تحميل بيانات تجريبية لتجربة ميزان. امسحها من الإعدادات قبل بدء البيع الفعلي.';
+      'تم تحميل بيانات تجريبية لتجربة أتريا أو إس. امسحها من الإعدادات قبل بدء البيع الفعلي.';
 
   @override
   String get save => 'حفظ';
+
+  @override
+  String get saveChanges => 'حفظ التعديلات';
 
   @override
   String get saveCsv => 'حفظ CSV';
@@ -1169,10 +1568,17 @@ class SAr extends S {
   String get setCount => 'جرد';
 
   @override
+  String get setGeneral => 'عام';
+
+  @override
   String get settings => 'الإعدادات';
 
   @override
   String get settled => 'مسدّد';
+
+  @override
+  String get setupRestoreHint =>
+      'تنتقل من كمبيوتر آخر؟ استعد نسخته الاحتياطية بدل البدء من الصفر.';
 
   @override
   String get setupSub => 'أنشئ حساب المالك لتسجيل الدخول.';
@@ -1181,10 +1587,21 @@ class SAr extends S {
   String get setupTitle => 'إعداد المحل';
 
   @override
+  String shareOf(String p) {
+    return '$p% من المبيعات';
+  }
+
+  @override
   String get shop => 'بيانات المحل';
 
   @override
   String get shopName => 'اسم المحل';
+
+  @override
+  String get shopNameHelp => 'على الإيصالات والرسائل';
+
+  @override
+  String get shopSettingsPg => 'إعدادات المحل';
 
   @override
   String get showLbp => 'إظهار المجموع بالليرة';
@@ -1199,10 +1616,18 @@ class SAr extends S {
   String get signOut => 'تسجيل الخروج';
 
   @override
+  String sinceN(String d) {
+    return 'مدين منذ $d';
+  }
+
+  @override
   String get st_cancelled => 'ملغى';
 
   @override
   String get st_collected => 'تم الاستلام';
+
+  @override
+  String get st_open => 'مفتوح';
 
   @override
   String get st_pending => 'جديد';
@@ -1212,6 +1637,13 @@ class SAr extends S {
 
   @override
   String get st_ready => 'جاهز';
+
+  @override
+  String get startFailSub =>
+      'استعد آخر نسخة احتياطية للمتابعة. النسخ اليومية محفوظة في مجلد AtreaOS Backups داخل المستندات.';
+
+  @override
+  String get startFailT => 'تعذّر على أتريا أو إس فتح البيانات';
 
   @override
   String get startPrep => 'بدء التحضير';
@@ -1227,6 +1659,9 @@ class SAr extends S {
 
   @override
   String get stillOwed => 'غير مسدد';
+
+  @override
+  String get stockFine => 'المخزون بحالة جيدة';
 
   @override
   String get stockLeft => 'المخزون المتبقي الآن';
@@ -1284,7 +1719,21 @@ class SAr extends S {
   }
 
   @override
+  String get symHelp => 'يظهر مع كل سعر';
+
+  @override
+  String get tabBooked => 'تأكيد الطلب';
+
+  @override
   String get tagline => 'إدارة الملحمة';
+
+  @override
+  String takeMore(String a) {
+    return 'خذ $a إضافية من الزبون';
+  }
+
+  @override
+  String get takeNow => 'خذها الآن';
 
   @override
   String get taxS => 'الضريبة';
@@ -1302,7 +1751,13 @@ class SAr extends S {
   String get theme => 'المظهر';
 
   @override
+  String get themeHelp => 'تلقائي يتبع إعدادات ويندوز';
+
+  @override
   String get thermal => 'إيصال حراري';
+
+  @override
+  String get thisPurchase => 'هذه الفاتورة';
 
   @override
   String get today => 'اليوم';
@@ -1321,6 +1776,11 @@ class SAr extends S {
   String get topItems => 'الأكثر مبيعاً';
 
   @override
+  String totAvg(String total, String avg) {
+    return 'المجموع $total · المعدل $avg يومياً';
+  }
+
+  @override
   String get total => 'الإجمالي';
 
   @override
@@ -1337,6 +1797,9 @@ class SAr extends S {
 
   @override
   String get trend7 => 'اتجاه 7 أيام';
+
+  @override
+  String get tryAgain => 'حاول مجدداً';
 
   @override
   String get unit => 'طريقة البيع';
@@ -1372,13 +1835,16 @@ class SAr extends S {
   String get usernameTaken => 'اسم المستخدم مستخدم مسبقاً';
 
   @override
-  String get usersT => 'المستخدمون والصلاحيات';
+  String get usersT => 'الموظفون والصلاحيات';
 
   @override
   String get vat => 'الضريبة';
 
   @override
   String get vatEnable => 'احتساب الضريبة';
+
+  @override
+  String get vatHelp => 'تُضاف الضريبة إلى كل عملية بيع';
 
   @override
   String get vatIncl => 'الأسعار تشمل الضريبة';
@@ -1392,12 +1858,18 @@ class SAr extends S {
   String get vatNo => 'الرقم الضريبي';
 
   @override
+  String get vatNoHelp => 'فقط إذا كنت تفرض الضريبة';
+
+  @override
   String vatNoLine(String n) {
     return 'الرقم الضريبي $n';
   }
 
   @override
   String get vatRate => 'نسبة الضريبة (%)';
+
+  @override
+  String get vatRateL => 'نسبة الضريبة';
 
   @override
   String version(String v) {
@@ -1409,6 +1881,9 @@ class SAr extends S {
 
   @override
   String get viewDetails => 'عرض التفاصيل';
+
+  @override
+  String get vsPrev => 'مقارنة بالسابق';
 
   @override
   String get vsY => 'مقارنة بالأمس';
@@ -1433,6 +1908,9 @@ class SAr extends S {
 
   @override
   String get whatsapp => 'واتساب';
+
+  @override
+  String get whoOwes => 'الأعلى ديناً';
 
   @override
   String get wrongLogin => 'اسم المستخدم أو كلمة المرور غير صحيحة';

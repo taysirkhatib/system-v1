@@ -1,5 +1,5 @@
-// Draws the Mizan app icon (brand-red circle with the white scale mark from the prototype)
-// and writes windows/runner/resources/app_icon.ico.
+// Draws the AtreaOS app icon (the Layers mark on a dark rounded tile, so it reads on light and dark
+// taskbars) and writes windows/runner/resources/app_icon.ico and design/app_icon.png.
 //
 //   flutter test tool/make_icon.dart
 import 'dart:io';
@@ -8,44 +8,29 @@ import 'dart:ui' as ui;
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
+import 'package:atreaos/core/ui/brand.dart';
 
 Future<img.Image> _draw(int size) async {
   final rec = ui.PictureRecorder();
   final canvas = Canvas(rec);
   final s = size.toDouble();
-  final rect = Rect.fromLTWH(0, 0, s, s);
-  canvas.drawCircle(
-    rect.center,
-    s / 2,
+  final tile = RRect.fromRectAndRadius(Rect.fromLTWH(0, 0, s, s), Radius.circular(s * .22));
+  canvas.drawRRect(
+    tile,
     Paint()
-      ..shader = const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFFE5483F), Color(0xFFB3261F)]).createShader(rect),
+      ..shader = const LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [Color(0xFF23262E), Color(0xFF15171C)],
+      ).createShader(tile.outerRect),
   );
-  // Scale glyph on a 24x24 grid, centred and slightly smaller than the circle.
-  final k = s * .62 / 24, o = (s - 24 * k) / 2;
-  Offset pt(double x, double y) => Offset(o + x * k, o + y * k + s * .01);
-  final path = Path()
-    ..moveTo(pt(12, 3).dx, pt(12, 3).dy)
-    ..lineTo(pt(12, 20).dx, pt(12, 20).dy)
-    ..moveTo(pt(7, 20).dx, pt(7, 20).dy)
-    ..lineTo(pt(17, 20).dx, pt(17, 20).dy)
-    ..moveTo(pt(4, 7).dx, pt(4, 7).dy)
-    ..lineTo(pt(20, 7).dx, pt(20, 7).dy);
-  for (final x in [4.0, 20.0]) {
-    path
-      ..moveTo(pt(x, 7).dx, pt(x, 7).dy)
-      ..lineTo(pt(x - 2.5, 13).dx, pt(x - 2.5, 13).dy)
-      ..arcToPoint(pt(x + 2.5, 13), radius: Radius.circular(3 * k), clockwise: false)
-      ..close();
-  }
-  canvas.drawPath(
-    path,
-    Paint()
-      ..color = const Color(0xFFFFFFFF)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = (size <= 24 ? 2.3 : 1.9) * k
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round,
-  );
+  // The mark's 48 grid already has a margin; small sizes use more of the tile and thicker lines.
+  final small = size <= 32;
+  final m = s * (small ? 1.04 : .92);
+  canvas.save();
+  canvas.translate((s - m) / 2, (s - m) / 2 + s * .01);
+  BrandPainter(dark: true, stroke: small ? 4.6 : 3.8).paint(canvas, Size.square(m));
+  canvas.restore();
   final image = await rec.endRecording().toImage(size, size);
   final bytes = (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!;
   return img.Image.fromBytes(width: size, height: size, bytes: bytes.buffer, numChannels: 4, order: img.ChannelOrder.rgba);

@@ -31,10 +31,12 @@ class _HoverState extends State<Hover> {
       onShowHoverHighlight: (v) => setState(() => _h = v),
       onShowFocusHighlight: (v) => setState(() => _f = v),
       actions: {
-        ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
-          widget.onTap?.call();
-          return null;
-        }),
+        ActivateIntent: CallbackAction<ActivateIntent>(
+          onInvoke: (_) {
+            widget.onTap?.call();
+            return null;
+          },
+        ),
       },
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
@@ -68,8 +70,8 @@ enum BtnKind { normal, pri, ok, wa, ghost, danger }
 
 enum BtnSize { md, sm, xl }
 
-class MzButton extends StatelessWidget {
-  const MzButton({
+class AoButton extends StatelessWidget {
+  const AoButton({
     super.key,
     this.label,
     this.icon,
@@ -95,11 +97,18 @@ class MzButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.c;
-    final h = switch (size) { BtnSize.sm => 34.0, BtnSize.md => 42.0, BtnSize.xl => 54.0 };
-    final fs = switch (size) { BtnSize.sm => 13.0, BtnSize.md => 14.0, BtnSize.xl => 16.0 };
+    final h = switch (size) {
+      BtnSize.sm => 34.0,
+      BtnSize.md => 42.0,
+      BtnSize.xl => 54.0,
+    };
+    final fs = switch (size) {
+      BtnSize.sm => 13.0,
+      BtnSize.md => 14.0,
+      BtnSize.xl => 16.0,
+    };
     final iconOnly = label == null;
-    final radius = size == BtnSize.xl ? 16.0 : 99.0;
-    final priCircle = kind == BtnKind.pri && size != BtnSize.sm && !iconOnly && icon != null;
+    final radius = size == BtnSize.xl ? 14.0 : 11.0;
     return Opacity(
       opacity: onTap == null ? .5 : 1,
       child: Hover(
@@ -115,10 +124,10 @@ class MzButton extends StatelessWidget {
               fg = kind == BtnKind.danger ? c.red : c.ink;
               border = c.line2;
             case BtnKind.pri:
-              bg = hov ? (c.dark ? Colors.white : const Color(0xFF2A2E37)) : c.inkBtn;
-              fg = c.onInkBtn;
+              bg = hov ? Color.lerp(c.accent, Colors.black, .1)! : c.accent;
+              fg = c.onAccent;
               border = bg;
-              sh = const [BoxShadow(color: Color(0x99101828), blurRadius: 16, offset: Offset(0, 6), spreadRadius: -8)];
+              sh = [BoxShadow(color: c.accent.withValues(alpha: .35), blurRadius: 12, offset: const Offset(0, 4), spreadRadius: -6)];
             case BtnKind.ok:
               bg = hov ? const Color(0xFF0F8250) : kOkBtn;
               fg = Colors.white;
@@ -135,30 +144,12 @@ class MzButton extends StatelessWidget {
               border = hov ? c.line : Colors.transparent;
               sh = const [];
           }
-          final iconW = icon == null
-              ? null
-              : priCircle
-                  ? Container(
-                      width: 30,
-                      height: 30,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: c.dark ? Colors.black.withValues(alpha: .1) : Colors.white.withValues(alpha: .16),
-                      ),
-                      alignment: Alignment.center,
-                      child: MzIcon(icon!, size: 16, color: fg, flip: flipIcon),
-                    )
-                  : MzIcon(icon!, size: size == BtnSize.sm ? 16 : 18, color: fg, flip: flipIcon);
+          final iconW = icon == null ? null : AoIcon(icon!, size: size == BtnSize.sm ? 16 : 18, color: fg, flip: flipIcon);
           return AnimatedContainer(
             duration: const Duration(milliseconds: 150),
             height: h,
             width: iconOnly ? h : (block ? double.infinity : null),
-            padding: iconOnly
-                ? EdgeInsets.zero
-                : EdgeInsetsDirectional.only(
-                    start: priCircle ? 6 : (size == BtnSize.sm ? 13 : 18),
-                    end: size == BtnSize.sm ? 13 : 18,
-                  ),
+            padding: iconOnly ? EdgeInsets.zero : EdgeInsetsDirectional.only(start: size == BtnSize.sm ? 13 : 18, end: size == BtnSize.sm ? 13 : 18),
             decoration: BoxDecoration(
               color: bg,
               borderRadius: BorderRadius.circular(radius),
@@ -180,7 +171,7 @@ class MzButton extends StatelessWidget {
                       style: TextStyle(color: fg, fontSize: fs, fontWeight: FontWeight.w600, height: 1.2),
                     ),
                   ),
-                if (trailing != null) ...[const SizedBox(width: 6), MzIcon(trailing!, size: 16, color: fg, flip: true)],
+                if (trailing != null) ...[const SizedBox(width: 6), AoIcon(trailing!, size: 16, color: fg, flip: true)],
               ],
             ),
           );
@@ -191,8 +182,8 @@ class MzButton extends StatelessWidget {
 }
 
 /// White rounded card with a thin border and soft shadow.
-class MzCard extends StatelessWidget {
-  const MzCard({super.key, required this.children, this.padding = const EdgeInsets.fromLTRB(22, 20, 22, 20), this.gap = 14, this.color});
+class AoCard extends StatelessWidget {
+  const AoCard({super.key, required this.children, this.padding = const EdgeInsets.fromLTRB(22, 20, 22, 20), this.gap = 14, this.color});
   final List<Widget> children;
   final EdgeInsets padding;
   final double gap;
@@ -205,7 +196,7 @@ class MzCard extends StatelessWidget {
       padding: padding,
       decoration: BoxDecoration(
         color: color ?? c.card,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: c.line),
         boxShadow: c.shadow,
       ),
@@ -234,14 +225,21 @@ class CardHead extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        if (icon != null) ...[MzIcon(icon!, size: 20, color: c.ink2), const SizedBox(width: 8)],
+        if (icon != null) ...[AoIcon(icon!, size: 20, color: c.ink2), const SizedBox(width: 8)],
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(title, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600, letterSpacing: -.17, color: c.ink)),
-              if (sub != null) Padding(padding: const EdgeInsets.only(top: 2), child: Text(sub!, style: TextStyle(fontSize: 13, color: c.mut))),
+              Text(
+                title,
+                style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600, letterSpacing: -.17, color: c.ink),
+              ),
+              if (sub != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 2),
+                  child: Text(sub!, style: TextStyle(fontSize: 13, color: c.mut)),
+                ),
             ],
           ),
         ),
@@ -256,10 +254,14 @@ class SectionTitle extends StatelessWidget {
   final String text;
   final String? icon;
   @override
-  Widget build(BuildContext context) => Row(children: [
-        if (icon != null) ...[MzIcon(icon!, color: context.c.ink2), const SizedBox(width: 8)],
-        Flexible(child: Text(text, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600, letterSpacing: -.17))),
-      ]);
+  Widget build(BuildContext context) => Row(
+    children: [
+      if (icon != null) ...[AoIcon(icon!, color: context.c.ink2), const SizedBox(width: 8)],
+      Flexible(
+        child: Text(text, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600, letterSpacing: -.17)),
+      ),
+    ],
+  );
 }
 
 /// Status pill.
@@ -270,12 +272,12 @@ class Pill extends StatelessWidget {
 
   /// paid/ready/partial/... -> tone
   static String toneFor(String status) => switch (status) {
-        'paid' || 'ready' => 'ok',
-        'partial' || 'preparing' || 'low' => 'warn',
-        'unpaid' || 'cancelled' || 'late' || 'out' => 'red',
-        'pending' => 'info',
-        _ => 'mut',
-      };
+    'paid' || 'ready' => 'ok',
+    'partial' || 'preparing' || 'low' => 'warn',
+    'unpaid' || 'cancelled' || 'late' || 'out' => 'red',
+    'pending' || 'open' => 'info',
+    _ => 'mut',
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -283,19 +285,26 @@ class Pill extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
       decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(99)),
-      child: Text(label, maxLines: 1, style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: fg, height: 1.35)),
+      child: Text(
+        label,
+        maxLines: 1,
+        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: fg, height: 1.35),
+      ),
     );
   }
 }
 
 /// Filter chip (dark when selected).
-class MzChip extends StatelessWidget {
-  const MzChip(this.label, {super.key, this.on = false, this.onTap, this.count, this.icon});
+class AoChip extends StatelessWidget {
+  const AoChip(this.label, {super.key, this.on = false, this.onTap, this.count, this.icon, this.dot});
   final String label;
   final bool on;
   final VoidCallback? onTap;
   final int? count;
   final String? icon;
+
+  /// Small coloured dot before the label (category colour).
+  final Color? dot;
 
   @override
   Widget build(BuildContext context) {
@@ -306,22 +315,38 @@ class MzChip extends StatelessWidget {
         final fg = on ? c.onInkBtn : c.ink2;
         return AnimatedContainer(
           duration: const Duration(milliseconds: 150),
-          height: 36,
+          height: 34,
           padding: const EdgeInsets.symmetric(horizontal: 14),
           decoration: BoxDecoration(
             color: on ? c.inkBtn : (h ? c.card2 : c.card),
             borderRadius: BorderRadius.circular(99),
-            border: Border.all(color: on ? c.inkBtn : c.line2),
-            boxShadow: on ? const [BoxShadow(color: Color(0x8C101828), blurRadius: 12, offset: Offset(0, 4), spreadRadius: -6)] : null,
+            border: Border.all(color: on ? c.inkBtn : c.line),
           ),
-          child: Row(mainAxisSize: MainAxisSize.min, children: [
-            if (icon != null) ...[MzIcon(icon!, size: 16, color: fg), const SizedBox(width: 6)],
-            Text(label, style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w500, color: fg, fontFeatures: tabular)),
-            if (count != null) ...[
-              const SizedBox(width: 8),
-              Text('$count', style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: fg.withValues(alpha: .65))),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (icon != null) ...[AoIcon(icon!, size: 16, color: fg), const SizedBox(width: 6)],
+              if (dot != null) ...[
+                Container(
+                  width: 7,
+                  height: 7,
+                  decoration: BoxDecoration(color: on ? c.onInkBtn : dot, shape: BoxShape.circle),
+                ),
+                const SizedBox(width: 7),
+              ],
+              Text(
+                label,
+                style: TextStyle(fontSize: 13.5, fontWeight: dot != null ? FontWeight.w600 : FontWeight.w500, color: fg, fontFeatures: tabular),
+              ),
+              if (count != null) ...[
+                const SizedBox(width: 8),
+                Text(
+                  '$count',
+                  style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: fg.withValues(alpha: .65)),
+                ),
+              ],
             ],
-          ]),
+          ),
         );
       },
     );
@@ -334,10 +359,14 @@ class ChipRow extends StatelessWidget {
   final List<Widget> children;
   @override
   Widget build(BuildContext context) => SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.all(2),
-        child: Row(children: [for (var i = 0; i < children.length; i++) ...[if (i > 0) const SizedBox(width: 8), children[i]]]),
-      );
+    scrollDirection: Axis.horizontal,
+    padding: const EdgeInsets.all(2),
+    child: Row(
+      children: [
+        for (var i = 0; i < children.length; i++) ...[if (i > 0) const SizedBox(width: 8), children[i]],
+      ],
+    ),
+  );
 }
 
 class SegItem<T> {
@@ -360,7 +389,11 @@ class Seg<T> extends StatelessWidget {
     final c = context.c;
     return Container(
       padding: const EdgeInsets.all(4),
-      decoration: BoxDecoration(color: c.card2, borderRadius: BorderRadius.circular(12), border: Border.all(color: c.line)),
+      decoration: BoxDecoration(
+        color: c.card2,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: c.line),
+      ),
       child: Row(
         children: [
           for (var i = 0; i < items.length; i++) ...[
@@ -386,15 +419,20 @@ class Seg<T> extends StatelessWidget {
                             ]
                           : null,
                     ),
-                    child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                      if (items[i].icon != null) ...[MzIcon(items[i].icon!, size: 18, color: on ? c.red : c.mut), const SizedBox(width: 7)],
-                      Flexible(
-                        child: Text(items[i].label,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        if (items[i].icon != null) ...[AoIcon(items[i].icon!, size: 18, color: on ? c.red : c.mut), const SizedBox(width: 7)],
+                        Flexible(
+                          child: Text(
+                            items[i].label,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: TextStyle(fontSize: small ? 13 : 14, fontWeight: FontWeight.w600, color: on ? c.ink : (h ? c.ink2 : c.mut))),
-                      ),
-                    ]),
+                            style: TextStyle(fontSize: small ? 13 : 14, fontWeight: FontWeight.w600, color: on ? c.ink : (h ? c.ink2 : c.mut)),
+                          ),
+                        ),
+                      ],
+                    ),
                   );
                 },
               ),
@@ -439,13 +477,11 @@ class Avatar extends StatelessWidget {
       width: size,
       height: size,
       alignment: Alignment.center,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: brand ? null : (dark ? p.$3 : p.$1),
-        gradient: brand ? brandGradient : null,
+      decoration: BoxDecoration(shape: BoxShape.circle, color: brand ? null : (dark ? p.$3 : p.$1), gradient: brand ? brandGradient : null),
+      child: Text(
+        initials(name),
+        style: TextStyle(fontSize: size * .35, fontWeight: FontWeight.w700, letterSpacing: .3, color: brand ? Colors.white : (dark ? p.$4 : p.$2)),
       ),
-      child: Text(initials(name),
-          style: TextStyle(fontSize: size * .35, fontWeight: FontWeight.w700, letterSpacing: .3, color: brand ? Colors.white : (dark ? p.$4 : p.$2))),
     );
   }
 }
@@ -463,8 +499,15 @@ class Swatch extends StatelessWidget {
       width: size,
       height: size,
       alignment: Alignment.center,
-      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(size / 3), border: Border.all(color: fg.withValues(alpha: .16))),
-      child: Text(letter, style: TextStyle(color: fg, fontWeight: FontWeight.w700, fontSize: size * .42)),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(size / 3),
+        border: Border.all(color: fg.withValues(alpha: .16)),
+      ),
+      child: Text(
+        letter,
+        style: TextStyle(color: fg, fontWeight: FontWeight.w700, fontSize: size * .42),
+      ),
     );
   }
 }
@@ -489,7 +532,7 @@ class ToneIcon extends StatelessWidget {
         borderRadius: round ? null : BorderRadius.circular(11),
         border: Border.all(color: fg.withValues(alpha: .14)),
       ),
-      child: MzIcon(icon, size: 18, color: fg),
+      child: AoIcon(icon, size: 18, color: fg),
     );
   }
 }
@@ -506,8 +549,12 @@ class OutlineIcon extends StatelessWidget {
       width: size,
       height: size,
       alignment: Alignment.center,
-      decoration: BoxDecoration(color: c.card, borderRadius: BorderRadius.circular(11), border: Border.all(color: c.line2)),
-      child: MzIcon(icon, size: 18, color: c.ink2),
+      decoration: BoxDecoration(
+        color: c.card,
+        borderRadius: BorderRadius.circular(11),
+        border: Border.all(color: c.line2),
+      ),
+      child: AoIcon(icon, size: 18, color: c.ink2),
     );
   }
 }
@@ -520,15 +567,26 @@ class EmptyState extends StatelessWidget {
     final c = context.c;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 26, horizontal: 12),
-      child: Column(mainAxisSize: MainAxisSize.min, children: [
-        Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(color: c.card2, borderRadius: BorderRadius.circular(16), border: Border.all(color: c.line)),
-          child: MzIcon(icon, size: 34, stroke: 1.4, color: c.mut),
-        ),
-        const SizedBox(height: 10),
-        Text(text, textAlign: TextAlign.center, style: TextStyle(color: c.mut, fontSize: 15)),
-      ]),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: c.card2,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: c.line),
+            ),
+            child: AoIcon(icon, size: 34, stroke: 1.4, color: c.mut),
+          ),
+          const SizedBox(height: 10),
+          Text(
+            text,
+            textAlign: TextAlign.center,
+            style: TextStyle(color: c.mut, fontSize: 15),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -537,11 +595,15 @@ class Note extends StatelessWidget {
   const Note(this.text, {super.key, this.icon = 'box'});
   final String text, icon;
   @override
-  Widget build(BuildContext context) => Row(children: [
-        MzIcon(icon, size: 18, color: context.c.mut),
-        const SizedBox(width: 8),
-        Expanded(child: Text(text, style: TextStyle(fontSize: 12.5, color: context.c.mut))),
-      ]);
+  Widget build(BuildContext context) => Row(
+    children: [
+      AoIcon(icon, size: 18, color: context.c.mut),
+      const SizedBox(width: 8),
+      Expanded(
+        child: Text(text, style: TextStyle(fontSize: 12.5, color: context.c.mut)),
+      ),
+    ],
+  );
 }
 
 /// Label above a control.
@@ -552,20 +614,27 @@ class Field extends StatelessWidget {
   final String? hint;
   @override
   Widget build(BuildContext context) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(label, style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: context.c.ink2)),
-          const SizedBox(height: 6),
-          child,
-          if (hint != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text(hint!, style: TextStyle(fontSize: 12.5, color: context.c.mut))),
-        ],
-      );
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Text(
+        label,
+        style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: context.c.ink2),
+      ),
+      const SizedBox(height: 6),
+      child,
+      if (hint != null)
+        Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: Text(hint!, style: TextStyle(fontSize: 12.5, color: context.c.mut)),
+        ),
+    ],
+  );
 }
 
 /// Text input styled like the prototype (.in), with a red focus ring.
-class MzInput extends StatefulWidget {
-  const MzInput({
+class AoInput extends StatefulWidget {
+  const AoInput({
     super.key,
     this.controller,
     this.initial,
@@ -607,10 +676,10 @@ class MzInput extends StatefulWidget {
   final double fontSize;
 
   @override
-  State<MzInput> createState() => _MzInputState();
+  State<AoInput> createState() => _AoInputState();
 }
 
-class _MzInputState extends State<MzInput> {
+class _AoInputState extends State<AoInput> {
   late final FocusNode _f = widget.focusNode ?? FocusNode();
   late final TextEditingController _c = widget.controller ?? TextEditingController(text: widget.initial ?? '');
   bool _focused = false;
@@ -624,7 +693,7 @@ class _MzInputState extends State<MzInput> {
   }
 
   @override
-  void didUpdateWidget(MzInput old) {
+  void didUpdateWidget(AoInput old) {
     super.didUpdateWidget(old);
     if (widget.controller == null && widget.initial != null && widget.initial != old.initial && !_f.hasFocus && widget.initial != _c.text) {
       _c.text = widget.initial!;
@@ -655,7 +724,7 @@ class _MzInputState extends State<MzInput> {
       child: Row(
         crossAxisAlignment: multi ? CrossAxisAlignment.start : CrossAxisAlignment.center,
         children: [
-          if (widget.prefixIcon != null) ...[MzIcon(widget.prefixIcon!, color: c.mut), const SizedBox(width: 10)],
+          if (widget.prefixIcon != null) ...[AoIcon(widget.prefixIcon!, color: c.mut), const SizedBox(width: 10)],
           Expanded(
             child: TextField(
               controller: _c,
@@ -686,8 +755,8 @@ class _MzInputState extends State<MzInput> {
 }
 
 /// Dropdown styled like an input.
-class MzSelect<T> extends StatelessWidget {
-  const MzSelect({super.key, required this.value, required this.items, required this.onChanged, this.hint});
+class AoSelect<T> extends StatelessWidget {
+  const AoSelect({super.key, required this.value, required this.items, required this.onChanged, this.hint});
   final T? value;
   final List<(T, String)> items;
   final ValueChanged<T?>? onChanged;
@@ -699,7 +768,11 @@ class MzSelect<T> extends StatelessWidget {
     return Container(
       height: 44,
       padding: const EdgeInsets.symmetric(horizontal: 13),
-      decoration: BoxDecoration(color: c.card, borderRadius: BorderRadius.circular(12), border: Border.all(color: c.line2)),
+      decoration: BoxDecoration(
+        color: c.card,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: c.line2),
+      ),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<T>(
           value: items.any((e) => e.$1 == value) ? value : null,
@@ -708,9 +781,15 @@ class MzSelect<T> extends StatelessWidget {
           dropdownColor: c.card,
           borderRadius: BorderRadius.circular(12),
           focusColor: Colors.transparent,
-          icon: MzIcon('chev', size: 16, color: c.mut),
+          icon: AoIcon('chev', size: 16, color: c.mut),
           style: TextStyle(fontSize: 15, color: c.ink, fontFamily: Theme.of(context).textTheme.bodyMedium?.fontFamily),
-          items: [for (final it in items) DropdownMenuItem<T>(value: it.$1, child: Text(it.$2, overflow: TextOverflow.ellipsis))],
+          items: [
+            for (final it in items)
+              DropdownMenuItem<T>(
+                value: it.$1,
+                child: Text(it.$2, overflow: TextOverflow.ellipsis),
+              ),
+          ],
           onChanged: onChanged,
         ),
       ),
@@ -719,8 +798,8 @@ class MzSelect<T> extends StatelessWidget {
 }
 
 /// On/off switch row (.tg).
-class MzToggle extends StatelessWidget {
-  const MzToggle({super.key, required this.label, required this.value, required this.onChanged});
+class AoToggle extends StatelessWidget {
+  const AoToggle({super.key, required this.label, required this.value, required this.onChanged});
   final String label;
   final bool value;
   final ValueChanged<bool> onChanged;
@@ -732,28 +811,36 @@ class MzToggle extends StatelessWidget {
       pressScale: 1,
       builder: (context, h) => ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 44),
-        child: Row(children: [
-          Expanded(child: Text(label, style: const TextStyle(fontWeight: FontWeight.w500, fontSize: 15))),
-          AnimatedContainer(
-            duration: const Duration(milliseconds: 150),
-            width: 46,
-            height: 28,
-            padding: const EdgeInsets.all(3),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(99),
-              color: value ? kGreen : (c.dark ? Colors.white.withValues(alpha: .18) : const Color(0x26101828)),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(label, style: const TextStyle(fontWeight: FontWeight.w500, fontSize: 15)),
             ),
-            child: AnimatedAlign(
+            AnimatedContainer(
               duration: const Duration(milliseconds: 150),
-              alignment: value ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart,
-              child: Container(
-                width: 22,
-                height: 22,
-                decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle, boxShadow: [BoxShadow(color: Color(0x4D000000), blurRadius: 3, offset: Offset(0, 1))]),
+              width: 46,
+              height: 28,
+              padding: const EdgeInsets.all(3),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(99),
+                color: value ? c.accent : (c.dark ? Colors.white.withValues(alpha: .18) : const Color(0x26101828)),
+              ),
+              child: AnimatedAlign(
+                duration: const Duration(milliseconds: 150),
+                alignment: value ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart,
+                child: Container(
+                  width: 22,
+                  height: 22,
+                  decoration: const BoxDecoration(
+                    color: Colors.white,
+                    shape: BoxShape.circle,
+                    boxShadow: [BoxShadow(color: Color(0x4D000000), blurRadius: 3, offset: Offset(0, 1))],
+                  ),
+                ),
               ),
             ),
-          ),
-        ]),
+          ],
+        ),
       ),
     );
   }
@@ -765,10 +852,17 @@ class LevelDot extends StatelessWidget {
   final String level;
   @override
   Widget build(BuildContext context) => Container(
-        width: 7,
-        height: 7,
-        decoration: BoxDecoration(shape: BoxShape.circle, color: level == 'out' ? kOutDot : level == 'low' ? kAmberDot : kGreen),
-      );
+    width: 7,
+    height: 7,
+    decoration: BoxDecoration(
+      shape: BoxShape.circle,
+      color: level == 'out'
+          ? kOutDot
+          : level == 'low'
+          ? kAmberDot
+          : kGreen,
+    ),
+  );
 }
 
 /// Thin stock meter.
@@ -778,17 +872,26 @@ class Meter extends StatelessWidget {
   final String level;
   @override
   Widget build(BuildContext context) => ClipRRect(
-        borderRadius: BorderRadius.circular(4),
+    borderRadius: BorderRadius.circular(4),
+    child: Container(
+      height: 4,
+      color: context.c.dark ? Colors.white.withValues(alpha: .08) : const Color(0x12101828),
+      alignment: AlignmentDirectional.centerStart,
+      child: FractionallySizedBox(
+        widthFactor: fraction.clamp(.03, 1.0),
         child: Container(
-          height: 4,
-          color: context.c.dark ? Colors.white.withValues(alpha: .08) : const Color(0x12101828),
-          alignment: AlignmentDirectional.centerStart,
-          child: FractionallySizedBox(
-            widthFactor: fraction.clamp(.03, 1.0),
-            child: Container(decoration: BoxDecoration(borderRadius: BorderRadius.circular(4), color: level == 'out' ? kOutDot : level == 'low' ? kAmberDot : kGreen)),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(4),
+            color: level == 'out'
+                ? kOutDot
+                : level == 'low'
+                ? kAmberDot
+                : kGreen,
           ),
         ),
-      );
+      ),
+    ),
+  );
 }
 
 /// Grid that fits as many columns of [minWidth] as possible (CSS auto-fit / auto-fill).
@@ -799,11 +902,17 @@ class AutoGrid extends StatelessWidget {
   final double gap;
   final int maxColumns;
   @override
-  Widget build(BuildContext context) => LayoutBuilder(builder: (context, cs) {
-        var n = ((cs.maxWidth + gap) / (minWidth + gap)).floor().clamp(1, maxColumns);
-        final w = (cs.maxWidth - gap * (n - 1)) / n;
-        return Wrap(spacing: gap, runSpacing: gap, children: [for (final ch in children) SizedBox(width: w, child: ch)]);
-      });
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, cs) {
+      var n = ((cs.maxWidth + gap) / (minWidth + gap)).floor().clamp(1, maxColumns);
+      final w = (cs.maxWidth - gap * (n - 1)) / n;
+      return Wrap(
+        spacing: gap,
+        runSpacing: gap,
+        children: [for (final ch in children) SizedBox(width: w, child: ch)],
+      );
+    },
+  );
 }
 
 /// Two columns side by side when there is room, stacked otherwise.
@@ -813,14 +922,28 @@ class TwoCol extends StatelessWidget {
   final int flexA, flexB;
   final double breakAt, gap;
   @override
-  Widget build(BuildContext context) => LayoutBuilder(builder: (context, cs) {
-        if (cs.maxWidth < breakAt) return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [a, SizedBox(height: gap), b]);
-        return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, cs) {
+      if (cs.maxWidth < breakAt) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            a,
+            SizedBox(height: gap),
+            b,
+          ],
+        );
+      }
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
           Expanded(flex: flexA, child: a),
           SizedBox(width: gap),
           Expanded(flex: flexB, child: b),
-        ]);
-      });
+        ],
+      );
+    },
+  );
 }
 
 /// List row with a top divider (.li).
@@ -833,14 +956,18 @@ class ListRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.c;
     Widget row(bool h) => Container(
-          padding: EdgeInsets.symmetric(vertical: 12, horizontal: onTap != null ? 8 : 4),
-          decoration: BoxDecoration(
-            color: h ? c.card2 : null,
-            borderRadius: onTap != null ? BorderRadius.circular(12) : null,
-            border: first ? null : Border(top: BorderSide(color: c.line)),
-          ),
-          child: Row(children: [for (var i = 0; i < children.length; i++) ...[if (i > 0) const SizedBox(width: 12), children[i]]]),
-        );
+      padding: EdgeInsets.symmetric(vertical: 12, horizontal: onTap != null ? 8 : 4),
+      decoration: BoxDecoration(
+        color: h ? c.card2 : null,
+        borderRadius: onTap != null ? BorderRadius.circular(12) : null,
+        border: first ? null : Border(top: BorderSide(color: c.line)),
+      ),
+      child: Row(
+        children: [
+          for (var i = 0; i < children.length; i++) ...[if (i > 0) const SizedBox(width: 12), children[i]],
+        ],
+      ),
+    );
     if (onTap == null) return row(false);
     return Hover(onTap: onTap, pressScale: 1, builder: (context, h) => row(h));
   }
@@ -858,11 +985,33 @@ class TitleSub extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.c;
     return Expanded(
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-        titleWidget ?? Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14.5)),
-        if (sub != null && sub!.isNotEmpty) Text(sub!, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: subColor ?? c.mut)),
-        if (sub2 != null && sub2!.isNotEmpty) Text(sub2!, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: c.mut)),
-      ]),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          titleWidget ??
+              Text(
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14.5),
+              ),
+          if (sub != null && sub!.isNotEmpty)
+            Text(
+              sub!,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 12.5, color: subColor ?? c.mut),
+            ),
+          if (sub2 != null && sub2!.isNotEmpty)
+            Text(
+              sub2!,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 12.5, color: c.mut),
+            ),
+        ],
+      ),
     );
   }
 }
@@ -875,8 +1024,12 @@ class Num extends StatelessWidget {
   final FontWeight weight;
   final Color? color;
   @override
-  Widget build(BuildContext context) => Text(text,
-      maxLines: 1, softWrap: false, style: TextStyle(fontSize: size, fontWeight: weight, color: color ?? context.c.ink, fontFeatures: tabular));
+  Widget build(BuildContext context) => Text(
+    text,
+    maxLines: 1,
+    softWrap: false,
+    style: TextStyle(fontSize: size, fontWeight: weight, color: color ?? context.c.ink, fontFeatures: tabular),
+  );
 }
 
 /// Total row: label on one side, amount on the other (.tot).
@@ -890,14 +1043,32 @@ class TotRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.c;
-    final row = Row(children: [
-      Expanded(child: labelWidget ?? Text(label, style: TextStyle(color: big ? c.ink : c.mut, fontSize: big ? 26 : 15, fontWeight: big ? FontWeight.w800 : FontWeight.w400, letterSpacing: big ? -.5 : 0))),
-      Num(value, size: big ? 26 : 15, weight: big ? FontWeight.w800 : FontWeight.w500, color: valueColor),
-    ]);
+    final row = Row(
+      children: [
+        Expanded(
+          child:
+              labelWidget ??
+              Text(
+                label,
+                style: TextStyle(
+                  color: big ? c.ink : c.mut,
+                  fontSize: big ? 26 : 15,
+                  fontWeight: big ? FontWeight.w800 : FontWeight.w400,
+                  letterSpacing: big ? -.5 : 0,
+                ),
+              ),
+        ),
+        Num(value, size: big ? 26 : 15, weight: big ? FontWeight.w800 : FontWeight.w500, color: valueColor),
+      ],
+    );
     if (!big) return row;
     return Container(
       padding: const EdgeInsets.only(top: 8),
-      decoration: BoxDecoration(border: Border(top: BorderSide(color: c.line2, style: BorderStyle.solid))),
+      decoration: BoxDecoration(
+        border: Border(
+          top: BorderSide(color: c.line2, style: BorderStyle.solid),
+        ),
+      ),
       child: row,
     );
   }
@@ -917,86 +1088,116 @@ class Money3 extends StatelessWidget {
         border: Border.all(color: c.line),
         borderRadius: BorderRadius.circular(13),
       ),
-      child: Row(children: [
-        for (final x in cells)
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(x.$1, style: TextStyle(fontSize: 12, color: c.mut)),
-              Num(x.$2, size: 15, color: x.$3 ? c.warn : c.ink),
-            ]),
-          ),
-      ]),
+      child: Row(
+        children: [
+          for (final x in cells)
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(x.$1, style: TextStyle(fontSize: 12, color: c.mut)),
+                  Num(x.$2, size: 15, color: x.$3 ? c.warn : c.ink),
+                ],
+              ),
+            ),
+        ],
+      ),
     );
   }
 }
 
-/// Columns of a [MzTable].
-class MzCol {
-  const MzCol(this.label, {this.flex = 1, this.end = false, this.width});
+/// Columns of a [AoTable].
+class AoCol {
+  const AoCol(this.label, {this.flex = 1, this.end = false, this.width});
   final String label;
   final double flex;
   final bool end;
   final double? width;
 }
 
-class MzRow {
-  const MzRow(this.cells, {this.onTap});
+class AoRow {
+  const AoRow(this.cells, {this.onTap});
   final List<Widget> cells;
   final VoidCallback? onTap;
 }
 
 /// Table in a rounded card with a grey header row.
-class MzTable extends StatelessWidget {
-  const MzTable({super.key, required this.cols, required this.rows, this.minWidth = 0});
-  final List<MzCol> cols;
-  final List<MzRow> rows;
+class AoTable extends StatelessWidget {
+  const AoTable({super.key, required this.cols, required this.rows, this.minWidth = 0});
+  final List<AoCol> cols;
+  final List<AoRow> rows;
   final double minWidth;
 
-  Widget _cells(List<Widget> cells) => Row(children: [
-        for (var i = 0; i < cols.length; i++)
-          cols[i].width != null
-              ? SizedBox(width: cols[i].width, child: Align(alignment: cols[i].end ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart, child: cells[i]))
-              : Expanded(
-                  flex: (cols[i].flex * 100).round(),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
-                    child: Align(alignment: cols[i].end ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart, child: cells[i]),
-                  ),
+  Widget _cells(List<Widget> cells) => Row(
+    children: [
+      for (var i = 0; i < cols.length; i++)
+        cols[i].width != null
+            ? SizedBox(
+                width: cols[i].width,
+                child: Align(alignment: cols[i].end ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart, child: cells[i]),
+              )
+            : Expanded(
+                flex: (cols[i].flex * 100).round(),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  child: Align(alignment: cols[i].end ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart, child: cells[i]),
                 ),
-      ]);
+              ),
+    ],
+  );
 
   @override
   Widget build(BuildContext context) {
     final c = context.c;
-    final body = Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Container(
-        color: c.card2,
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 13),
-        child: _cells([
-          for (final col in cols)
-            Text(col.label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: c.mut, fontWeight: FontWeight.w600)),
-        ]),
-      ),
-      for (var i = 0; i < rows.length; i++)
-        Hover(
-          onTap: rows[i].onTap,
-          pressScale: 1,
-          cursor: rows[i].onTap != null ? SystemMouseCursors.click : SystemMouseCursors.basic,
-          builder: (context, h) => Container(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 11),
-            decoration: BoxDecoration(color: h ? c.rowHover : null, border: Border(top: BorderSide(color: c.line))),
-            child: DefaultTextStyle.merge(style: const TextStyle(fontSize: 14.5), child: _cells(rows[i].cells)),
-          ),
+    final body = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Container(
+          color: c.card2,
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 13),
+          child: _cells([
+            for (final col in cols)
+              Text(
+                col.label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 12.5, color: c.mut, fontWeight: FontWeight.w600),
+              ),
+          ]),
         ),
-    ]);
+        for (var i = 0; i < rows.length; i++)
+          Hover(
+            onTap: rows[i].onTap,
+            pressScale: 1,
+            cursor: rows[i].onTap != null ? SystemMouseCursors.click : SystemMouseCursors.basic,
+            builder: (context, h) => Container(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 11),
+              decoration: BoxDecoration(
+                color: h ? c.rowHover : null,
+                border: Border(top: BorderSide(color: c.line)),
+              ),
+              child: DefaultTextStyle.merge(style: const TextStyle(fontSize: 14.5), child: _cells(rows[i].cells)),
+            ),
+          ),
+      ],
+    );
     return Container(
       clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(color: c.card, borderRadius: BorderRadius.circular(18), border: Border.all(color: c.line), boxShadow: c.shadow),
+      decoration: BoxDecoration(
+        color: c.card,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: c.line),
+        boxShadow: c.shadow,
+      ),
       child: minWidth > 0
           ? LayoutBuilder(
               builder: (context, cs) => cs.maxWidth >= minWidth
                   ? body
-                  : SingleChildScrollView(scrollDirection: Axis.horizontal, child: SizedBox(width: minWidth, child: body)),
+                  : SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: SizedBox(width: minWidth, child: body),
+                    ),
             )
           : body,
     );
@@ -1010,8 +1211,12 @@ class Mut extends StatelessWidget {
   final double size;
   final int maxLines;
   @override
-  Widget build(BuildContext context) =>
-      Text(text, maxLines: maxLines, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: size, color: context.c.mut));
+  Widget build(BuildContext context) => Text(
+    text,
+    maxLines: maxLines,
+    overflow: TextOverflow.ellipsis,
+    style: TextStyle(fontSize: size, color: context.c.mut),
+  );
 }
 
 /// "View details →" underlined link.
@@ -1024,18 +1229,23 @@ class ViewDetails extends StatelessWidget {
     final c = context.c;
     return Hover(
       onTap: onTap,
-      builder: (context, h) => Row(mainAxisSize: MainAxisSize.min, children: [
-        Text(label,
+      builder: (context, h) => Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            label,
             style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w600,
               color: c.ink,
               decoration: TextDecoration.underline,
               decorationColor: h ? c.ink : c.line2,
-            )),
-        const SizedBox(width: 6),
-        MzIcon('arrow', size: 14, color: c.ink, flip: true),
-      ]),
+            ),
+          ),
+          const SizedBox(width: 6),
+          AoIcon('arrow', size: 14, color: c.ink, flip: true),
+        ],
+      ),
     );
   }
 }
@@ -1052,14 +1262,24 @@ class Trend extends StatelessWidget {
     final p = ((cur - prev) / prev * 1000).round() / 10;
     final up = p >= 0;
     final col = up ? c.ok : c.red;
-    return Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 5, children: [
-      Row(mainAxisSize: MainAxisSize.min, children: [
-        MzIcon(up ? 'trup' : 'trdn', size: 15, stroke: 2.2, color: col),
-        const SizedBox(width: 4),
-        Text('${p.abs()}%', style: TextStyle(color: col, fontWeight: FontWeight.w600, fontSize: 12.5, fontFeatures: tabular)),
-      ]),
-      Text(up ? upText : downText, style: TextStyle(fontSize: 12.5, color: c.mut)),
-    ]);
+    return Wrap(
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: 5,
+      children: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AoIcon(up ? 'trup' : 'trdn', size: 15, stroke: 2.2, color: col),
+            const SizedBox(width: 4),
+            Text(
+              '${p.abs()}%',
+              style: TextStyle(color: col, fontWeight: FontWeight.w600, fontSize: 12.5, fontFeatures: tabular),
+            ),
+          ],
+        ),
+        Text(up ? upText : downText, style: TextStyle(fontSize: 12.5, color: c.mut)),
+      ],
+    );
   }
 }
 
@@ -1079,31 +1299,53 @@ class KpiCard extends StatelessWidget {
     final c = context.c;
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 18, 20, 18),
-      decoration: BoxDecoration(color: c.card, borderRadius: BorderRadius.circular(20), border: Border.all(color: c.line), boxShadow: c.shadow),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-        Row(children: [
-          Container(
-            width: 42,
-            height: 42,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(shape: BoxShape.circle, color: c.card, border: Border.all(color: c.line2)),
-            child: MzIcon(icon, size: 19, color: c.ink2),
+      decoration: BoxDecoration(
+        color: c.card,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: c.line),
+        boxShadow: c.shadow,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 42,
+                height: 42,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: c.card,
+                  border: Border.all(color: c.line2),
+                ),
+                child: AoIcon(icon, size: 19, color: c.ink2),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(
+                    value,
+                    style: TextStyle(fontSize: 30, fontWeight: FontWeight.w800, letterSpacing: -.9, height: 1.1, fontFeatures: tabular),
+                  ),
+                ),
+              ),
+            ],
           ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: AlignmentDirectional.centerStart,
-              child: Text(value, style: TextStyle(fontSize: 30, fontWeight: FontWeight.w800, letterSpacing: -.9, height: 1.1, fontFeatures: tabular)),
+          const SizedBox(height: 12),
+          Text(label, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, letterSpacing: -.15)),
+          if (sub != null) Padding(padding: const EdgeInsets.only(top: 3), child: sub!),
+          if (subText != null && subText!.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 3), child: Mut(subText!, size: 12.5)),
+          if (onDetails != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 10),
+              child: ViewDetails(detailsLabel ?? '', onTap: onDetails!),
             ),
-          ),
-        ]),
-        const SizedBox(height: 12),
-        Text(label, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, letterSpacing: -.15)),
-        if (sub != null) Padding(padding: const EdgeInsets.only(top: 3), child: sub!),
-        if (subText != null && subText!.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 3), child: Mut(subText!, size: 12.5)),
-        if (onDetails != null) Padding(padding: const EdgeInsets.only(top: 10), child: ViewDetails(detailsLabel ?? '', onTap: onDetails!)),
-      ]),
+        ],
+      ),
     );
   }
 }
@@ -1124,10 +1366,12 @@ class Gap extends StatelessWidget {
   final CrossAxisAlignment cross;
   @override
   Widget build(BuildContext context) => Column(
-        crossAxisAlignment: cross,
-        mainAxisSize: MainAxisSize.min,
-        children: [for (var i = 0; i < children.length; i++) ...[if (i > 0) SizedBox(height: gap), children[i]]],
-      );
+    crossAxisAlignment: cross,
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      for (var i = 0; i < children.length; i++) ...[if (i > 0) SizedBox(height: gap), children[i]],
+    ],
+  );
 }
 
 /// Row with gaps.
@@ -1139,8 +1383,10 @@ class HGap extends StatelessWidget {
   final MainAxisAlignment main;
   @override
   Widget build(BuildContext context) => Row(
-        crossAxisAlignment: cross,
-        mainAxisAlignment: main,
-        children: [for (var i = 0; i < children.length; i++) ...[if (i > 0) SizedBox(width: gap), children[i]]],
-      );
+    crossAxisAlignment: cross,
+    mainAxisAlignment: main,
+    children: [
+      for (var i = 0; i < children.length; i++) ...[if (i > 0) SizedBox(width: gap), children[i]],
+    ],
+  );
 }

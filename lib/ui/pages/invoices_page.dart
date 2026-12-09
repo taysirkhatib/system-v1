@@ -32,14 +32,14 @@ class _InvoicesPageState extends ConsumerState<InvoicesPage> {
     final canSell = ref.watch(sessionProvider)?.can(Perm.sell) ?? false;
     return PageScaffold(
       view: 'invoices',
-      actions: [if (canSell) MzButton(label: t.newSale, icon: 'plus', kind: BtnKind.pri, onTap: () => goPage(context, 'pos'))],
+      actions: [if (canSell) AoButton(label: t.newSale, icon: 'plus', kind: BtnKind.pri, onTap: () => goPage(context, 'pos'))],
       children: [
         Wrap(alignment: WrapAlignment.spaceBetween, runSpacing: 10, spacing: 16, children: [
           ChipRow(children: [
-            for (final (k, l) in [('today', t.today), ('7', t.d7), ('30', t.d30), ('all', t.all)]) MzChip(l, on: range == k, onTap: () => setState(() => range = k)),
+            for (final (k, l) in [('today', t.today), ('7', t.d7), ('30', t.d30), ('all', t.all)]) AoChip(l, on: range == k, onTap: () => setState(() => range = k)),
           ]),
           ChipRow(children: [
-            for (final k in ['all', 'paid', 'partial', 'unpaid']) MzChip(trKey(t, k), on: st == k, onTap: () => setState(() => st = k)),
+            for (final k in ['all', 'paid', 'partial', 'unpaid']) AoChip(trKey(t, k), on: st == k, onTap: () => setState(() => st = k)),
           ]),
         ]),
         SearchBox(hint: t.searchInv, onChanged: (v) => setState(() => q = v)),
@@ -56,20 +56,20 @@ class _InvoicesPageState extends ConsumerState<InvoicesPage> {
             if (ls.isEmpty)
               EmptyState('receipt', t.noInv)
             else
-              MzTable(
+              AoTable(
                 minWidth: 900,
                 cols: [
-                  MzCol(t.invNo, width: 110),
-                  MzCol(t.date, width: 130),
-                  MzCol(t.customer, flex: 1.2),
-                  MzCol(t.items, flex: 2),
-                  MzCol(t.total, end: true, width: 100),
-                  MzCol(t.paid, end: true, width: 100),
-                  MzCol(t.status, width: 110),
+                  AoCol(t.invNo, width: 110),
+                  AoCol(t.date, width: 130),
+                  AoCol(t.customer, flex: 1.2),
+                  AoCol(t.items, flex: 2),
+                  AoCol(t.total, end: true, width: 100),
+                  AoCol(t.paid, end: true, width: 100),
+                  AoCol(t.status, width: 110),
                 ],
                 rows: [
                   for (final v in ls.take(150))
-                    MzRow(onTap: () => showInvoice(context, v.id), [
+                    AoRow(onTap: () => showInvoice(context, v.id), [
                       Text(v.inv.number, style: const TextStyle(fontWeight: FontWeight.w700)),
                       Text(f.dateTime(v.inv.date), style: const TextStyle(fontFeatures: tabular)),
                       Text(v.cust?.name ?? t.walkin, maxLines: 1, overflow: TextOverflow.ellipsis),

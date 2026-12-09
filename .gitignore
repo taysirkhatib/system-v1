@@ -44,8 +44,9 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
-# Mizan: never commit signing keys, issued-key logs, backups or installer output
+# AtreaOS: never commit signing keys, issued-key logs, backups or installer output
 keypair.json
 issued.csv
+*.aosb
 *.mzb
 /installer/Output/

@@ -140,17 +140,17 @@ class _PayDialogState extends ConsumerState<_PayDialog> {
               Field(
                 t.amount,
                 hint: currency == 'LBP' ? '= ${f.money(value)} · ${t.rateLine(Fmt.group(s.rate))}' : (s.showLbp ? f.lbp(value) : null),
-                child: MzInput(controller: amt, number: true, decimal: currency == 'USD', suffix: currency == 'USD' ? s.cur : f.lbpUnit, autofocus: true, onChanged: (_) => setState(() {}), onSubmitted: (_) => _save()),
+                child: AoInput(controller: amt, number: true, decimal: currency == 'USD', suffix: currency == 'USD' ? s.cur : f.lbpUnit, autofocus: true, onChanged: (_) => setState(() {}), onSubmitted: (_) => _save()),
               ),
               Wrap(spacing: 8, runSpacing: 8, children: [
-                MzChip('${t.full} · ${f.money(d)}', onTap: () => _fill(d)),
-                MzChip('${t.half} · ${f.money(d ~/ 2)}', onTap: () => _fill(d ~/ 2)),
+                AoChip('${t.full} · ${f.money(d)}', onTap: () => _fill(d)),
+                AoChip('${t.half} · ${f.money(d ~/ 2)}', onTap: () => _fill(d ~/ 2)),
               ]),
               if (widget.kind == 'cust' || widget.kind == 'sup') Text(t.fifoHint, style: TextStyle(fontSize: 12.5, color: c.mut)),
             ],
       actions: [
-        MzButton(label: t.cancel, onTap: () => Navigator.pop(context)),
-        MzButton(label: t.recordPay, icon: 'check', kind: BtnKind.ok, onTap: busy || d == null ? null : _save),
+        AoButton(label: t.cancel, onTap: () => Navigator.pop(context)),
+        AoButton(label: t.recordPay, icon: 'check', kind: BtnKind.ok, onTap: busy || d == null ? null : _save),
       ],
     );
   }

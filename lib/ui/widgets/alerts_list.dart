@@ -22,7 +22,7 @@ class AlertsList extends ConsumerWidget {
         if (a.length > limit)
           Padding(
             padding: const EdgeInsets.only(top: 10),
-            child: Center(child: MzButton(label: '${t.viewAll} · ${a.length}', size: BtnSize.sm, onTap: () => showAlertsDialog(context))),
+            child: Center(child: AoButton(label: '${t.viewAll} · ${a.length}', size: BtnSize.sm, onTap: () => showAlertsDialog(context))),
           ),
       ]);
     });
@@ -35,7 +35,7 @@ class AlertsList extends ConsumerWidget {
         return ListRow(first: first, children: [
           const ToneIcon('clock', tone: 'red'),
           TitleSub(t.lateRes(r.r.number, r.cust?.name ?? ''), '${t.wasDue} ${relTime(context, f, r.r.dueAt)}'),
-          MzButton(label: t.notify, icon: 'wa', size: BtnSize.sm, kind: BtnKind.wa, onTap: () => sendWhatsApp(context, ref, r.cust?.phone ?? '', resMessage(ref, context, r))),
+          AoButton(label: t.notify, icon: 'wa', size: BtnSize.sm, kind: BtnKind.wa, onTap: () => sendWhatsApp(context, ref, r.cust?.phone ?? '', resMessage(ref, context, r))),
         ]);
       case 'stock':
         final i = a.item!;
@@ -44,13 +44,13 @@ class AlertsList extends ConsumerWidget {
         return ListRow(first: first, children: [
           const ToneIcon('box', tone: 'amber'),
           TitleSub(i.name(ar), sub),
-          if (s?.can(Perm.purchases) ?? false) MzButton(label: t.reorder, icon: 'truck', size: BtnSize.sm, onTap: () => showNewPurchase(context, itemId: i.id)),
+          if (s?.can(Perm.purchases) ?? false) AoButton(label: t.reorder, icon: 'truck', size: BtnSize.sm, onTap: () => showNewPurchase(context, itemId: i.id)),
         ]);
       default:
         return ListRow(first: first, children: [
           const ToneIcon('wallet', tone: 'blue'),
           TitleSub(t.oweSup(a.supplier!.name), f.money(a.balance)),
-          if (s?.can(Perm.payments) ?? false) MzButton(label: t.paySup, size: BtnSize.sm, onTap: () => showPay(context, 'sup', a.supplier!.id)),
+          if (s?.can(Perm.payments) ?? false) AoButton(label: t.paySup, size: BtnSize.sm, onTap: () => showPay(context, 'sup', a.supplier!.id)),
         ]);
     }
   }

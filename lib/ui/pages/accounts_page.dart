@@ -82,7 +82,7 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
                   child: SearchBox(hint: t.searchP, onChanged: (v) => setState(() => q = v)),
                 ),
                 const SizedBox(width: 10),
-                MzButton(label: isC ? t.addCust : t.addSup, icon: 'plus', onTap: () => showPartyEditor(context, isC)),
+                AoButton(label: isC ? t.addCust : t.addSup, icon: 'plus', onTap: () => showPartyEditor(context, isC)),
               ],
             ),
           ],
@@ -126,7 +126,7 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
                                   ),
                                 ),
                                 const SizedBox(width: 6),
-                                MzButton(
+                                AoButton(
                                   icon: 'edit',
                                   size: BtnSize.sm,
                                   kind: BtnKind.ghost,
@@ -159,9 +159,9 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
                         spacing: 8,
                         runSpacing: 8,
                         children: [
-                          MzButton(label: t.statement, icon: 'file', size: BtnSize.sm, onTap: () => showStatement(context, isC, p.id)),
+                          AoButton(label: t.statement, icon: 'file', size: BtnSize.sm, onTap: () => showStatement(context, isC, p.id)),
                           if (p.balance > 0 && canPay)
-                            MzButton(
+                            AoButton(
                               label: isC ? t.receive : t.paySup,
                               icon: 'wallet',
                               size: BtnSize.sm,
@@ -169,7 +169,7 @@ class _AccountsPageState extends ConsumerState<AccountsPage> {
                               onTap: () => showPay(context, isC ? 'cust' : 'sup', p.id),
                             ),
                           if (isC && p.balance > 0 && p.phone.isNotEmpty)
-                            MzButton(
+                            AoButton(
                               icon: 'wa',
                               size: BtnSize.sm,
                               kind: BtnKind.wa,
@@ -249,17 +249,17 @@ class _Statement extends ConsumerWidget {
         else if (ev.isEmpty)
           EmptyState('file', t.noItems)
         else
-          MzTable(
+          AoTable(
             cols: [
-              MzCol(t.date, width: 80),
-              MzCol(t.items, flex: 2),
-              MzCol(t.debit, end: true, width: 100),
-              MzCol(t.creditCol, end: true, width: 100),
-              MzCol(t.balance, end: true, width: 110),
+              AoCol(t.date, width: 80),
+              AoCol(t.items, flex: 2),
+              AoCol(t.debit, end: true, width: 100),
+              AoCol(t.creditCol, end: true, width: 100),
+              AoCol(t.balance, end: true, width: 110),
             ],
             rows: [
               for (final e in shown)
-                MzRow(
+                AoRow(
                   onTap: isCustomer && e.docId != null
                       ? () {
                           Navigator.pop(context);
@@ -279,9 +279,9 @@ class _Statement extends ConsumerWidget {
       ],
       actions: [
         if ((party?.phone ?? '').isNotEmpty)
-          MzButton(label: t.sendStmt, icon: 'wa', kind: BtnKind.wa, onTap: () => sendWhatsApp(context, ref, party!.phone, text)),
+          AoButton(label: t.sendStmt, icon: 'wa', kind: BtnKind.wa, onTap: () => sendWhatsApp(context, ref, party!.phone, text)),
         if (bal > 0 && canPay)
-          MzButton(
+          AoButton(
             label: isCustomer ? t.receive : t.paySup,
             icon: 'wallet',
             kind: BtnKind.pri,
@@ -322,15 +322,15 @@ Future<void> showPartyEditor(BuildContext context, bool isCustomer, {PartyView? 
         return DialogShell(
           title: party != null ? '${t.edit} · ${party.name}' : (isCustomer ? t.addCust : t.addSup),
           body: [
-            Field(t.name, child: MzInput(controller: name, autofocus: true)),
+            Field(t.name, child: AoInput(controller: name, autofocus: true)),
             Field(
               t.phone,
-              child: MzInput(controller: phone, dir: TextDirection.ltr, onSubmitted: (_) => save()),
+              child: AoInput(controller: phone, dir: TextDirection.ltr, onSubmitted: (_) => save()),
             ),
           ],
           actions: [
-            MzButton(label: t.cancel, onTap: () => Navigator.pop(ctx)),
-            MzButton(label: t.save, icon: 'check', kind: BtnKind.pri, onTap: save),
+            AoButton(label: t.cancel, onTap: () => Navigator.pop(ctx)),
+            AoButton(label: t.save, icon: 'check', kind: BtnKind.pri, onTap: save),
           ],
         );
       },

@@ -22,16 +22,16 @@ import 'shell/shell.dart';
 final routerProvider = Provider<GoRouter>((ref) {
   final gate = ref.watch(gateProvider.notifier);
   Widget page(String view, GoRouterState s) => switch (view) {
-        'dashboard' => const DashboardPage(),
-        'pos' => const PosPage(),
-        'reservations' => ReservationsPage(tab: s.uri.queryParameters['tab'], q: s.uri.queryParameters['q']),
-        'invoices' => InvoicesPage(range: s.uri.queryParameters['range']),
-        'purchases' => const PurchasesPage(),
-        'accounts' => AccountsPage(statementFor: s.uri.queryParameters['stmt']),
-        'inventory' => const InventoryPage(),
-        'reports' => const ReportsPage(),
-        _ => const SettingsPage(),
-      };
+    'dashboard' => const DashboardPage(),
+    'pos' => const PosPage(),
+    'reservations' => ReservationsPage(tab: s.uri.queryParameters['tab'], q: s.uri.queryParameters['q']),
+    'invoices' => InvoicesPage(range: s.uri.queryParameters['range']),
+    'purchases' => const PurchasesPage(),
+    'accounts' => AccountsPage(statementFor: s.uri.queryParameters['stmt']),
+    'inventory' => const InventoryPage(),
+    'reports' => const ReportsPage(),
+    _ => const SettingsPage(),
+  };
   return GoRouter(
     initialLocation: '/dashboard',
     refreshListenable: gate,
@@ -41,15 +41,26 @@ final routerProvider = Provider<GoRouter>((ref) {
       if (!gate.hasUsers) return loc == '/setup' ? null : '/setup';
       final s = gate.session;
       if (s == null) return loc == '/login' ? null : '/login';
-      if (loc == '/activate' || loc == '/setup' || loc == '/login') return '/dashboard';
+      // Someone without Home (or any page they may not open) goes to their first allowed page.
+      final home = pagePaths[s.home] ?? '/settings';
+      if (loc == '/activate' || loc == '/setup' || loc == '/login') return home;
       final view = viewForPath(loc);
-      if (view != null && !s.canPage(view)) return '/dashboard';
+      if (view != null && !s.canPage(view)) return home;
       return null;
     },
     routes: [
-      GoRoute(path: '/activate', pageBuilder: (c, s) => const NoTransitionPage(child: ActivationPage())),
-      GoRoute(path: '/setup', pageBuilder: (c, s) => const NoTransitionPage(child: SetupPage())),
-      GoRoute(path: '/login', pageBuilder: (c, s) => const NoTransitionPage(child: LoginPage())),
+      GoRoute(
+        path: '/activate',
+        pageBuilder: (c, s) => const NoTransitionPage(child: ActivationPage()),
+      ),
+      GoRoute(
+        path: '/setup',
+        pageBuilder: (c, s) => const NoTransitionPage(child: SetupPage()),
+      ),
+      GoRoute(
+        path: '/login',
+        pageBuilder: (c, s) => const NoTransitionPage(child: LoginPage()),
+      ),
       ShellRoute(
         builder: (c, s, child) => AppShell(view: viewForPath(s.matchedLocation) ?? 'dashboard', child: child),
         routes: [
@@ -64,8 +75,8 @@ final routerProvider = Provider<GoRouter>((ref) {
   );
 });
 
-class MizanApp extends ConsumerWidget {
-  const MizanApp({super.key});
+class AtreaOSApp extends ConsumerWidget {
+  const AtreaOSApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -74,13 +85,24 @@ class MizanApp extends ConsumerWidget {
     final platformDark = MediaQuery.platformBrightnessOf(context) == Brightness.dark;
     final dark = s.theme == 'dark' || (s.theme == 'auto' && platformDark);
     return MaterialApp.router(
-      title: 'Mizan',
+      title: 'AtreaOS',
       debugShowCheckedModeBanner: false,
       routerConfig: router,
       locale: Locale(s.ar ? 'ar' : 'en'),
       supportedLocales: S.supportedLocales,
-      localizationsDelegates: const [S.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate, GlobalCupertinoLocalizations.delegate],
+      localizationsDelegates: const [
+        S.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
       theme: buildTheme(dark: dark, arabic: s.ar),
+      builder: s.ar
+          ? (context, child) => MediaQuery(
+              data: MediaQuery.of(context).copyWith(textScaler: ArabicTextScaler(MediaQuery.textScalerOf(context))),
+              child: child!,
+            )
+          : null,
     );
   }
 }

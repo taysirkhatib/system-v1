@@ -1,4 +1,4 @@
-// GENERATED from design/mizan-design-preview7.html by the conversion script. Stroke icons, 24x24.
+// GENERATED from design/atreaos-design-preview7.html by the conversion script. Stroke icons, 24x24.
 // ignore_for_file: lines_longer_than_80_chars
 
 const Map<String, String> kIconPaths = {

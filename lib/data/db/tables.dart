@@ -27,6 +27,10 @@ class Users extends Table with SyncColumns {
   TextColumn get passwordHash => text()();
   TextColumn get pinHash => text().nullable()();
   TextColumn get roleId => text()();
+
+  /// What this person may open and do (Perm keys, comma separated), set by the owner for each
+  /// employee. Null: use the role's list (accounts made before version 2).
+  TextColumn get permissions => text().nullable()();
   BoolColumn get active => boolean().withDefault(const Constant(true))();
   DateTimeColumn get lastLoginAt => dateTime().nullable()();
 }
@@ -152,7 +156,8 @@ class Reservations extends Table with SyncColumns {
   TextColumn get customerId => text()();
   DateTimeColumn get dueAt => dateTime()();
 
-  /// pending, preparing, ready, collected, cancelled
+  /// pending (open), collected (handed over) or cancelled. Older versions also used preparing and
+  /// ready; those count as open.
   TextColumn get status => text().withDefault(const Constant('pending'))();
   IntColumn get totalCents => integer()();
   IntColumn get paidCents => integer().withDefault(const Constant(0))();

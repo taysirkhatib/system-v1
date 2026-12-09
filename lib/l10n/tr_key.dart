@@ -40,22 +40,38 @@ String trKey(S t, String key) {
       return t.address;
     case 'adjust':
       return t.adjust;
+    case 'adjustShort':
+      return t.adjustShort;
     case 'alerts':
       return t.alerts;
     case 'all':
       return t.all;
+    case 'allCats':
+      return t.allCats;
     case 'allGood':
       return t.allGood;
+    case 'allRes':
+      return t.allRes;
+    case 'allSaved':
+      return t.allSaved;
+    case 'alsoAllowed':
+      return t.alsoAllowed;
     case 'amount':
       return t.amount;
     case 'app':
       return t.app;
+    case 'arVersion':
+      return t.arVersion;
+    case 'atGlance':
+      return t.atGlance;
     case 'attSub':
       return t.attSub;
     case 'auto':
       return t.auto;
     case 'avail':
       return t.avail;
+    case 'avgSale':
+      return t.avgSale;
     case 'backspace':
       return t.backspace;
     case 'backup':
@@ -76,12 +92,20 @@ String trKey(S t, String key) {
       return t.balance;
     case 'beef':
       return t.beef;
+    case 'bestDay':
+      return t.bestDay;
     case 'bestOf':
       return t.bestOf;
+    case 'bestToday':
+      return t.bestToday;
     case 'billTo':
       return t.billTo;
+    case 'busiestHour':
+      return t.busiestHour;
     case 'byAmount':
       return t.byAmount;
+    case 'byCategory':
+      return t.byCategory;
     case 'byKg':
       return t.byKg;
     case 'byPc':
@@ -122,6 +146,8 @@ String trKey(S t, String key) {
       return t.chicken;
     case 'chooseCust':
       return t.chooseCust;
+    case 'chooseItems':
+      return t.chooseItems;
     case 'chooseSup':
       return t.chooseSup;
     case 'clear':
@@ -158,10 +184,16 @@ String trKey(S t, String key) {
       return t.credit;
     case 'creditCol':
       return t.creditCol;
+    case 'curRate':
+      return t.curRate;
     case 'curSym':
       return t.curSym;
+    case 'currentSale':
+      return t.currentSale;
     case 'custOwe':
       return t.custOwe;
+    case 'custServed':
+      return t.custServed;
     case 'customer':
       return t.customer;
     case 'customers':
@@ -172,6 +204,10 @@ String trKey(S t, String key) {
       return t.d7;
     case 'daily':
       return t.daily;
+    case 'dangerHelp':
+      return t.dangerHelp;
+    case 'dangerZone':
+      return t.dangerZone;
     case 'dark':
       return t.dark;
     case 'darkMode':
@@ -186,6 +222,10 @@ String trKey(S t, String key) {
       return t.debit;
     case 'debt':
       return t.debt;
+    case 'deleteInv':
+      return t.deleteInv;
+    case 'deleteInvRes':
+      return t.deleteInvRes;
     case 'deleteItem':
       return t.deleteItem;
     case 'deleteItemQ':
@@ -194,8 +234,12 @@ String trKey(S t, String key) {
       return t.deposit;
     case 'disabled':
       return t.disabled;
+    case 'discGiven':
+      return t.discGiven;
     case 'discount':
       return t.discount;
+    case 'dollarRate':
+      return t.dollarRate;
     case 'done':
       return t.done;
     case 'downFrom':
@@ -208,6 +252,8 @@ String trKey(S t, String key) {
       return t.driveConnected;
     case 'driveDisconnect':
       return t.driveDisconnect;
+    case 'driveHelp':
+      return t.driveHelp;
     case 'driveNotSet':
       return t.driveNotSet;
     case 'driveUploaded':
@@ -216,6 +262,8 @@ String trKey(S t, String key) {
       return t.driveWait;
     case 'dueAmt':
       return t.dueAmt;
+    case 'dueLabel':
+      return t.dueLabel;
     case 'dueToday':
       return t.dueToday;
     case 'edit':
@@ -232,8 +280,14 @@ String trKey(S t, String key) {
       return t.edition;
     case 'emptyCart':
       return t.emptyCart;
+    case 'enVersion':
+      return t.enVersion;
+    case 'enterHint':
+      return t.enterHint;
     case 'enterQty':
       return t.enterQty;
+    case 'errDetails':
+      return t.errDetails;
     case 'errorT':
       return t.errorT;
     case 'exact':
@@ -244,8 +298,12 @@ String trKey(S t, String key) {
       return t.fifoHint;
     case 'first150':
       return t.first150;
+    case 'firstName':
+      return t.firstName;
     case 'footer':
       return t.footer;
+    case 'footerHelp':
+      return t.footerHelp;
     case 'fromRes':
       return t.fromRes;
     case 'full':
@@ -262,26 +320,46 @@ String trKey(S t, String key) {
       return t.g_sys;
     case 'ge':
       return t.ge;
+    case 'genSub':
+      return t.genSub;
     case 'gm':
       return t.gm;
+    case 'grpCustomers':
+      return t.grpCustomers;
+    case 'grpMoney':
+      return t.grpMoney;
+    case 'grpSafety':
+      return t.grpSafety;
+    case 'grpShop':
+      return t.grpShop;
     case 'half':
       return t.half;
+    case 'handedOver':
+      return t.handedOver;
     case 'handover':
       return t.handover;
     case 'handoverTitle':
       return t.handoverTitle;
     case 'hoConfirm':
       return t.hoConfirm;
+    case 'inCart':
+      return t.inCart;
     case 'inDrawer':
       return t.inDrawer;
     case 'inLbp':
       return t.inLbp;
     case 'inStock':
       return t.inStock;
+    case 'insertT':
+      return t.insertT;
+    case 'invDeleted':
+      return t.invDeleted;
     case 'invNo':
       return t.invNo;
     case 'invTitle':
       return t.invTitle;
+    case 'invUpdated':
+      return t.invUpdated;
     case 'inventory':
       return t.inventory;
     case 'invoices':
@@ -300,10 +378,14 @@ String trKey(S t, String key) {
       return t.itemsCount;
     case 'kg':
       return t.kg;
+    case 'kgPerSale':
+      return t.kgPerSale;
     case 'kgSold':
       return t.kgSold;
     case 'lamb':
       return t.lamb;
+    case 'langHelp':
+      return t.langHelp;
     case 'langTheme':
       return t.langTheme;
     case 'language':
@@ -314,10 +396,14 @@ String trKey(S t, String key) {
       return t.lastAct;
     case 'lastBackup':
       return t.lastBackup;
+    case 'lastName':
+      return t.lastName;
     case 'later':
       return t.later;
     case 'lbp':
       return t.lbp;
+    case 'lbpHelp':
+      return t.lbpHelp;
     case 'left':
       return t.left;
     case 'licInvalid':
@@ -328,6 +414,8 @@ String trKey(S t, String key) {
       return t.licenseKey;
     case 'licenseT':
       return t.licenseT;
+    case 'licensedTo':
+      return t.licensedTo;
     case 'light':
       return t.light;
     case 'lightMode':
@@ -364,10 +452,20 @@ String trKey(S t, String key) {
       return t.nameAr;
     case 'nameEn':
       return t.nameEn;
+    case 'navReceipts':
+      return t.navReceipts;
+    case 'navTax':
+      return t.navTax;
     case 'needCust':
       return t.needCust;
+    case 'needFirst':
+      return t.needFirst;
+    case 'needLine':
+      return t.needLine;
     case 'needName':
       return t.needName;
+    case 'needPage':
+      return t.needPage;
     case 'needUsername':
       return t.needUsername;
     case 'never':
@@ -382,10 +480,16 @@ String trKey(S t, String key) {
       return t.newRes;
     case 'newSale':
       return t.newSale;
+    case 'newSaleT':
+      return t.newSaleT;
     case 'newStock':
       return t.newStock;
     case 'newSup':
       return t.newSup;
+    case 'newTotal':
+      return t.newTotal;
+    case 'noBackupYet':
+      return t.noBackupYet;
     case 'noBackups':
       return t.noBackups;
     case 'noData':
@@ -400,52 +504,88 @@ String trKey(S t, String key) {
       return t.noPermission;
     case 'noPhone':
       return t.noPhone;
+    case 'noPickups':
+      return t.noPickups;
     case 'noPrinter':
       return t.noPrinter;
     case 'noRes':
       return t.noRes;
+    case 'noSalesYet':
+      return t.noSalesYet;
     case 'noWaste':
       return t.noWaste;
+    case 'nobodyOwes':
+      return t.nobodyOwes;
+    case 'notConnected':
+      return t.notConnected;
+    case 'notSet':
+      return t.notSet;
     case 'notes':
       return t.notes;
     case 'nothingNow':
       return t.nothingNow;
+    case 'nothingToSettle':
+      return t.nothingToSettle;
     case 'notify':
       return t.notify;
+    case 'onBalance':
+      return t.onBalance;
     case 'openFolder':
       return t.openFolder;
     case 'openNow':
       return t.openNow;
     case 'openOrders':
       return t.openOrders;
+    case 'openRes':
+      return t.openRes;
+    case 'openResSub':
+      return t.openResSub;
     case 'openStock':
       return t.openStock;
+    case 'optional':
+      return t.optional;
+    case 'orWord':
+      return t.orWord;
     case 'other':
       return t.other;
+    case 'otherCat':
+      return t.otherCat;
     case 'outMsg':
       return t.outMsg;
     case 'overdue':
       return t.overdue;
+    case 'overview':
+      return t.overview;
     case 'owes':
       return t.owes;
+    case 'ownAccess':
+      return t.ownAccess;
     case 'owner':
       return t.owner;
+    case 'ownerAll':
+      return t.ownerAll;
     case 'ownerName':
       return t.ownerName;
     case 'ownerRoleNote':
       return t.ownerRoleNote;
     case 'pagesG':
       return t.pagesG;
+    case 'pagesTitle':
+      return t.pagesTitle;
     case 'paid':
       return t.paid;
     case 'paidLbp':
       return t.paidLbp;
     case 'paidNow':
       return t.paidNow;
+    case 'paidSoFar':
+      return t.paidSoFar;
     case 'paidUsd':
       return t.paidUsd;
     case 'paper':
       return t.paper;
+    case 'paperHelp':
+      return t.paperHelp;
     case 'partial':
       return t.partial;
     case 'partySaved':
@@ -484,8 +624,12 @@ String trKey(S t, String key) {
       return t.perm_backups;
     case 'perm_credit':
       return t.perm_credit;
+    case 'perm_dashboard':
+      return t.perm_dashboard;
     case 'perm_discount':
       return t.perm_discount;
+    case 'perm_editInvoices':
+      return t.perm_editInvoices;
     case 'perm_inventory':
       return t.perm_inventory;
     case 'perm_invoices':
@@ -506,8 +650,26 @@ String trKey(S t, String key) {
       return t.perm_users;
     case 'permissions':
       return t.permissions;
+    case 'ph_balance':
+      return t.ph_balance;
+    case 'ph_due':
+      return t.ph_due;
+    case 'ph_id':
+      return t.ph_id;
+    case 'ph_items':
+      return t.ph_items;
+    case 'ph_name':
+      return t.ph_name;
+    case 'ph_remaining':
+      return t.ph_remaining;
+    case 'ph_shop':
+      return t.ph_shop;
+    case 'ph_total':
+      return t.ph_total;
     case 'phone':
       return t.phone;
+    case 'phoneHelp':
+      return t.phoneHelp;
     case 'pickBackup':
       return t.pickBackup;
     case 'pickDay':
@@ -528,6 +690,12 @@ String trKey(S t, String key) {
       return t.plu;
     case 'pos':
       return t.pos;
+    case 'preAll':
+      return t.preAll;
+    case 'preCashier':
+      return t.preCashier;
+    case 'preManager':
+      return t.preManager;
     case 'prep':
       return t.prep;
     case 'prepSub':
@@ -536,18 +704,30 @@ String trKey(S t, String key) {
       return t.prepTitle;
     case 'preview':
       return t.preview;
+    case 'previewCap':
+      return t.previewCap;
+    case 'previewHelp':
+      return t.previewHelp;
     case 'price':
       return t.price;
     case 'print':
       return t.print;
     case 'printNote':
       return t.printNote;
+    case 'printerHelp':
+      return t.printerHelp;
+    case 'printerL':
+      return t.printerL;
     case 'profit':
       return t.profit;
     case 'purList':
       return t.purList;
     case 'purMonth':
       return t.purMonth;
+    case 'purNone':
+      return t.purNone;
+    case 'purPick':
+      return t.purPick;
     case 'purSaved':
       return t.purSaved;
     case 'purchase':
@@ -572,8 +752,12 @@ String trKey(S t, String key) {
       return t.quick;
     case 'quickAct':
       return t.quickAct;
+    case 'quickFill':
+      return t.quickFill;
     case 'rate':
       return t.rate;
+    case 'rateHelp':
+      return t.rateHelp;
     case 'rateToday':
       return t.rateToday;
     case 'rateUpdated':
@@ -582,6 +766,8 @@ String trKey(S t, String key) {
       return t.readyPickup;
     case 'reason':
       return t.reason;
+    case 'receiptL':
+      return t.receiptL;
     case 'receiptS':
       return t.receiptS;
     case 'receive':
@@ -590,16 +776,22 @@ String trKey(S t, String key) {
       return t.receiveStock;
     case 'recent':
       return t.recent;
+    case 'recentBackups':
+      return t.recentBackups;
     case 'recentSub':
       return t.recentSub;
     case 'recordPay':
       return t.recordPay;
+    case 'refundL':
+      return t.refundL;
     case 'remaining':
       return t.remaining;
     case 'remainingLbp':
       return t.remainingLbp;
     case 'remind':
       return t.remind;
+    case 'remindShort':
+      return t.remindShort;
     case 'remove':
       return t.remove;
     case 'reorder':
@@ -618,12 +810,16 @@ String trKey(S t, String key) {
       return t.reserved;
     case 'reservedKg':
       return t.reservedKg;
+    case 'resetDefault':
+      return t.resetDefault;
     case 'resetDone':
       return t.resetDone;
     case 'resetQ':
       return t.resetQ;
     case 'resetSample':
       return t.resetSample;
+    case 'restoreBackup':
+      return t.restoreBackup;
     case 'restoreBad':
       return t.restoreBad;
     case 'restoreDone':
@@ -634,8 +830,30 @@ String trKey(S t, String key) {
       return t.restoreFile;
     case 'restoreQ':
       return t.restoreQ;
+    case 'restoreShort':
+      return t.restoreShort;
+    case 'revToday':
+      return t.revToday;
     case 'revenue':
       return t.revenue;
+    case 'rl_accounts':
+      return t.rl_accounts;
+    case 'rl_dashboard':
+      return t.rl_dashboard;
+    case 'rl_inventory':
+      return t.rl_inventory;
+    case 'rl_invoices':
+      return t.rl_invoices;
+    case 'rl_pos':
+      return t.rl_pos;
+    case 'rl_purchases':
+      return t.rl_purchases;
+    case 'rl_reports':
+      return t.rl_reports;
+    case 'rl_reservations':
+      return t.rl_reservations;
+    case 'rl_settings':
+      return t.rl_settings;
     case 'role':
       return t.role;
     case 'roleName':
@@ -660,6 +878,8 @@ String trKey(S t, String key) {
       return t.rt_ready;
     case 'rt_today':
       return t.rt_today;
+    case 'runLow':
+      return t.runLow;
     case 's_low':
       return t.s_low;
     case 's_ok':
@@ -672,6 +892,8 @@ String trKey(S t, String key) {
       return t.salesBy;
     case 'salesByDay':
       return t.salesByDay;
+    case 'salesCount':
+      return t.salesCount;
     case 'salesStats':
       return t.salesStats;
     case 'salesStatsSub':
@@ -680,6 +902,8 @@ String trKey(S t, String key) {
       return t.sample;
     case 'save':
       return t.save;
+    case 'saveChanges':
+      return t.saveChanges;
     case 'saveCsv':
       return t.saveCsv;
     case 'saved':
@@ -704,10 +928,14 @@ String trKey(S t, String key) {
       return t.sendStmt;
     case 'setCount':
       return t.setCount;
+    case 'setGeneral':
+      return t.setGeneral;
     case 'settings':
       return t.settings;
     case 'settled':
       return t.settled;
+    case 'setupRestoreHint':
+      return t.setupRestoreHint;
     case 'setupSub':
       return t.setupSub;
     case 'setupTitle':
@@ -716,6 +944,10 @@ String trKey(S t, String key) {
       return t.shop;
     case 'shopName':
       return t.shopName;
+    case 'shopNameHelp':
+      return t.shopNameHelp;
+    case 'shopSettingsPg':
+      return t.shopSettingsPg;
     case 'showLbp':
       return t.showLbp;
     case 'signIn':
@@ -728,12 +960,18 @@ String trKey(S t, String key) {
       return t.st_cancelled;
     case 'st_collected':
       return t.st_collected;
+    case 'st_open':
+      return t.st_open;
     case 'st_pending':
       return t.st_pending;
     case 'st_preparing':
       return t.st_preparing;
     case 'st_ready':
       return t.st_ready;
+    case 'startFailSub':
+      return t.startFailSub;
+    case 'startFailT':
+      return t.startFailT;
     case 'startPrep':
       return t.startPrep;
     case 'statement':
@@ -744,6 +982,8 @@ String trKey(S t, String key) {
       return t.statusNow;
     case 'stillOwed':
       return t.stillOwed;
+    case 'stockFine':
+      return t.stockFine;
     case 'stockLeft':
       return t.stockLeft;
     case 'stockSaved':
@@ -774,8 +1014,14 @@ String trKey(S t, String key) {
       return t.supplier;
     case 'suppliers':
       return t.suppliers;
+    case 'symHelp':
+      return t.symHelp;
+    case 'tabBooked':
+      return t.tabBooked;
     case 'tagline':
       return t.tagline;
+    case 'takeNow':
+      return t.takeNow;
     case 'taxS':
       return t.taxS;
     case 'templates':
@@ -786,8 +1032,12 @@ String trKey(S t, String key) {
       return t.thanks;
     case 'theme':
       return t.theme;
+    case 'themeHelp':
+      return t.themeHelp;
     case 'thermal':
       return t.thermal;
+    case 'thisPurchase':
+      return t.thisPurchase;
     case 'today':
       return t.today;
     case 'todaySales':
@@ -810,6 +1060,8 @@ String trKey(S t, String key) {
       return t.tpl_ready;
     case 'trend7':
       return t.trend7;
+    case 'tryAgain':
+      return t.tryAgain;
     case 'unit':
       return t.unit;
     case 'unitCost':
@@ -838,16 +1090,24 @@ String trKey(S t, String key) {
       return t.vat;
     case 'vatEnable':
       return t.vatEnable;
+    case 'vatHelp':
+      return t.vatHelp;
     case 'vatIncl':
       return t.vatIncl;
     case 'vatNo':
       return t.vatNo;
+    case 'vatNoHelp':
+      return t.vatNoHelp;
     case 'vatRate':
       return t.vatRate;
+    case 'vatRateL':
+      return t.vatRateL;
     case 'viewAll':
       return t.viewAll;
     case 'viewDetails':
       return t.viewDetails;
+    case 'vsPrev':
+      return t.vsPrev;
     case 'vsY':
       return t.vsY;
     case 'walkin':
@@ -864,6 +1124,8 @@ String trKey(S t, String key) {
       return t.weekly;
     case 'whatsapp':
       return t.whatsapp;
+    case 'whoOwes':
+      return t.whoOwes;
     case 'wrongLogin':
       return t.wrongLogin;
     case 'wrongPin':

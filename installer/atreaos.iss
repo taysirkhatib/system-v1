@@ -1,13 +1,13 @@
-; Inno Setup script for Mizan (Windows x64).
+; Inno Setup script for AtreaOS (Windows x64).
 ;
 ; 1. flutter build windows --release
-; 2. Open this file in Inno Setup 6 and press Compile (or: iscc installer\mizan.iss)
-; The installer is written to installer\Output\MizanSetup-<version>.exe
+; 2. Open this file in Inno Setup 6 and press Compile (or: iscc installer\atreaos.iss)
+; The installer is written to installer\Output\AtreaOSSetup-<version>.exe
 
-#define AppName "Mizan"
+#define AppName "AtreaOS"
 #define AppVersion "1.0.0"
-#define AppPublisher "Mizan"
-#define AppExe "mizan.exe"
+#define AppPublisher "Atrea"
+#define AppExe "atreaos.exe"
 #define BuildDir "..\build\windows\x64\runner\Release"
 
 [Setup]
@@ -21,7 +21,7 @@ DefaultDirName={autopf}\{#AppName}
 DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
 OutputDir=Output
-OutputBaseFilename=MizanSetup-{#AppVersion}
+OutputBaseFilename=AtreaOSSetup-{#AppVersion}
 SetupIconFile=..\windows\runner\resources\app_icon.ico
 UninstallDisplayIcon={app}\{#AppExe}
 Compression=lzma2/max
@@ -39,6 +39,12 @@ Name: "arabic"; MessagesFile: "compiler:Languages\Arabic.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
+
+[InstallDelete]
+; Left over from versions released under the first name, Mizan.
+Type: files; Name: "{app}\mizan.exe"
+Type: files; Name: "{group}\Mizan.lnk"
+Type: files; Name: "{autodesktop}\Mizan.lnk"
 
 [Files]
 Source: "{#BuildDir}\{#AppExe}"; DestDir: "{app}"; Flags: ignoreversion

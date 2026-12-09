@@ -1,10 +1,10 @@
 {
-  // Mizan runs on Windows (and later Android). It does not run in Chrome: the offline
+  // AtreaOS runs on Windows (and later Android). It does not run in Chrome: the offline
   // SQLite database needs native code that browsers do not have.
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Mizan (Windows)",
+      "name": "AtreaOS (Windows)",
       "request": "launch",
       "type": "dart",
       "program": "lib/main.dart",

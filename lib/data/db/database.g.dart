@@ -624,6 +624,17 @@ class $UsersTable extends Users with TableInfo<$UsersTable, User> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _permissionsMeta = const VerificationMeta(
+    'permissions',
+  );
+  @override
+  late final GeneratedColumn<String> permissions = GeneratedColumn<String>(
+    'permissions',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _activeMeta = const VerificationMeta('active');
   @override
   late final GeneratedColumn<bool> active = GeneratedColumn<bool>(
@@ -660,6 +671,7 @@ class $UsersTable extends Users with TableInfo<$UsersTable, User> {
     passwordHash,
     pinHash,
     roleId,
+    permissions,
     active,
     lastLoginAt,
   ];
@@ -746,6 +758,15 @@ class $UsersTable extends Users with TableInfo<$UsersTable, User> {
     } else if (isInserting) {
       context.missing(_roleIdMeta);
     }
+    if (data.containsKey('permissions')) {
+      context.handle(
+        _permissionsMeta,
+        permissions.isAcceptableOrUnknown(
+          data['permissions']!,
+          _permissionsMeta,
+        ),
+      );
+    }
     if (data.containsKey('active')) {
       context.handle(
         _activeMeta,
@@ -810,6 +831,10 @@ class $UsersTable extends Users with TableInfo<$UsersTable, User> {
         DriftSqlType.string,
         data['${effectivePrefix}role_id'],
       )!,
+      permissions: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}permissions'],
+      ),
       active: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
         data['${effectivePrefix}active'],
@@ -838,6 +863,10 @@ class User extends DataClass implements Insertable<User> {
   final String passwordHash;
   final String? pinHash;
   final String roleId;
+
+  /// What this person may open and do (Perm keys, comma separated), set by the owner for each
+  /// employee. Null: use the role's list (accounts made before version 2).
+  final String? permissions;
   final bool active;
   final DateTime? lastLoginAt;
   const User({
@@ -851,6 +880,7 @@ class User extends DataClass implements Insertable<User> {
     required this.passwordHash,
     this.pinHash,
     required this.roleId,
+    this.permissions,
     required this.active,
     this.lastLoginAt,
   });
@@ -871,6 +901,9 @@ class User extends DataClass implements Insertable<User> {
       map['pin_hash'] = Variable<String>(pinHash);
     }
     map['role_id'] = Variable<String>(roleId);
+    if (!nullToAbsent || permissions != null) {
+      map['permissions'] = Variable<String>(permissions);
+    }
     map['active'] = Variable<bool>(active);
     if (!nullToAbsent || lastLoginAt != null) {
       map['last_login_at'] = Variable<DateTime>(lastLoginAt);
@@ -894,6 +927,9 @@ class User extends DataClass implements Insertable<User> {
           ? const Value.absent()
           : Value(pinHash),
       roleId: Value(roleId),
+      permissions: permissions == null && nullToAbsent
+          ? const Value.absent()
+          : Value(permissions),
       active: Value(active),
       lastLoginAt: lastLoginAt == null && nullToAbsent
           ? const Value.absent()
@@ -917,6 +953,7 @@ class User extends DataClass implements Insertable<User> {
       passwordHash: serializer.fromJson<String>(json['passwordHash']),
       pinHash: serializer.fromJson<String?>(json['pinHash']),
       roleId: serializer.fromJson<String>(json['roleId']),
+      permissions: serializer.fromJson<String?>(json['permissions']),
       active: serializer.fromJson<bool>(json['active']),
       lastLoginAt: serializer.fromJson<DateTime?>(json['lastLoginAt']),
     );
@@ -935,6 +972,7 @@ class User extends DataClass implements Insertable<User> {
       'passwordHash': serializer.toJson<String>(passwordHash),
       'pinHash': serializer.toJson<String?>(pinHash),
       'roleId': serializer.toJson<String>(roleId),
+      'permissions': serializer.toJson<String?>(permissions),
       'active': serializer.toJson<bool>(active),
       'lastLoginAt': serializer.toJson<DateTime?>(lastLoginAt),
     };
@@ -951,6 +989,7 @@ class User extends DataClass implements Insertable<User> {
     String? passwordHash,
     Value<String?> pinHash = const Value.absent(),
     String? roleId,
+    Value<String?> permissions = const Value.absent(),
     bool? active,
     Value<DateTime?> lastLoginAt = const Value.absent(),
   }) => User(
@@ -964,6 +1003,7 @@ class User extends DataClass implements Insertable<User> {
     passwordHash: passwordHash ?? this.passwordHash,
     pinHash: pinHash.present ? pinHash.value : this.pinHash,
     roleId: roleId ?? this.roleId,
+    permissions: permissions.present ? permissions.value : this.permissions,
     active: active ?? this.active,
     lastLoginAt: lastLoginAt.present ? lastLoginAt.value : this.lastLoginAt,
   );
@@ -983,6 +1023,9 @@ class User extends DataClass implements Insertable<User> {
           : this.passwordHash,
       pinHash: data.pinHash.present ? data.pinHash.value : this.pinHash,
       roleId: data.roleId.present ? data.roleId.value : this.roleId,
+      permissions: data.permissions.present
+          ? data.permissions.value
+          : this.permissions,
       active: data.active.present ? data.active.value : this.active,
       lastLoginAt: data.lastLoginAt.present
           ? data.lastLoginAt.value
@@ -1003,6 +1046,7 @@ class User extends DataClass implements Insertable<User> {
           ..write('passwordHash: $passwordHash, ')
           ..write('pinHash: $pinHash, ')
           ..write('roleId: $roleId, ')
+          ..write('permissions: $permissions, ')
           ..write('active: $active, ')
           ..write('lastLoginAt: $lastLoginAt')
           ..write(')'))
@@ -1021,6 +1065,7 @@ class User extends DataClass implements Insertable<User> {
     passwordHash,
     pinHash,
     roleId,
+    permissions,
     active,
     lastLoginAt,
   );
@@ -1038,6 +1083,7 @@ class User extends DataClass implements Insertable<User> {
           other.passwordHash == this.passwordHash &&
           other.pinHash == this.pinHash &&
           other.roleId == this.roleId &&
+          other.permissions == this.permissions &&
           other.active == this.active &&
           other.lastLoginAt == this.lastLoginAt);
 }
@@ -1053,6 +1099,7 @@ class UsersCompanion extends UpdateCompanion<User> {
   final Value<String> passwordHash;
   final Value<String?> pinHash;
   final Value<String> roleId;
+  final Value<String?> permissions;
   final Value<bool> active;
   final Value<DateTime?> lastLoginAt;
   final Value<int> rowid;
@@ -1067,6 +1114,7 @@ class UsersCompanion extends UpdateCompanion<User> {
     this.passwordHash = const Value.absent(),
     this.pinHash = const Value.absent(),
     this.roleId = const Value.absent(),
+    this.permissions = const Value.absent(),
     this.active = const Value.absent(),
     this.lastLoginAt = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -1082,6 +1130,7 @@ class UsersCompanion extends UpdateCompanion<User> {
     required String passwordHash,
     this.pinHash = const Value.absent(),
     required String roleId,
+    this.permissions = const Value.absent(),
     this.active = const Value.absent(),
     this.lastLoginAt = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -1100,6 +1149,7 @@ class UsersCompanion extends UpdateCompanion<User> {
     Expression<String>? passwordHash,
     Expression<String>? pinHash,
     Expression<String>? roleId,
+    Expression<String>? permissions,
     Expression<bool>? active,
     Expression<DateTime>? lastLoginAt,
     Expression<int>? rowid,
@@ -1115,6 +1165,7 @@ class UsersCompanion extends UpdateCompanion<User> {
       if (passwordHash != null) 'password_hash': passwordHash,
       if (pinHash != null) 'pin_hash': pinHash,
       if (roleId != null) 'role_id': roleId,
+      if (permissions != null) 'permissions': permissions,
       if (active != null) 'active': active,
       if (lastLoginAt != null) 'last_login_at': lastLoginAt,
       if (rowid != null) 'rowid': rowid,
@@ -1132,6 +1183,7 @@ class UsersCompanion extends UpdateCompanion<User> {
     Value<String>? passwordHash,
     Value<String?>? pinHash,
     Value<String>? roleId,
+    Value<String?>? permissions,
     Value<bool>? active,
     Value<DateTime?>? lastLoginAt,
     Value<int>? rowid,
@@ -1147,6 +1199,7 @@ class UsersCompanion extends UpdateCompanion<User> {
       passwordHash: passwordHash ?? this.passwordHash,
       pinHash: pinHash ?? this.pinHash,
       roleId: roleId ?? this.roleId,
+      permissions: permissions ?? this.permissions,
       active: active ?? this.active,
       lastLoginAt: lastLoginAt ?? this.lastLoginAt,
       rowid: rowid ?? this.rowid,
@@ -1186,6 +1239,9 @@ class UsersCompanion extends UpdateCompanion<User> {
     if (roleId.present) {
       map['role_id'] = Variable<String>(roleId.value);
     }
+    if (permissions.present) {
+      map['permissions'] = Variable<String>(permissions.value);
+    }
     if (active.present) {
       map['active'] = Variable<bool>(active.value);
     }
@@ -1211,6 +1267,7 @@ class UsersCompanion extends UpdateCompanion<User> {
           ..write('passwordHash: $passwordHash, ')
           ..write('pinHash: $pinHash, ')
           ..write('roleId: $roleId, ')
+          ..write('permissions: $permissions, ')
           ..write('active: $active, ')
           ..write('lastLoginAt: $lastLoginAt, ')
           ..write('rowid: $rowid')
@@ -7476,7 +7533,8 @@ class Reservation extends DataClass implements Insertable<Reservation> {
   final String customerId;
   final DateTime dueAt;
 
-  /// pending, preparing, ready, collected, cancelled
+  /// pending (open), collected (handed over) or cancelled. Older versions also used preparing and
+  /// ready; those count as open.
   final String status;
   final int totalCents;
   final int paidCents;
@@ -11015,6 +11073,7 @@ typedef $$UsersTableCreateCompanionBuilder =
       required String passwordHash,
       Value<String?> pinHash,
       required String roleId,
+      Value<String?> permissions,
       Value<bool> active,
       Value<DateTime?> lastLoginAt,
       Value<int> rowid,
@@ -11031,6 +11090,7 @@ typedef $$UsersTableUpdateCompanionBuilder =
       Value<String> passwordHash,
       Value<String?> pinHash,
       Value<String> roleId,
+      Value<String?> permissions,
       Value<bool> active,
       Value<DateTime?> lastLoginAt,
       Value<int> rowid,
@@ -11091,6 +11151,11 @@ class $$UsersTableFilterComposer extends Composer<_$AppDatabase, $UsersTable> {
 
   ColumnFilters<String> get roleId => $composableBuilder(
     column: $table.roleId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get permissions => $composableBuilder(
+    column: $table.permissions,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -11164,6 +11229,11 @@ class $$UsersTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get permissions => $composableBuilder(
+    column: $table.permissions,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<bool> get active => $composableBuilder(
     column: $table.active,
     builder: (column) => ColumnOrderings(column),
@@ -11218,6 +11288,11 @@ class $$UsersTableAnnotationComposer
   GeneratedColumn<String> get roleId =>
       $composableBuilder(column: $table.roleId, builder: (column) => column);
 
+  GeneratedColumn<String> get permissions => $composableBuilder(
+    column: $table.permissions,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<bool> get active =>
       $composableBuilder(column: $table.active, builder: (column) => column);
 
@@ -11265,6 +11340,7 @@ class $$UsersTableTableManager
                 Value<String> passwordHash = const Value.absent(),
                 Value<String?> pinHash = const Value.absent(),
                 Value<String> roleId = const Value.absent(),
+                Value<String?> permissions = const Value.absent(),
                 Value<bool> active = const Value.absent(),
                 Value<DateTime?> lastLoginAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -11279,6 +11355,7 @@ class $$UsersTableTableManager
                 passwordHash: passwordHash,
                 pinHash: pinHash,
                 roleId: roleId,
+                permissions: permissions,
                 active: active,
                 lastLoginAt: lastLoginAt,
                 rowid: rowid,
@@ -11295,6 +11372,7 @@ class $$UsersTableTableManager
                 required String passwordHash,
                 Value<String?> pinHash = const Value.absent(),
                 required String roleId,
+                Value<String?> permissions = const Value.absent(),
                 Value<bool> active = const Value.absent(),
                 Value<DateTime?> lastLoginAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -11309,6 +11387,7 @@ class $$UsersTableTableManager
                 passwordHash: passwordHash,
                 pinHash: pinHash,
                 roleId: roleId,
+                permissions: permissions,
                 active: active,
                 lastLoginAt: lastLoginAt,
                 rowid: rowid,

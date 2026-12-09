@@ -15,7 +15,7 @@ class PurchasesPage extends ConsumerWidget {
     final items = {for (final i in ref.watch(itemsProvider).valueOrNull ?? const <ItemView>[]) i.id: i};
     return PageScaffold(
       view: 'purchases',
-      actions: [MzButton(label: t.newPurchase, icon: 'plus', kind: BtnKind.pri, onTap: () => showNewPurchase(context))],
+      actions: [AoButton(label: t.newPurchase, icon: 'plus', kind: BtnKind.pri, onTap: () => showNewPurchase(context))],
       children: [
         AsyncBody(ref.watch(purchasesProvider), (List<PurchaseView> all) {
           final n = DateTime.now();
@@ -35,21 +35,21 @@ class PurchasesPage extends ConsumerWidget {
             if (all.isEmpty)
               EmptyState('truck', t.noItems)
             else
-              MzTable(
+              AoTable(
                 minWidth: 960,
                 cols: [
-                  const MzCol('#', width: 100),
-                  MzCol(t.date, width: 90),
-                  MzCol(t.supplier, flex: 1.2),
-                  MzCol(t.items, flex: 2),
-                  MzCol(t.total, end: true, width: 100),
-                  MzCol(t.paid, end: true, width: 100),
-                  MzCol(t.status, width: 110),
-                  const MzCol('', width: 140),
+                  const AoCol('#', width: 100),
+                  AoCol(t.date, width: 90),
+                  AoCol(t.supplier, flex: 1.2),
+                  AoCol(t.items, flex: 2),
+                  AoCol(t.total, end: true, width: 100),
+                  AoCol(t.paid, end: true, width: 100),
+                  AoCol(t.status, width: 110),
+                  const AoCol('', width: 140),
                 ],
                 rows: [
                   for (final p in all)
-                    MzRow([
+                    AoRow([
                       Text(p.p.number, style: const TextStyle(fontWeight: FontWeight.w700)),
                       Text(f.date(p.p.date), style: const TextStyle(fontFeatures: tabular)),
                       Text(p.sup?.name ?? '—', maxLines: 1, overflow: TextOverflow.ellipsis),
@@ -58,7 +58,7 @@ class PurchasesPage extends ConsumerWidget {
                       Num(f.money(p.p.paidCents), weight: FontWeight.w500),
                       PayPill(p.status),
                       p.status != 'paid' && canPay
-                          ? Align(alignment: AlignmentDirectional.centerEnd, child: MzButton(label: t.paySup, icon: 'wallet', size: BtnSize.sm, onTap: () => showPay(context, 'purchase', p.p.id)))
+                          ? Align(alignment: AlignmentDirectional.centerEnd, child: AoButton(label: t.paySup, icon: 'wallet', size: BtnSize.sm, onTap: () => showPay(context, 'purchase', p.p.id)))
                           : const SizedBox.shrink(),
                     ]),
                 ],

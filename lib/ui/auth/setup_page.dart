@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/seed.dart';
 import '../common.dart';
+import '../dialogs/restore_flow.dart';
 import 'auth_frame.dart';
 
 /// First run after activation: shop name and the owner account.
@@ -14,7 +15,11 @@ class SetupPage extends ConsumerStatefulWidget {
 
 class _SetupPageState extends ConsumerState<SetupPage> {
   late final shop = TextEditingController(text: ref.read(gateProvider).license?.shop ?? '');
-  final name = TextEditingController(), username = TextEditingController(text: 'owner'), pw = TextEditingController(), pw2 = TextEditingController(), pin = TextEditingController();
+  final name = TextEditingController(),
+      username = TextEditingController(text: 'owner'),
+      pw = TextEditingController(),
+      pw2 = TextEditingController(),
+      pin = TextEditingController();
   bool sample = true, busy = false;
   String? error;
 
@@ -59,24 +64,67 @@ class _SetupPageState extends ConsumerState<SetupPage> {
   @override
   Widget build(BuildContext context) {
     final t = context.t, c = context.c;
-    Widget two(Widget a, Widget b) => Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: a), const SizedBox(width: 12), Expanded(child: b)]);
+    Widget two(Widget a, Widget b) => Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(child: a),
+        const SizedBox(width: 12),
+        Expanded(child: b),
+      ],
+    );
     return AuthFrame(
       icon: 'home',
       title: t.setupTitle,
       sub: t.setupSub,
       width: 560,
       children: [
-        Field(t.shopName, child: MzInput(controller: shop, autofocus: true)),
-        two(Field(t.ownerName, child: MzInput(controller: name)), Field(t.username, child: MzInput(controller: username, dir: TextDirection.ltr))),
+        Field(t.shopName, child: AoInput(controller: shop, autofocus: true)),
         two(
-          Field(t.password, child: MzInput(controller: pw, obscure: true, dir: TextDirection.ltr)),
-          Field(t.confirmPassword, child: MzInput(controller: pw2, obscure: true, dir: TextDirection.ltr)),
+          Field(t.ownerName, child: AoInput(controller: name)),
+          Field(
+            t.username,
+            child: AoInput(controller: username, dir: TextDirection.ltr),
+          ),
         ),
-        Field(t.pinOptional, child: MzInput(controller: pin, obscure: true, number: true, decimal: false, dir: TextDirection.ltr)),
-        MzToggle(label: t.loadSample, value: sample, onChanged: (v) => setState(() => sample = v)),
+        two(
+          Field(
+            t.password,
+            child: AoInput(controller: pw, obscure: true, dir: TextDirection.ltr),
+          ),
+          Field(
+            t.confirmPassword,
+            child: AoInput(controller: pw2, obscure: true, dir: TextDirection.ltr),
+          ),
+        ),
+        Field(
+          t.pinOptional,
+          child: AoInput(controller: pin, obscure: true, number: true, decimal: false, dir: TextDirection.ltr),
+        ),
+        AoToggle(label: t.loadSample, value: sample, onChanged: (v) => setState(() => sample = v)),
         Text(t.loadSampleHint, style: TextStyle(fontSize: 12.5, color: c.mut)),
-        if (error != null) Text(error!, style: TextStyle(color: c.red, fontWeight: FontWeight.w600)),
-        MzButton(label: t.createAccount, icon: 'check', kind: BtnKind.pri, size: BtnSize.xl, block: true, onTap: busy ? null : _create),
+        if (error != null)
+          Text(
+            error!,
+            style: TextStyle(color: c.red, fontWeight: FontWeight.w600),
+          ),
+        AoButton(label: t.createAccount, icon: 'check', kind: BtnKind.pri, size: BtnSize.xl, block: true, onTap: busy ? null : _create),
+        // A new computer for an existing shop: bring everything over from the old one's backup.
+        Row(
+          children: [
+            Expanded(child: Divider(color: c.line)),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: Text(t.orWord, style: TextStyle(color: c.mut, fontSize: 12.5)),
+            ),
+            Expanded(child: Divider(color: c.line)),
+          ],
+        ),
+        Text(
+          t.setupRestoreHint,
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 13, color: c.mut),
+        ),
+        AoButton(label: t.restoreBackup, icon: 'upload', block: true, onTap: busy ? null : () => restoreFromFile(context, ref)),
       ],
     );
   }

@@ -1,6 +1,7 @@
 /// Everything a role can be allowed to do. Roles store a list of these keys,
 /// so new rules can be added later without changing the database.
 enum Perm {
+  dashboard,
   sell,
   discount,
   credit,
@@ -12,7 +13,8 @@ enum Perm {
   reports,
   settings,
   users,
-  backups;
+  backups,
+  editInvoices;
 
   static Set<Perm> parse(String csv) =>
       csv.split(',').map((s) => s.trim()).where((s) => s.isNotEmpty).map((s) => Perm.values.where((p) => p.name == s)).expand((x) => x).toSet();
@@ -20,10 +22,10 @@ enum Perm {
   static String encode(Iterable<Perm> ps) => ps.map((p) => p.name).join(',');
 }
 
-/// Which pages need which permission (dashboard and settings page are always visible;
-/// cards inside settings check their own permissions).
+/// Which pages need which permission. The settings page is always open (language, look and
+/// license); its shop cards check their own permissions.
 const pagePerm = <String, Perm?>{
-  'dashboard': null,
+  'dashboard': Perm.dashboard,
   'pos': Perm.sell,
   'reservations': Perm.reservations,
   'invoices': Perm.invoices,

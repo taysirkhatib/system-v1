@@ -8,10 +8,11 @@ import 'package:googleapis_auth/auth_io.dart';
 import 'package:http/http.dart' as http;
 import 'package:url_launcher/url_launcher.dart';
 
+import '../legacy.dart';
 import 'drive_config.dart';
 
-/// Uploads backups to the shop's own Google Drive, in a "Mizan Backups" folder.
-/// Uses the drive.file scope, so Mizan only sees files it created.
+/// Uploads backups to the shop's own Google Drive, in an "AtreaOS Backups" folder.
+/// Uses the drive.file scope, so AtreaOS only sees files it created.
 class DriveService {
   DriveService({required this.loadCreds, required this.saveCreds, required this.loadFolder, required this.saveFolder});
 
@@ -50,16 +51,22 @@ class DriveService {
     return (drive.DriveApi(client), client);
   }
 
+  static const _name = 'AtreaOS Backups', _oldName = Legacy.backupsFolder;
+
   Future<String> _folder(drive.DriveApi api) async {
     final saved = await loadFolder();
     if (saved.isNotEmpty) {
       try {
-        final f = await api.files.get(saved, $fields: 'id,trashed') as drive.File;
-        if (f.trashed != true) return saved;
+        final f = await api.files.get(saved, $fields: 'id,name,trashed') as drive.File;
+        if (f.trashed != true) {
+          // A folder made before the rename to AtreaOS gets the new name.
+          if (f.name == _oldName) await api.files.update(drive.File()..name = _name, saved);
+          return saved;
+        }
       } catch (_) {}
     }
     final found = await api.files.list(
-      q: "mimeType = 'application/vnd.google-apps.folder' and name = 'Mizan Backups' and trashed = false",
+      q: "mimeType = 'application/vnd.google-apps.folder' and name = '$_name' and trashed = false",
       $fields: 'files(id)',
       spaces: 'drive',
     );
@@ -67,9 +74,11 @@ class DriveService {
     if (found.files?.isNotEmpty == true) {
       id = found.files!.first.id!;
     } else {
-      final f = await api.files.create(drive.File()
-        ..name = 'Mizan Backups'
-        ..mimeType = 'application/vnd.google-apps.folder');
+      final f = await api.files.create(
+        drive.File()
+          ..name = _name
+          ..mimeType = 'application/vnd.google-apps.folder',
+      );
       id = f.id!;
     }
     await saveFolder(id);
@@ -97,7 +106,12 @@ class DriveService {
     final (api, client) = await _api();
     try {
       final folder = await _folder(api);
-      final r = await api.files.list(q: "'$folder' in parents and trashed = false", orderBy: 'createdTime desc', pageSize: 50, $fields: 'files(id,name,createdTime)');
+      final r = await api.files.list(
+        q: "'$folder' in parents and trashed = false",
+        orderBy: 'createdTime desc',
+        pageSize: 50,
+        $fields: 'files(id,name,createdTime)',
+      );
       return [for (final f in r.files ?? <drive.File>[]) (f.id!, f.name ?? '', f.createdTime)];
     } finally {
       client.close();

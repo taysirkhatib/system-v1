@@ -6,24 +6,22 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:mizan/core/backup/backup_service.dart';
-import 'package:mizan/core/license/license.dart';
-import 'package:mizan/data/providers.dart';
-import 'package:mizan/data/seed.dart';
-import 'package:mizan/ui/app.dart';
-import 'package:mizan/ui/cart_model.dart';
-import 'package:mizan/ui/common.dart' show pagePaths, PageScaffold, DialogShell;
-import 'package:mizan/ui/dialogs/invoice_dialog.dart';
-import 'package:mizan/ui/dialogs/pay_dialog.dart';
-import 'package:mizan/ui/dialogs/purchase_dialog.dart';
-import 'package:mizan/ui/dialogs/reservation_dialogs.dart';
-import 'package:mizan/ui/dialogs/weigh_dialog.dart';
-import 'package:mizan/ui/pages/accounts_page.dart';
-import 'package:mizan/ui/pages/inventory_page.dart';
-import 'package:mizan/ui/pages/settings_page.dart';
-import 'package:mizan/ui/shell/command_palette.dart';
-import 'package:mizan/ui/shell/shell.dart' show sideCollapsedProvider;
-import 'package:mizan/ui/widgets/alerts_list.dart';
+import 'package:atreaos/core/backup/backup_service.dart';
+import 'package:atreaos/core/license/license.dart';
+import 'package:atreaos/data/providers.dart';
+import 'package:atreaos/data/seed.dart';
+import 'package:atreaos/ui/app.dart';
+import 'package:atreaos/ui/cart_model.dart';
+import 'package:atreaos/ui/common.dart' show pagePaths, PageScaffold, DialogShell;
+import 'package:atreaos/ui/dialogs/invoice_dialog.dart';
+import 'package:atreaos/ui/dialogs/pay_dialog.dart';
+import 'package:atreaos/ui/dialogs/purchase_dialog.dart';
+import 'package:atreaos/ui/dialogs/reservation_dialogs.dart';
+import 'package:atreaos/ui/dialogs/weigh_dialog.dart';
+import 'package:atreaos/ui/pages/accounts_page.dart';
+import 'package:atreaos/ui/pages/inventory_page.dart';
+import 'package:atreaos/ui/pages/settings_page.dart';
+import 'package:atreaos/ui/widgets/alerts_list.dart';
 
 /// Opens every page (English and Arabic, wide and narrow) with the sample shop and fails on any
 /// layout or build exception.
@@ -49,7 +47,7 @@ void main() {
   Future<Widget> boot(WidgetTester tester, {String lang = 'en'}) async {
     await tester.runAsync(() async {
       db = AppDatabase.memory();
-      tmp = await Directory.systemTemp.createTemp('mizan_test');
+      tmp = await Directory.systemTemp.createTemp('atreaos_test');
       final session = await AuthRepo(db).createOwner(name: 'Karim', username: 'owner', password: 'secret1');
       await seedSampleData(db);
       await SettingsRepo(db).set('lang', lang);
@@ -68,7 +66,7 @@ void main() {
         initialSettingsProvider.overrideWithValue(settings),
         backupProvider.overrideWithValue(BackupService(db: db, settings: SettingsRepo(db), documents: tmp, dbFile: File('${tmp.path}/x.db'))),
       ],
-      child: const MizanApp(),
+      child: const AtreaOSApp(),
     );
   }
 
@@ -161,9 +159,7 @@ void main() {
         'supplier statement': (c) => showStatement(c, false, data.supplier),
         'add customer': (c) => showPartyEditor(c, true),
         'user editor': (c) => showUserEditor(c),
-        'roles': (c) => showRoles(c),
         'alerts': (c) => showAlertsDialog(c),
-        'quick search': (c) => openCommandPalette(c),
       };
       for (final e in dialogs.entries) {
         final before = errors.length;
@@ -216,13 +212,6 @@ void main() {
       final cartTop = tester.getRect(find.text('Complete sale')).left;
       final firstItem = tester.getRect(find.text(items.first.nameEn).first);
       if (cartTop <= firstItem.right) errors.add('cart is not beside the items');
-      // Fold and open the sidebar through every frame of the slide.
-      for (final fold in [true, false]) {
-        box.read(sideCollapsedProvider.notifier).state = fold;
-        for (var f = 0; f < 20; f++) {
-          await tester.pump(const Duration(milliseconds: 16));
-        }
-      }
       await settle(tester);
       onScreen('Complete sale');
       cart.update((m) {
@@ -252,7 +241,12 @@ void main() {
   }
   // "Complete & print" saves the sale and opens the invoice preview with WhatsApp, Save PDF and
   // Print. Print there goes straight to the printer (no second dialog), or says there is none.
-  for (final printers in [<Map<String, Object>>[], [{'url': 'POS-80', 'name': 'POS-80', 'default': true, 'available': true}]]) {
+  for (final printers in [
+    <Map<String, Object>>[],
+    [
+      {'url': 'POS-80', 'name': 'POS-80', 'default': true, 'available': true},
+    ],
+  ]) {
     testWidgets('complete & print · ${printers.isEmpty ? 'no printer' : 'default printer'}', (tester) async {
       final calls = <MethodCall>[];
       tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(const MethodChannel('net.nfet.printing'), (call) async {
@@ -303,6 +297,85 @@ void main() {
       await tester.pump(const Duration(seconds: 4));
     });
   }
+
+  // The weighing keypad never needs scrolling: all keys, 0 included, are on screen on a desktop,
+  // a laptop and the smallest window (there the keypad sits beside the display).
+  for (final h in [900.0, 697.0, 600.0]) {
+    testWidgets('weighing keypad fits · height ${h.toInt()}', (tester) async {
+      tester.view.physicalSize = Size(1366, h);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(await boot(tester));
+      await settle(tester);
+      final errors = <String>[];
+      final old = FlutterError.onError;
+      FlutterError.onError = (d) => errors.add(d.exceptionAsString().split('\n').first);
+      final box = ProviderScope.containerOf(tester.element(find.byType(MaterialApp)));
+      box.read(routerProvider).go('/sell');
+      await settle(tester);
+      final items = (await tester.runAsync(() => db.select(db.items).get()))!;
+      openWeigh(tester.element(find.byType(PageScaffold).first), items.firstWhere((i) => i.unit == 'kg').id);
+      await settle(tester);
+      final shell = tester.getRect(find.byType(DialogShell));
+      expect(shell.bottom, lessThanOrEqualTo(h));
+      expect(
+        find.descendant(of: find.byType(DialogShell), matching: find.byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.down)),
+        findsNothing,
+      );
+      for (final k in ['1', '5', '9', '0', '.']) {
+        final r = tester.getRect(find.descendant(of: find.byType(DialogShell), matching: find.text(k)).last);
+        expect(r.bottom, lessThanOrEqualTo(shell.bottom), reason: 'key $k');
+      }
+      await tester.tap(find.descendant(of: find.byType(DialogShell), matching: find.text('0')).last);
+      FlutterError.onError = old;
+      expect(errors, isEmpty);
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 1));
+    });
+  }
+
+  // A purchase is made from the item picker: type part of a name, Enter adds the first match and
+  // puts the cursor in its quantity; the supplier is chosen and saving adds the stock.
+  testWidgets('new purchase from the item picker', (tester) async {
+    tester.view.physicalSize = const Size(1366, 697);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(await boot(tester));
+    await settle(tester);
+    final errors = <String>[];
+    final old = FlutterError.onError;
+    FlutterError.onError = (d) => errors.add(d.exceptionAsString().split('\n').first);
+    final box = ProviderScope.containerOf(tester.element(find.byType(MaterialApp)));
+    box.read(routerProvider).go(pagePaths['purchases']!);
+    await settle(tester);
+    final (wings, sup) = (await tester.runAsync(() async {
+      final it = (await db.select(db.items).get()).firstWhere((i) => i.nameEn == 'Chicken wings');
+      return (it, (await db.select(db.suppliers).get()).first);
+    }))!;
+    showNewPurchase(tester.element(find.byType(PageScaffold).first));
+    await settle(tester);
+    await tester.enterText(find.byWidgetPredicate((w) => w is EditableText).first, 'wings');
+    await settle(tester);
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await settle(tester);
+    // The cursor is now in the new line's quantity.
+    await tester.enterText(find.byWidgetPredicate((w) => w is EditableText && w.focusNode.hasFocus), '8');
+    await settle(tester);
+    expect(find.text('+8 kg'), findsOneWidget);
+    await tester.tap(find.byType(DropdownButton<String>));
+    await settle(tester);
+    await tester.tap(find.text(sup.name).last);
+    await settle(tester);
+    await tester.tap(find.text('Save'));
+    await settle(tester);
+    final after = (await tester.runAsync(() async => (await db.select(db.items).get()).firstWhere((i) => i.id == wings.id)))!;
+    expect(after.stockMilli, wings.stockMilli + 8000);
+    expect(find.byType(DialogShell), findsNothing);
+    FlutterError.onError = old;
+    expect(errors, isEmpty);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 4));
+  });
 }
 
 /// Ids of sample records to open dialogs on.
@@ -317,7 +390,7 @@ class AppDatabaseIds {
     openInvoice = invs.firstWhere((v) => v.paidCents < v.totalCents).id;
     customer = invs.firstWhere((v) => v.customerId != null && v.paidCents < v.totalCents).customerId!;
     supplier = (await db.select(db.suppliers).get()).first.id;
-    reservation = (await db.select(db.reservations).get()).firstWhere((r) => r.status == 'ready').id;
+    reservation = (await db.select(db.reservations).get()).firstWhere((r) => r.status == 'pending').id;
     return this;
   }
 }

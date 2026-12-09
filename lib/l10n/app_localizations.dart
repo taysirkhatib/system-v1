@@ -124,7 +124,7 @@ abstract class S {
   /// No description provided for @activateTitle.
   ///
   /// In en, this message translates to:
-  /// **'Activate Mizan'**
+  /// **'Activate AtreaOS'**
   String get activateTitle;
 
   /// No description provided for @active.
@@ -184,7 +184,7 @@ abstract class S {
   /// No description provided for @addUser.
   ///
   /// In en, this message translates to:
-  /// **'Add user'**
+  /// **'Add employee'**
   String get addUser;
 
   /// No description provided for @added.
@@ -205,6 +205,12 @@ abstract class S {
   /// **'Adjust stock'**
   String get adjust;
 
+  /// No description provided for @adjustShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust'**
+  String get adjustShort;
+
   /// No description provided for @alerts.
   ///
   /// In en, this message translates to:
@@ -217,11 +223,35 @@ abstract class S {
   /// **'All'**
   String get all;
 
+  /// No description provided for @allCats.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get allCats;
+
   /// No description provided for @allGood.
   ///
   /// In en, this message translates to:
   /// **'All clear — nothing needs attention'**
   String get allGood;
+
+  /// No description provided for @allRes.
+  ///
+  /// In en, this message translates to:
+  /// **'All reservations'**
+  String get allRes;
+
+  /// No description provided for @allSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'All changes saved'**
+  String get allSaved;
+
+  /// No description provided for @alsoAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'They can also'**
+  String get alsoAllowed;
 
   /// No description provided for @amount.
   ///
@@ -232,8 +262,20 @@ abstract class S {
   /// No description provided for @app.
   ///
   /// In en, this message translates to:
-  /// **'Mizan'**
+  /// **'AtreaOS'**
   String get app;
+
+  /// No description provided for @arVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic version'**
+  String get arVersion;
+
+  /// No description provided for @atGlance.
+  ///
+  /// In en, this message translates to:
+  /// **'At a glance'**
+  String get atGlance;
 
   /// No description provided for @attSub.
   ///
@@ -253,11 +295,23 @@ abstract class S {
   /// **'Available'**
   String get avail;
 
+  /// No description provided for @avgSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Average sale'**
+  String get avgSale;
+
   /// No description provided for @avgTicket.
   ///
   /// In en, this message translates to:
   /// **'avg sale {x}'**
   String avgTicket(String x);
+
+  /// No description provided for @backedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Backed up {when}'**
+  String backedUp(String when);
 
   /// No description provided for @backspace.
   ///
@@ -280,7 +334,7 @@ abstract class S {
   /// No description provided for @backupFolder.
   ///
   /// In en, this message translates to:
-  /// **'An encrypted copy is saved every day in Documents\\Mizan Backups. The last 30 are kept.'**
+  /// **'An encrypted copy is saved every day in Documents\\AtreaOS Backups. The last 30 are kept.'**
   String get backupFolder;
 
   /// No description provided for @backupNow.
@@ -298,7 +352,7 @@ abstract class S {
   /// No description provided for @backupPwHint.
   ///
   /// In en, this message translates to:
-  /// **'Needed to restore on another computer. Empty uses Mizan’s built-in key.'**
+  /// **'Needed to restore on another computer. Empty uses the built-in AtreaOS key.'**
   String get backupPwHint;
 
   /// No description provided for @backupsT.
@@ -319,11 +373,23 @@ abstract class S {
   /// **'Beef'**
   String get beef;
 
+  /// No description provided for @bestDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Best day'**
+  String get bestDay;
+
   /// No description provided for @bestOf.
   ///
   /// In en, this message translates to:
   /// **'Best of the period'**
   String get bestOf;
+
+  /// No description provided for @bestToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Best sellers'**
+  String get bestToday;
 
   /// No description provided for @billTo.
   ///
@@ -331,11 +397,23 @@ abstract class S {
   /// **'Bill to'**
   String get billTo;
 
+  /// No description provided for @busiestHour.
+  ///
+  /// In en, this message translates to:
+  /// **'Busiest hour'**
+  String get busiestHour;
+
   /// No description provided for @byAmount.
   ///
   /// In en, this message translates to:
   /// **'By amount'**
   String get byAmount;
+
+  /// No description provided for @byCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales by category'**
+  String get byCategory;
 
   /// No description provided for @byKg.
   ///
@@ -457,6 +535,12 @@ abstract class S {
   /// **'Choose a customer'**
   String get chooseCust;
 
+  /// No description provided for @chooseItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose items'**
+  String get chooseItems;
+
   /// No description provided for @chooseSup.
   ///
   /// In en, this message translates to:
@@ -565,17 +649,35 @@ abstract class S {
   /// **'Paid'**
   String get creditCol;
 
+  /// No description provided for @curRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency and today\'s rate'**
+  String get curRate;
+
   /// No description provided for @curSym.
   ///
   /// In en, this message translates to:
   /// **'Currency symbol'**
   String get curSym;
 
+  /// No description provided for @currentSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Current sale'**
+  String get currentSale;
+
   /// No description provided for @custOwe.
   ///
   /// In en, this message translates to:
-  /// **'Customers owe you'**
+  /// **'Customers owe'**
   String get custOwe;
+
+  /// No description provided for @custServed.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers served'**
+  String get custServed;
 
   /// No description provided for @customer.
   ///
@@ -606,6 +708,18 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Daily'**
   String get daily;
+
+  /// No description provided for @dangerHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the sample shop before you start selling.'**
+  String get dangerHelp;
+
+  /// No description provided for @dangerZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Danger zone'**
+  String get dangerZone;
 
   /// No description provided for @dark.
   ///
@@ -661,6 +775,24 @@ abstract class S {
   /// **'{n} customers with balance'**
   String debtorsN(String n);
 
+  /// No description provided for @deleteInv.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete invoice'**
+  String get deleteInv;
+
+  /// No description provided for @deleteInvQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {n}? Its items go back into stock and its payments are removed. This can\'t be undone.'**
+  String deleteInvQ(String n);
+
+  /// No description provided for @deleteInvRes.
+  ///
+  /// In en, this message translates to:
+  /// **' The order it came from opens again.'**
+  String get deleteInvRes;
+
   /// No description provided for @deleteItem.
   ///
   /// In en, this message translates to:
@@ -685,11 +817,23 @@ abstract class S {
   /// **'Disabled'**
   String get disabled;
 
+  /// No description provided for @discGiven.
+  ///
+  /// In en, this message translates to:
+  /// **'Discounts given'**
+  String get discGiven;
+
   /// No description provided for @discount.
   ///
   /// In en, this message translates to:
   /// **'Discount'**
   String get discount;
+
+  /// No description provided for @dollarRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Dollar rate'**
+  String get dollarRate;
 
   /// No description provided for @done.
   ///
@@ -733,6 +877,12 @@ abstract class S {
   /// **'Google Drive: {e}'**
   String driveFail(String e);
 
+  /// No description provided for @driveHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A copy in your own Google account'**
+  String get driveHelp;
+
   /// No description provided for @driveNotSet.
   ///
   /// In en, this message translates to:
@@ -757,6 +907,12 @@ abstract class S {
   /// **'Due'**
   String get dueAmt;
 
+  /// No description provided for @dueLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get dueLabel;
+
   /// No description provided for @dueToday.
   ///
   /// In en, this message translates to:
@@ -768,6 +924,12 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Edit'**
   String get edit;
+
+  /// No description provided for @editInvT.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit invoice {n}'**
+  String editInvT(String n);
 
   /// No description provided for @editItem.
   ///
@@ -790,7 +952,7 @@ abstract class S {
   /// No description provided for @editUser.
   ///
   /// In en, this message translates to:
-  /// **'Edit user'**
+  /// **'Edit employee'**
   String get editUser;
 
   /// No description provided for @edition.
@@ -805,11 +967,29 @@ abstract class S {
   /// **'Tap an item to weigh it and add it to the sale'**
   String get emptyCart;
 
+  /// No description provided for @enVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'English version'**
+  String get enVersion;
+
+  /// No description provided for @enterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter'**
+  String get enterHint;
+
   /// No description provided for @enterQty.
   ///
   /// In en, this message translates to:
   /// **'Enter a weight or quantity first'**
   String get enterQty;
+
+  /// No description provided for @errDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get errDetails;
 
   /// No description provided for @errorT.
   ///
@@ -847,11 +1027,23 @@ abstract class S {
   /// **'Showing the latest 150'**
   String get first150;
 
+  /// No description provided for @firstName.
+  ///
+  /// In en, this message translates to:
+  /// **'First name'**
+  String get firstName;
+
   /// No description provided for @footer.
   ///
   /// In en, this message translates to:
   /// **'Receipt footer'**
   String get footer;
+
+  /// No description provided for @footerHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Printed at the bottom of every receipt'**
+  String get footerHelp;
 
   /// No description provided for @fromRes.
   ///
@@ -901,17 +1093,59 @@ abstract class S {
   /// **'Good evening'**
   String get ge;
 
+  /// No description provided for @genSub.
+  ///
+  /// In en, this message translates to:
+  /// **'How your shop appears on receipts and messages, the app language and look, and today\'s dollar rate.'**
+  String get genSub;
+
+  /// No description provided for @giveBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Give back {a} to the customer'**
+  String giveBack(String a);
+
   /// No description provided for @gm.
   ///
   /// In en, this message translates to:
   /// **'Good morning'**
   String get gm;
 
+  /// No description provided for @grpCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'CUSTOMERS'**
+  String get grpCustomers;
+
+  /// No description provided for @grpMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'MONEY'**
+  String get grpMoney;
+
+  /// No description provided for @grpSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'SAFETY'**
+  String get grpSafety;
+
+  /// No description provided for @grpShop.
+  ///
+  /// In en, this message translates to:
+  /// **'SHOP'**
+  String get grpShop;
+
   /// No description provided for @half.
   ///
   /// In en, this message translates to:
   /// **'Half'**
   String get half;
+
+  /// No description provided for @handedOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Handed over'**
+  String get handedOver;
 
   /// No description provided for @handover.
   ///
@@ -925,11 +1159,41 @@ abstract class S {
   /// **'Hand over order'**
   String get handoverTitle;
 
+  /// No description provided for @haveQ.
+  ///
+  /// In en, this message translates to:
+  /// **'{q} in stock'**
+  String haveQ(String q);
+
+  /// No description provided for @hiAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon, {name}'**
+  String hiAfternoon(String name);
+
+  /// No description provided for @hiEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening, {name}'**
+  String hiEvening(String name);
+
+  /// No description provided for @hiMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning, {name}'**
+  String hiMorning(String name);
+
   /// No description provided for @hoConfirm.
   ///
   /// In en, this message translates to:
   /// **'Hand over & create invoice'**
   String get hoConfirm;
+
+  /// No description provided for @inCart.
+  ///
+  /// In en, this message translates to:
+  /// **'In cart'**
+  String get inCart;
 
   /// No description provided for @inDrawer.
   ///
@@ -949,6 +1213,18 @@ abstract class S {
   /// **'In stock'**
   String get inStock;
 
+  /// No description provided for @insertT.
+  ///
+  /// In en, this message translates to:
+  /// **'Insert:'**
+  String get insertT;
+
+  /// No description provided for @invDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice deleted'**
+  String get invDeleted;
+
   /// No description provided for @invNo.
   ///
   /// In en, this message translates to:
@@ -960,6 +1236,12 @@ abstract class S {
   /// In en, this message translates to:
   /// **'INVOICE'**
   String get invTitle;
+
+  /// No description provided for @invUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice updated'**
+  String get invUpdated;
 
   /// No description provided for @inventory.
   ///
@@ -1015,11 +1297,23 @@ abstract class S {
   /// **'Items'**
   String get itemsCount;
 
+  /// No description provided for @itemsN.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} items'**
+  String itemsN(String n);
+
   /// No description provided for @kg.
   ///
   /// In en, this message translates to:
   /// **'kg'**
   String get kg;
+
+  /// No description provided for @kgPerSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Kg per sale'**
+  String get kgPerSale;
 
   /// No description provided for @kgSold.
   ///
@@ -1032,6 +1326,12 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Lamb'**
   String get lamb;
+
+  /// No description provided for @langHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic turns the whole app right to left'**
+  String get langHelp;
 
   /// No description provided for @langTheme.
   ///
@@ -1063,6 +1363,12 @@ abstract class S {
   /// **'Last backup'**
   String get lastBackup;
 
+  /// No description provided for @lastName.
+  ///
+  /// In en, this message translates to:
+  /// **'Last name'**
+  String get lastName;
+
   /// No description provided for @lateRes.
   ///
   /// In en, this message translates to:
@@ -1080,6 +1386,12 @@ abstract class S {
   /// In en, this message translates to:
   /// **'LBP'**
   String get lbp;
+
+  /// No description provided for @lbpHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Under every dollar total, in the cart and on receipts'**
+  String get lbpHelp;
 
   /// No description provided for @leaveDebt.
   ///
@@ -1123,6 +1435,12 @@ abstract class S {
   /// **'License'**
   String get licenseT;
 
+  /// No description provided for @licensedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Licensed to'**
+  String get licensedTo;
+
   /// No description provided for @light.
   ///
   /// In en, this message translates to:
@@ -1144,7 +1462,7 @@ abstract class S {
   /// No description provided for @loadSampleHint.
   ///
   /// In en, this message translates to:
-  /// **'Fills Mizan with realistic items, sales and orders so you can try it. Clear it later in Settings.'**
+  /// **'Fills AtreaOS with realistic items, sales and orders so you can try it. Clear it later in Settings.'**
   String get loadSampleHint;
 
   /// No description provided for @lowAt.
@@ -1174,7 +1492,7 @@ abstract class S {
   /// No description provided for @machineIdHint.
   ///
   /// In en, this message translates to:
-  /// **'Send this ID to your Mizan seller to receive a key.'**
+  /// **'Send this ID to your AtreaOS seller to receive a key.'**
   String get machineIdHint;
 
   /// No description provided for @margin.
@@ -1225,6 +1543,18 @@ abstract class S {
   /// **'Move back a step'**
   String get moveBack;
 
+  /// No description provided for @nCust.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} customers'**
+  String nCust(String n);
+
+  /// No description provided for @nPages.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} pages'**
+  String nPages(String n);
+
   /// No description provided for @name.
   ///
   /// In en, this message translates to:
@@ -1243,17 +1573,47 @@ abstract class S {
   /// **'Name (English)'**
   String get nameEn;
 
+  /// No description provided for @navReceipts.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipts and printing'**
+  String get navReceipts;
+
+  /// No description provided for @navTax.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax (VAT)'**
+  String get navTax;
+
   /// No description provided for @needCust.
   ///
   /// In en, this message translates to:
   /// **'Choose a customer to leave a balance on account'**
   String get needCust;
 
+  /// No description provided for @needFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the customer\'s first name'**
+  String get needFirst;
+
+  /// No description provided for @needLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep at least one item'**
+  String get needLine;
+
   /// No description provided for @needName.
   ///
   /// In en, this message translates to:
   /// **'Enter the customer name'**
   String get needName;
+
+  /// No description provided for @needPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick at least one page'**
+  String get needPage;
 
   /// No description provided for @needUsername.
   ///
@@ -1297,6 +1657,12 @@ abstract class S {
   /// **'New sale'**
   String get newSale;
 
+  /// No description provided for @newSaleT.
+  ///
+  /// In en, this message translates to:
+  /// **'New sale'**
+  String get newSaleT;
+
   /// No description provided for @newStock.
   ///
   /// In en, this message translates to:
@@ -1308,6 +1674,18 @@ abstract class S {
   /// In en, this message translates to:
   /// **'+ New supplier'**
   String get newSup;
+
+  /// No description provided for @newTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'New total'**
+  String get newTotal;
+
+  /// No description provided for @noBackupYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No backup yet'**
+  String get noBackupYet;
 
   /// No description provided for @noBackups.
   ///
@@ -1357,6 +1735,12 @@ abstract class S {
   /// **'No phone number saved'**
   String get noPhone;
 
+  /// No description provided for @noPickups.
+  ///
+  /// In en, this message translates to:
+  /// **'No pickups due today'**
+  String get noPickups;
+
   /// No description provided for @noPrinter.
   ///
   /// In en, this message translates to:
@@ -1369,11 +1753,35 @@ abstract class S {
   /// **'No reservations here'**
   String get noRes;
 
+  /// No description provided for @noSalesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No sales in this period'**
+  String get noSalesYet;
+
   /// No description provided for @noWaste.
   ///
   /// In en, this message translates to:
   /// **'No waste recorded'**
   String get noWaste;
+
+  /// No description provided for @nobodyOwes.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody owes the shop'**
+  String get nobodyOwes;
+
+  /// No description provided for @notConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get notConnected;
+
+  /// No description provided for @notSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get notSet;
 
   /// No description provided for @notes.
   ///
@@ -1387,11 +1795,23 @@ abstract class S {
   /// **'Nothing now'**
   String get nothingNow;
 
+  /// No description provided for @nothingToSettle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to settle: the total is unchanged'**
+  String get nothingToSettle;
+
   /// No description provided for @notify.
   ///
   /// In en, this message translates to:
   /// **'Notify'**
   String get notify;
+
+  /// No description provided for @onBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to their balance'**
+  String get onBalance;
 
   /// No description provided for @openFolder.
   ///
@@ -1417,11 +1837,35 @@ abstract class S {
   /// **'Open orders'**
   String get openOrders;
 
+  /// No description provided for @openRes.
+  ///
+  /// In en, this message translates to:
+  /// **'Open reservations'**
+  String get openRes;
+
+  /// No description provided for @openResSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Handed over when the customer collects the order.'**
+  String get openResSub;
+
   /// No description provided for @openStock.
   ///
   /// In en, this message translates to:
   /// **'Opening stock'**
   String get openStock;
+
+  /// No description provided for @optional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get optional;
+
+  /// No description provided for @orWord.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get orWord;
 
   /// No description provided for @ordersN.
   ///
@@ -1435,6 +1879,12 @@ abstract class S {
   /// **'Other'**
   String get other;
 
+  /// No description provided for @otherCat.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get otherCat;
+
   /// No description provided for @outMsg.
   ///
   /// In en, this message translates to:
@@ -1446,6 +1896,12 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Overdue'**
   String get overdue;
+
+  /// No description provided for @overview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get overview;
 
   /// No description provided for @oweSup.
   ///
@@ -1459,11 +1915,23 @@ abstract class S {
   /// **'owes'**
   String get owes;
 
+  /// No description provided for @ownAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'You can’t change your own access. Another account with “Add and edit employees” can.'**
+  String get ownAccess;
+
   /// No description provided for @owner.
   ///
   /// In en, this message translates to:
   /// **'Owner'**
   String get owner;
+
+  /// No description provided for @ownerAll.
+  ///
+  /// In en, this message translates to:
+  /// **'The owner can open everything.'**
+  String get ownerAll;
 
   /// No description provided for @ownerName.
   ///
@@ -1483,6 +1951,12 @@ abstract class S {
   /// **'Pages'**
   String get pagesG;
 
+  /// No description provided for @pagesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pages they can open'**
+  String get pagesTitle;
+
   /// No description provided for @paid.
   ///
   /// In en, this message translates to:
@@ -1501,6 +1975,12 @@ abstract class S {
   /// **'Paid now'**
   String get paidNow;
 
+  /// No description provided for @paidSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid so far'**
+  String get paidSoFar;
+
   /// No description provided for @paidUsd.
   ///
   /// In en, this message translates to:
@@ -1512,6 +1992,12 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Thermal paper width'**
   String get paper;
+
+  /// No description provided for @paperHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Width of the receipt roll'**
+  String get paperHelp;
 
   /// No description provided for @partial.
   ///
@@ -1627,11 +2113,23 @@ abstract class S {
   /// **'Sell on account'**
   String get perm_credit;
 
+  /// No description provided for @perm_dashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Home and daily totals'**
+  String get perm_dashboard;
+
   /// No description provided for @perm_discount.
   ///
   /// In en, this message translates to:
   /// **'Give discounts'**
   String get perm_discount;
+
+  /// No description provided for @perm_editInvoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit or delete invoices'**
+  String get perm_editInvoices;
 
   /// No description provided for @perm_inventory.
   ///
@@ -1684,7 +2182,7 @@ abstract class S {
   /// No description provided for @perm_users.
   ///
   /// In en, this message translates to:
-  /// **'Manage users'**
+  /// **'Add and edit employees'**
   String get perm_users;
 
   /// No description provided for @permissions.
@@ -1693,11 +2191,65 @@ abstract class S {
   /// **'Permissions'**
   String get permissions;
 
+  /// No description provided for @ph_balance.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance'**
+  String get ph_balance;
+
+  /// No description provided for @ph_due.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup time'**
+  String get ph_due;
+
+  /// No description provided for @ph_id.
+  ///
+  /// In en, this message translates to:
+  /// **'Order no.'**
+  String get ph_id;
+
+  /// No description provided for @ph_items.
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get ph_items;
+
+  /// No description provided for @ph_name.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get ph_name;
+
+  /// No description provided for @ph_remaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining'**
+  String get ph_remaining;
+
+  /// No description provided for @ph_shop.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop'**
+  String get ph_shop;
+
+  /// No description provided for @ph_total.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get ph_total;
+
   /// No description provided for @phone.
   ///
   /// In en, this message translates to:
   /// **'Phone'**
   String get phone;
+
+  /// No description provided for @phoneHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers reply to this number'**
+  String get phoneHelp;
 
   /// No description provided for @pickBackup.
   ///
@@ -1759,6 +2311,24 @@ abstract class S {
   /// **'Sell'**
   String get pos;
 
+  /// No description provided for @preAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All pages'**
+  String get preAll;
+
+  /// No description provided for @preCashier.
+  ///
+  /// In en, this message translates to:
+  /// **'Cashier'**
+  String get preCashier;
+
+  /// No description provided for @preManager.
+  ///
+  /// In en, this message translates to:
+  /// **'Manager'**
+  String get preManager;
+
   /// No description provided for @prep.
   ///
   /// In en, this message translates to:
@@ -1782,6 +2352,18 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Preview receipt'**
   String get preview;
+
+  /// No description provided for @previewCap.
+  ///
+  /// In en, this message translates to:
+  /// **'PREVIEW'**
+  String get previewCap;
+
+  /// No description provided for @previewHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows your latest invoice'**
+  String get previewHelp;
 
   /// No description provided for @price.
   ///
@@ -1807,6 +2389,18 @@ abstract class S {
   /// **'Sent to the printer'**
   String get printNote;
 
+  /// No description provided for @printerHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Where receipts are printed'**
+  String get printerHelp;
+
+  /// No description provided for @printerL.
+  ///
+  /// In en, this message translates to:
+  /// **'Printer'**
+  String get printerL;
+
   /// No description provided for @profit.
   ///
   /// In en, this message translates to:
@@ -1824,6 +2418,18 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Purchases this month'**
   String get purMonth;
+
+  /// No description provided for @purNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No items yet'**
+  String get purNone;
+
+  /// No description provided for @purPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap an item to add it, or search and press Enter.'**
+  String get purPick;
 
   /// No description provided for @purSaved.
   ///
@@ -1897,11 +2503,23 @@ abstract class S {
   /// **'Quick actions'**
   String get quickAct;
 
+  /// No description provided for @quickFill.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick fill:'**
+  String get quickFill;
+
   /// No description provided for @rate.
   ///
   /// In en, this message translates to:
   /// **'LBP per \$1'**
   String get rate;
+
+  /// No description provided for @rateHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Used for every LBP amount today'**
+  String get rateHelp;
 
   /// No description provided for @rateLine.
   ///
@@ -1939,6 +2557,12 @@ abstract class S {
   /// **'Reason'**
   String get reason;
 
+  /// No description provided for @receiptL.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt'**
+  String get receiptL;
+
   /// No description provided for @receiptS.
   ///
   /// In en, this message translates to:
@@ -1963,6 +2587,12 @@ abstract class S {
   /// **'Recent invoices'**
   String get recent;
 
+  /// No description provided for @recentBackups.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent backups'**
+  String get recentBackups;
+
   /// No description provided for @recentSub.
   ///
   /// In en, this message translates to:
@@ -1974,6 +2604,12 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Record payment'**
   String get recordPay;
+
+  /// No description provided for @refundL.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund'**
+  String get refundL;
 
   /// No description provided for @remaining.
   ///
@@ -1992,6 +2628,12 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Send reminder'**
   String get remind;
+
+  /// No description provided for @remindShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind'**
+  String get remindShort;
 
   /// No description provided for @remove.
   ///
@@ -2047,6 +2689,12 @@ abstract class S {
   /// **'Reserved for customers'**
   String get reservedKg;
 
+  /// No description provided for @resetDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to default'**
+  String get resetDefault;
+
   /// No description provided for @resetDone.
   ///
   /// In en, this message translates to:
@@ -2065,10 +2713,16 @@ abstract class S {
   /// **'Reload sample data'**
   String get resetSample;
 
+  /// No description provided for @restoreBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from a backup'**
+  String get restoreBackup;
+
   /// No description provided for @restoreBad.
   ///
   /// In en, this message translates to:
-  /// **'This file is not a Mizan backup, or the backup password is wrong.'**
+  /// **'This file is not an AtreaOS backup, or the backup password is wrong.'**
   String get restoreBad;
 
   /// No description provided for @restoreDone.
@@ -2095,11 +2749,83 @@ abstract class S {
   /// **'Restoring replaces all data on this computer with the backup. Continue?'**
   String get restoreQ;
 
+  /// No description provided for @restoreShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get restoreShort;
+
+  /// No description provided for @revDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Revenue · last {n} days'**
+  String revDays(String n);
+
+  /// No description provided for @revToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Revenue · today by hour'**
+  String get revToday;
+
   /// No description provided for @revenue.
   ///
   /// In en, this message translates to:
   /// **'Revenue'**
   String get revenue;
+
+  /// No description provided for @rl_accounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Debts'**
+  String get rl_accounts;
+
+  /// No description provided for @rl_dashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get rl_dashboard;
+
+  /// No description provided for @rl_inventory.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock'**
+  String get rl_inventory;
+
+  /// No description provided for @rl_invoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices'**
+  String get rl_invoices;
+
+  /// No description provided for @rl_pos.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell'**
+  String get rl_pos;
+
+  /// No description provided for @rl_purchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Buying'**
+  String get rl_purchases;
+
+  /// No description provided for @rl_reports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get rl_reports;
+
+  /// No description provided for @rl_reservations.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders'**
+  String get rl_reservations;
+
+  /// No description provided for @rl_settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get rl_settings;
 
   /// No description provided for @role.
   ///
@@ -2173,6 +2899,12 @@ abstract class S {
   /// **'Today'**
   String get rt_today;
 
+  /// No description provided for @runLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Running low'**
+  String get runLow;
+
   /// No description provided for @s_low.
   ///
   /// In en, this message translates to:
@@ -2215,6 +2947,12 @@ abstract class S {
   /// **'Sales by day'**
   String get salesByDay;
 
+  /// No description provided for @salesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Sales'**
+  String get salesCount;
+
   /// No description provided for @salesStats.
   ///
   /// In en, this message translates to:
@@ -2230,7 +2968,7 @@ abstract class S {
   /// No description provided for @sample.
   ///
   /// In en, this message translates to:
-  /// **'Sample data is loaded so you can try Mizan. Clear it in Settings before the shop starts selling.'**
+  /// **'Sample data is loaded so you can try AtreaOS. Clear it in Settings before the shop starts selling.'**
   String get sample;
 
   /// No description provided for @save.
@@ -2238,6 +2976,12 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Save'**
   String get save;
+
+  /// No description provided for @saveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get saveChanges;
 
   /// No description provided for @saveCsv.
   ///
@@ -2317,6 +3061,12 @@ abstract class S {
   /// **'Stock count'**
   String get setCount;
 
+  /// No description provided for @setGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get setGeneral;
+
   /// No description provided for @settings.
   ///
   /// In en, this message translates to:
@@ -2328,6 +3078,12 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Settled'**
   String get settled;
+
+  /// No description provided for @setupRestoreHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Moving from another computer? Restore its backup instead of starting empty.'**
+  String get setupRestoreHint;
 
   /// No description provided for @setupSub.
   ///
@@ -2341,6 +3097,12 @@ abstract class S {
   /// **'Set up your shop'**
   String get setupTitle;
 
+  /// No description provided for @shareOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{p}% of sales'**
+  String shareOf(String p);
+
   /// No description provided for @shop.
   ///
   /// In en, this message translates to:
@@ -2352,6 +3114,18 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Shop name'**
   String get shopName;
+
+  /// No description provided for @shopNameHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'On receipts and messages'**
+  String get shopNameHelp;
+
+  /// No description provided for @shopSettingsPg.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop settings'**
+  String get shopSettingsPg;
 
   /// No description provided for @showLbp.
   ///
@@ -2377,6 +3151,12 @@ abstract class S {
   /// **'Sign out'**
   String get signOut;
 
+  /// No description provided for @sinceN.
+  ///
+  /// In en, this message translates to:
+  /// **'Owes since {d}'**
+  String sinceN(String d);
+
   /// No description provided for @st_cancelled.
   ///
   /// In en, this message translates to:
@@ -2388,6 +3168,12 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Collected'**
   String get st_collected;
+
+  /// No description provided for @st_open.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get st_open;
 
   /// No description provided for @st_pending.
   ///
@@ -2406,6 +3192,18 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Ready'**
   String get st_ready;
+
+  /// No description provided for @startFailSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore your latest backup to carry on. Daily backups are kept in the AtreaOS Backups folder in Documents.'**
+  String get startFailSub;
+
+  /// No description provided for @startFailT.
+  ///
+  /// In en, this message translates to:
+  /// **'AtreaOS could not open its data'**
+  String get startFailT;
 
   /// No description provided for @startPrep.
   ///
@@ -2436,6 +3234,12 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Still owed'**
   String get stillOwed;
+
+  /// No description provided for @stockFine.
+  ///
+  /// In en, this message translates to:
+  /// **'Stock levels are fine'**
+  String get stockFine;
 
   /// No description provided for @stockLeft.
   ///
@@ -2539,11 +3343,35 @@ abstract class S {
   /// **'{n} suppliers'**
   String suppliersN(String n);
 
+  /// No description provided for @symHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown with every price'**
+  String get symHelp;
+
+  /// No description provided for @tabBooked.
+  ///
+  /// In en, this message translates to:
+  /// **'Order booked'**
+  String get tabBooked;
+
   /// No description provided for @tagline.
   ///
   /// In en, this message translates to:
   /// **'Butcher shop manager'**
   String get tagline;
+
+  /// No description provided for @takeMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Take {a} more from the customer'**
+  String takeMore(String a);
+
+  /// No description provided for @takeNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Take it now'**
+  String get takeNow;
 
   /// No description provided for @taxS.
   ///
@@ -2575,11 +3403,23 @@ abstract class S {
   /// **'Theme'**
   String get theme;
 
+  /// No description provided for @themeHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto follows Windows'**
+  String get themeHelp;
+
   /// No description provided for @thermal.
   ///
   /// In en, this message translates to:
   /// **'Thermal receipt'**
   String get thermal;
+
+  /// No description provided for @thisPurchase.
+  ///
+  /// In en, this message translates to:
+  /// **'This purchase'**
+  String get thisPurchase;
 
   /// No description provided for @today.
   ///
@@ -2610,6 +3450,12 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Best sellers'**
   String get topItems;
+
+  /// No description provided for @totAvg.
+  ///
+  /// In en, this message translates to:
+  /// **'{total} total · avg {avg}/day'**
+  String totAvg(String total, String avg);
 
   /// No description provided for @total.
   ///
@@ -2646,6 +3492,12 @@ abstract class S {
   /// In en, this message translates to:
   /// **'7-day trend'**
   String get trend7;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
 
   /// No description provided for @unit.
   ///
@@ -2716,7 +3568,7 @@ abstract class S {
   /// No description provided for @usersT.
   ///
   /// In en, this message translates to:
-  /// **'Users & permissions'**
+  /// **'Employees and access'**
   String get usersT;
 
   /// No description provided for @vat.
@@ -2730,6 +3582,12 @@ abstract class S {
   /// In en, this message translates to:
   /// **'Charge VAT'**
   String get vatEnable;
+
+  /// No description provided for @vatHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Adds VAT to every sale'**
+  String get vatHelp;
 
   /// No description provided for @vatIncl.
   ///
@@ -2749,6 +3607,12 @@ abstract class S {
   /// **'VAT number'**
   String get vatNo;
 
+  /// No description provided for @vatNoHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Only if you charge VAT'**
+  String get vatNoHelp;
+
   /// No description provided for @vatNoLine.
   ///
   /// In en, this message translates to:
@@ -2760,6 +3624,12 @@ abstract class S {
   /// In en, this message translates to:
   /// **'VAT rate (%)'**
   String get vatRate;
+
+  /// No description provided for @vatRateL.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT rate'**
+  String get vatRateL;
 
   /// No description provided for @version.
   ///
@@ -2778,6 +3648,12 @@ abstract class S {
   /// In en, this message translates to:
   /// **'View details'**
   String get viewDetails;
+
+  /// No description provided for @vsPrev.
+  ///
+  /// In en, this message translates to:
+  /// **'vs previous'**
+  String get vsPrev;
 
   /// No description provided for @vsY.
   ///
@@ -2826,6 +3702,12 @@ abstract class S {
   /// In en, this message translates to:
   /// **'WhatsApp'**
   String get whatsapp;
+
+  /// No description provided for @whoOwes.
+  ///
+  /// In en, this message translates to:
+  /// **'Who owes the most'**
+  String get whoOwes;
 
   /// No description provided for @wrongLogin.
   ///
